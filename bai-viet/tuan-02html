@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tin Học 9 - Bài 8: Sử Dụng Công Cụ Trực Quan Trình Bày Thông Tin</title>
+<style>
+  :root {
+    --base-size: 20px;
+    --primary: #1d4ed8;
+    --primary-light: #eff6ff;
+    --secondary: #0f766e;
+    --accent: #d97706;
+    --bg-main: #f8fafc;
+    --text-main: #0f172a;
+    --card-bg: #ffffff;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --error: #b91c1c;
+    --error-bg: #fee2e2;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-size: var(--base-size);
+    line-height: 1.65;
+    padding-top: 84px;
+    padding-bottom: 60px;
+    transition: font-size 0.2s ease;
+  }
+
+  /* THANH ĐIỀU KHIỂN TRÌNH CHIẾU TIVI */
+  .tv-toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #1e293b;
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .tv-toolbar-title {
+    font-weight: 700;
+    font-size: 1.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #38bdf8;
+  }
+
+  .tv-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-tool {
+    background: #334155;
+    color: #fff;
+    border: 2px solid #475569;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .btn-tool:hover {
+    background: #475569;
+    border-color: #94a3b8;
+  }
+
+  .btn-board {
+    background: #047857;
+    border-color: #10b981;
+  }
+  .btn-board:hover {
+    background: #059669;
+  }
+
+  /* BỐ CỤC CHÍNH */
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .lesson-header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 32px 36px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+  }
+
+  .lesson-header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .lesson-header h1 {
+    font-size: 1.75em;
+    line-height: 1.3;
+  }
+
+  /* TABS CHUYỂN PHẦN */
+  .nav-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 220px;
+    padding: 16px 24px;
+    font-size: 1.05em;
+    font-weight: 700;
+    border: 3px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+  }
+
+  .section-panel {
+    display: none;
+  }
+  .section-panel.active {
+    display: block;
+  }
+
+  /* THẺ NỘI DUNG LÝ THUYẾT & THỰC HÀNH */
+  .card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 2px solid #e2e8f0;
+  }
+
+  .card h2 {
+    color: var(--primary);
+    font-size: 1.45em;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #dbeafe;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card h3 {
+    color: var(--secondary);
+    font-size: 1.2em;
+    margin: 22px 0 10px;
+  }
+
+  .notebook-box {
+    background: #fefce8;
+    border-left: 8px solid #eab308;
+    padding: 20px 24px;
+    border-radius: 12px;
+    margin: 16px 0;
+  }
+
+  .notebook-title {
+    font-weight: 800;
+    color: #854d0e;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.05em;
+  }
+
+  .example-box {
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+
+  .example-title {
+    font-weight: 700;
+    color: #166534;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  ul.styled-list, ol.styled-list {
+    padding-left: 28px;
+    margin: 12px 0;
+  }
+
+  ul.styled-list li, ol.styled-list li {
+    margin-bottom: 10px;
+  }
+
+  .highlight {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  .kbd {
+    background: #e2e8f0;
+    border: 2px solid #94a3b8;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.9em;
+  }
+
+  /* BẢNG TÓM TẮT TRONG LÝ THUYẾT */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    background: #fff;
+  }
+  .info-table th, .info-table td {
+    border: 2px solid #cbd5e1;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .info-table th {
+    background: #eff6ff;
+    color: #1e3a8a;
+  }
+
+  /* CHẾ ĐỘ BẢNG CHÉP BÀI TO TO TRÊN TIVI */
+  .board-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #064e3b;
+    color: #ffffff;
+    z-index: 2000;
+    overflow-y: auto;
+    padding: 30px 40px;
+  }
+
+  .board-overlay.open {
+    display: block;
+  }
+
+  .board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #34d399;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .board-header h2 {
+    font-size: 1.55em;
+    color: #fde047;
+  }
+
+  .board-content {
+    font-size: 1.35em;
+    line-height: 1.75;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .board-section {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    padding: 24px 30px;
+    margin-bottom: 24px;
+  }
+
+  .board-section h3 {
+    color: #fde047;
+    font-size: 1.25em;
+    margin-bottom: 12px;
+  }
+
+  .board-section ul {
+    padding-left: 32px;
+  }
+
+  .board-section li {
+    margin-bottom: 12px;
+  }
+
+  .board-yellow { color: #fde047; font-weight: 700; }
+  .board-cyan { color: #67e8f9; font-weight: 700; }
+
+  /* PHẦN TRẮC NGHIỆM TƯƠNG TÁC */
+  .quiz-header-bar {
+    background: #fff;
+    padding: 20px 28px;
+    border-radius: 18px;
+    border: 2px solid #cbd5e1;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .score-badge {
+    background: #eff6ff;
+    border: 2px solid #3b82f6;
+    color: #1d4ed8;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1.1em;
+  }
+
+  .q-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin-bottom: 26px;
+    border: 3px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+
+  .q-type-tag {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    font-weight: 700;
+    font-size: 0.82em;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .q-title {
+    font-weight: 700;
+    font-size: 1.15em;
+    margin-bottom: 18px;
+    color: #0f172a;
+  }
+
+  /* Dạng 1 & 4: Chọn 1 trong 4 đáp án */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .opt-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 1em;
+    font-family: inherit;
+    color: #1e293b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    transform: translateY(-1px);
+  }
+
+  .opt-letter {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #1e293b;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .opt-btn.correct {
+    background: var(--success-bg) !important;
+    border-color: var(--success) !important;
+    color: #14532d !important;
+    font-weight: 700;
+  }
+  .opt-btn.correct .opt-letter {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .opt-btn.wrong {
+    background: var(--error-bg) !important;
+    border-color: var(--error) !important;
+    color: #7f1d1d !important;
+  }
+  .opt-btn.wrong .opt-letter {
+    background: var(--error);
+    color: #fff;
+  }
+
+  /* Dạng 2: Kéo thả từ vào chỗ trống */
+  .drag-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 14px;
+    border: 2px dashed #94a3b8;
+    margin-bottom: 18px;
+  }
+
+  .drag-chip {
+    background: #2563eb;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: grab;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 3px 6px rgba(37,99,235,0.25);
+    transition: transform 0.15s;
+  }
+
+  .drag-chip.selected-chip {
+    outline: 4px solid #f59e0b;
+    transform: scale(1.05);
+  }
+
+  .drop-sentence {
+    line-height: 2.3;
+    font-size: 1.05em;
+  }
+
+  .drop-zone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 210px;
+    min-height: 46px;
+    padding: 4px 14px;
+    margin: 0 6px;
+    border: 3px dashed #3b82f6;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 700;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .drop-zone.drag-over {
+    background: #dbeafe;
+    transform: scale(1.03);
+  }
+
+  .drop-zone.filled {
+    border-style: solid;
+    background: #dbeafe;
+  }
+
+  .drop-zone.correct-slot {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .drop-zone.wrong-slot {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: var(--error);
+  }
+
+  /* Dạng 3: Nối cột A - B bằng đường nối SVG */
+  .match-container {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 90px 1fr;
+    gap: 12px;
+    align-items: stretch;
+    margin: 16px 0;
+  }
+
+  @media (max-width: 768px) {
+    .match-container {
+      grid-template-columns: 1fr 50px 1fr;
+    }
+  }
+
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 2;
+  }
+
+  .match-item {
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 70px;
+    transition: all 0.2s;
+  }
+
+  .match-item:hover {
+    border-color: #3b82f6;
+    background: #eff6ff;
+  }
+
+  .match-item.active-node {
+    border-color: #f59e0b;
+    background: #fef3c7;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+  }
+
+  .match-item.matched-node {
+    border-color: #2563eb;
+    background: #dbeafe;
+  }
+
+  .match-item.correct-node {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #14532d;
+  }
+
+  .match-item.wrong-node {
+    border-color: var(--error);
+    background: var(--error-bg);
+    color: #7f1d1d;
+  }
+
+  .dot-anchor {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #64748b;
+    flex-shrink: 0;
+  }
+
+  .match-item.active-node .dot-anchor { background: #d97706; }
+  .match-item.matched-node .dot-anchor { background: #2563eb; }
+  .match-item.correct-node .dot-anchor { background: var(--success); }
+  .match-item.wrong-node .dot-anchor { background: var(--error); }
+
+  .match-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Dạng 5: Đúng / Sai */
+  .tf-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    margin-bottom: 12px;
+  }
+
+  .tf-text {
+    flex: 1;
+    min-width: 260px;
+    font-weight: 500;
+  }
+
+  .tf-btns {
+    display: flex;
+    gap: 10px;
+  }
+
+  .tf-choice {
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: 3px solid #94a3b8;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tf-choice.selected {
+    background: #2563eb;
+    color: #fff;
+    border-color: #1d4ed8;
+  }
+
+  .tf-choice.tf-correct {
+    background: var(--success) !important;
+    color: #fff !important;
+    border-color: #14532d !important;
+  }
+
+  .tf-choice.tf-wrong {
+    background: var(--error) !important;
+    color: #fff !important;
+    border-color: #7f1d1d !important;
+  }
+
+  /* NÚT KIỂM TRA & PHẢN HỒI KẾT QUẢ TỨC THÌ */
+  .btn-check {
+    margin-top: 14px;
+    background: #0284c7;
+    color: #fff;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 12px;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+  }
+
+  .btn-check:hover {
+    background: #0369a1;
+  }
+
+  .btn-reset-sm {
+    margin-top: 14px;
+    margin-left: 10px;
+    background: #64748b;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .feedback-box {
+    margin-top: 16px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-weight: 600;
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .feedback-box.show {
+    display: block;
+  }
+
+  .feedback-box.ok {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+    color: #14532d;
+  }
+
+  .feedback-box.fail {
+    background: var(--error-bg);
+    border: 2px solid var(--error);
+    color: #7f1d1d;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- THANH CÔNG CỤ TRÌNH CHIẾU TIVI -->
+<div class="tv-toolbar">
+  <div class="tv-toolbar-title">
+    <span>🖥️ TIN HỌC 9 – BÀI 8: SỬ DỤNG CÔNG CỤ TRỰC QUAN TRÌNH BÀY THÔNG TIN</span>
+  </div>
+  <div class="tv-controls">
+    <button class="btn-tool" onclick="changeFontSize(-2)" title="Giảm cỡ chữ">🔎 A-</button>
+    <button class="btn-tool" onclick="changeFontSize(2)" title="Tăng cỡ chữ cho Tivi">🔍 A+</button>
+    <button class="btn-tool btn-board" onclick="toggleBoard(true)">📋 Chế độ Bảng chép bài (To)</button>
+  </div>
+</div>
+
+<!-- CHẾ ĐỘ BẢNG CHÉP BÀI TO TO CHO HỌC SINH -->
+<div id="boardOverlay" class="board-overlay">
+  <div class="board-header">
+    <h2>📋 BẢNG GHI BÀI – BÀI 8: SỬ DỤNG CÔNG CỤ TRỰC QUAN TRÌNH BÀY THÔNG TIN</h2>
+    <div style="display:flex; gap:10px;">
+      <button class="btn-tool" onclick="changeBoardFont(-2)">A-</button>
+      <button class="btn-tool" onclick="changeBoardFont(2)">A+</button>
+      <button class="btn-tool" style="background:#dc2626; border-color:#f87171;" onclick="toggleBoard(false)">✖ Đóng bảng</button>
+    </div>
+  </div>
+  <div id="boardContent" class="board-content">
+    <div class="board-section">
+      <h3>1. Tạo sơ đồ tư duy có đính kèm dữ liệu (Phần mềm MindMaple Lite)</h3>
+      <ul>
+        <li><span class="board-yellow">a) Khởi tạo & lưu sơ đồ:</span> Khởi động MindMaple Lite ➔ Tạo chủ đề trung tâm (<em>Central Topic</em>), nhánh chính (<em>Insert</em>) và nhánh phụ (<em>Tab</em>) ➔ Lưu tệp đuôi <span class="board-cyan">.emm</span> (<code>Ctrl + S</code>).</li>
+        <li><span class="board-yellow">b) Đính kèm tệp tài liệu (văn bản, hình ảnh, bảng tính):</span> Chọn nhánh cần gắn tệp ➔ Chọn <span class="board-cyan">Insert ➔ Attachment ➔ Attachment</span> ➔ Chọn tệp ➔ Nhấn <span class="board-cyan">Open</span>.</li>
+        <li><span class="board-yellow">c) Đính kèm siêu liên kết (Hyperlink):</span> Chọn nhánh cần gắn liên kết ➔ Chọn <span class="board-cyan">Insert ➔ Hyperlink</span> (hoặc <code>Ctrl + K</code>) ➔ Dán địa chỉ URL vào ô <span class="board-cyan">Link to:</span> ➔ Nhấn <span class="board-cyan">OK</span>.</li>
+      </ul>
+    </div>
+    <div class="board-section">
+      <h3>2. Trình bày sơ đồ tư duy & Thảo luận nhóm</h3>
+      <ul>
+        <li>Bật chế độ trình chiếu sơ đồ (<span class="board-cyan">F5</span> hoặc <span class="board-cyan">View ➔ Presentation Mode</span>) để trình bày mạch lạc từ ý chính đến ý chi tiết, mở trực tiếp các tệp đính kèm minh họa.</li>
+        <li>Trao đổi, ghi nhận góp ý của nhóm bằng công cụ <span class="board-cyan">Insert ➔ Note</span> (Ghi chú) hoặc bổ sung nhánh mới để hoàn thiện.</li>
+      </ul>
+    </div>
+    <div class="board-section">
+      <h3>3. Tạo bài trình chiếu đa phương tiện & Hợp tác trực tuyến</h3>
+      <ul>
+        <li><span class="board-yellow">Chèn sơ đồ trực quan:</span> Chọn <span class="board-cyan">Insert ➔ SmartArt</span> (ví dụ nhóm <em>Process ➔ Basic Timeline</em> để tạo dòng thời gian).</li>
+        <li><span class="board-yellow">Chèn hình ảnh & video:</span> <span class="board-cyan">Insert ➔ Pictures</span> (ảnh); <span class="board-cyan">Insert ➔ Video ➔ This Device</span> (video từ máy tính) hoặc <em>Online Videos</em>.</li>
+        <li><span class="board-yellow">Hợp tác nhóm trực tuyến:</span> Tải tệp lên Google Drive / OneDrive ➔ Chọn <span class="board-cyan">Share (Chia sẻ)</span> ➔ Cấp quyền <span class="board-cyan">Editor (Người chỉnh sửa)</span> cho các thành viên cùng rà soát, bình luận (<em>Comment</em>) và hoàn thiện.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- TIÊU ĐỀ BÀI HỌC -->
+  <div class="lesson-header">
+    <div class="badge">CHỦ ĐỀ 3: TỔ CHỨC LƯU TRỮ, TÌM KIẾM VÀ TRAO ĐỔI THÔNG TIN</div>
+    <h1>BÀI 8: THỰC HÀNH: SỬ DỤNG CÔNG CỤ TRỰC QUAN TRÌNH BÀY THÔNG TIN TRONG TRAO ĐỔI VÀ HỢP TÁC</h1>
+  </div>
+
+  <!-- CÁC TAB CHUYỂN ĐỔI -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-theory', this)">📖 1. Lý thuyết & Ví dụ</button>
+    <button class="tab-btn" onclick="switchTab('tab-practice', this)">💻 2. Bài thực hành (5 bài)</button>
+    <button class="tab-btn" onclick="switchTab('tab-quiz', this)">🎯 3. Luyện tập 20 câu hỏi</button>
+  </div>
+
+  <!-- PHẦN 1: LÝ THUYẾT CHI TIẾT + VÍ DỤ THỰC TẾ -->
+  <div id="tab-theory" class="section-panel active">
+    <div class="card">
+      <h2>🧠 1. Sử dụng phần mềm tạo sơ đồ tư duy có đính kèm dữ liệu</h2>
+      <p>Sơ đồ tư duy không chỉ giúp tóm tắt ý tưởng bằng từ khóa ngắn gọn mà còn đóng vai trò như một <strong>"trung tâm điều khiển tài liệu"</strong> khi đính kèm được nhiều định dạng dữ liệu khác nhau (văn bản, bảng tính, hình ảnh, video trực tuyến).</p>
+
+      <div class="notebook-box">
+        <div class="notebook-title">✍️ NỘI DUNG GHI BÀI:</div>
+        <ul class="styled-list">
+          <li><strong>a) Tạo sơ đồ tư duy (MindMaple Lite):</strong>
+            <br>- Khởi động phần mềm MindMaple Lite, nhập chủ đề chính vào khung trung tâm (<em>Central Topic</em>).
+            <br>- Tạo nhánh chính bằng phím <span class="kbd">Insert</span> (<em>Insert ➔ Topic</em>), tạo nhánh phụ bằng phím <span class="kbd">Tab</span> (<em>Insert ➔ Subtopic</em>).
+            <br>- Lưu tệp sơ đồ tư duy với phần mở rộng mặc định là <span class="highlight">.emm</span> (ví dụ: <code>LuocSu.emm</code>).
+          </li>
+          <li><strong>b) Đính kèm tệp vào nhánh sơ đồ:</strong>
+            <br>- Chọn nhánh cần đính kèm tệp ➔ Chọn bảng chọn <span class="highlight">Insert ➔ Attachment ➔ Attachment</span>.
+            <br>- Trong hộp thoại mở ra, chọn tệp cần chèn (tệp bảng tính <code>.xlsx</code>, hình ảnh <code>.png</code>, văn bản <code>.docx</code>...) ➔ Nhấn <strong>Open</strong>.
+          </li>
+          <li><strong>c) Đính kèm siêu liên kết (Hyperlink):</strong>
+            <br>- Chọn nhánh cần gắn liên kết ➔ Chọn <span class="highlight">Insert ➔ Hyperlink</span> (hoặc nhấn <span class="kbd">Ctrl</span> + <span class="kbd">K</span>).
+            <br>- Dán đường dẫn (URL) trang web hoặc video vào ô <strong>Link to:</strong> ➔ Nhấn <strong>OK</strong>.
+          </li>
+        </ul>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">💡 Ví dụ thực tế minh họa (Dự án "Triển lãm Tin học"):</div>
+        <p>Khi nhóm học sinh lập sơ đồ tư duy chuẩn bị cho buổi <strong>Triển lãm Tin học</strong> của lớp, thay vì phải mở rời rạc nhiều thư mục, các em gắn trực tiếp dữ liệu lên từng nhánh:</p>
+        <ul class="styled-list">
+          <li>Nhánh <em>"Dự trù kinh phí"</em> ➔ Đính kèm tệp bảng tính <code>Kinhphi.xlsx</code> để tính chi phí tự động.</li>
+          <li>Nhánh <em>"Máy tính cơ học Pascal"</em> ➔ Đính kèm tệp hình ảnh <code>Pascaline.png</code> để cả nhóm xem cấu tạo bánh răng.</li>
+          <li>Nhánh <em>"Nhà khoa học Charles Babbage"</em> ➔ Đính kèm tệp tiểu sử <code>CharlesBabbage.docx</code> và gắn <strong>Hyperlink</strong> dẫn tới video mô phỏng máy phân tích trên YouTube.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🗣️ 2. Trình bày sơ đồ tư duy & Thảo luận nhóm</h2>
+      <div class="notebook-box">
+        <div class="notebook-title">✍️ NỘI DUNG GHI BÀI:</div>
+        <ul class="styled-list">
+          <li><strong>Trình bày trực quan:</strong> Sử dụng chế độ trình chiếu sơ đồ (<span class="kbd">F5</span> hoặc <span class="highlight">View ➔ Presentation Mode</span>) để phóng to từng nhánh theo thứ tự logic, đồng thời nháy đúp mở trực tiếp tệp đính kèm hoặc liên kết video ngay trên sơ đồ.</li>
+          <li><strong>Trao đổi và hợp tác hoàn thiện:</strong> Các thành viên trong nhóm quan sát, góp ý về bố cục, màu sắc, tính đầy đủ và chính xác của thông tin. Nhóm sử dụng tính năng <span class="highlight">Insert ➔ Note</span> (Ghi chú) hoặc thêm nhánh phụ để bổ sung, chỉnh sửa kịp thời.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🎬 3. Tạo bài trình chiếu sử dụng hình ảnh, sơ đồ, video hợp lí</h2>
+      <div class="notebook-box">
+        <div class="notebook-title">✍️ NỘI DUNG GHI BÀI:</div>
+        <ul class="styled-list">
+          <li><strong>Nguyên tắc thiết kế trực quan:</strong> Mỗi trang chiếu chỉ nên truyền tải một ý chính; chữ ngắn gọn (dạng từ khóa), cỡ chữ rõ ràng; kết hợp hài hòa giữa sơ đồ, hình ảnh và video minh họa.</li>
+          <li><strong>Chèn sơ đồ dòng thời gian (Timeline):</strong> Chọn <span class="highlight">Insert ➔ SmartArt</span> ➔ Chọn nhóm <strong>Process</strong> (Quy trình) ➔ Chọn mẫu <strong>Basic Timeline</strong> để biểu diễn các mốc lịch sử phát triển.</li>
+          <li><strong>Chèn hình ảnh minh họa:</strong> Chọn <span class="highlight">Insert ➔ Pictures ➔ This Device</span> để chèn ảnh từ máy tính và căn chỉnh cân đối với văn bản.</li>
+          <li><strong>Chèn video minh họa:</strong> Chọn <span class="highlight">Insert ➔ Video ➔ This Device...</span> (chèn video lưu sẵn trong máy) hoặc <em>Online Videos</em> (chèn video trực tuyến).</li>
+          <li><strong>Hợp tác chỉnh sửa nhóm:</strong> Đưa bài trình chiếu lên lưu trữ đám mây (Google Drive, OneDrive), dùng nút <span class="highlight">Share (Chia sẻ)</span> với quyền <strong>Editor (Người chỉnh sửa)</strong> để các thành viên cùng rà soát, nhận xét (<em>Comment</em>) và hoàn thiện sản phẩm.</li>
+        </ul>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">💡 Ví dụ thực tế: Khi nào nên dùng công cụ trực quan nào?</div>
+        <table class="info-table">
+          <thead>
+            <tr>
+              <th>Mục đích trình bày</th>
+              <th>Công cụ trực quan tối ưu</th>
+              <th>Ví dụ áp dụng trong bài "Lược sử máy tính"</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Trình bày các giai đoạn phát triển theo năm</td>
+              <td><strong>Sơ đồ dòng thời gian (SmartArt Timeline)</strong></td>
+              <td>Bàn tính cổ đại ➔ Pascaline (1642) ➔ Máy Babbage (1833) ➔ Máy tính điện tử.</td>
+            </tr>
+            <tr>
+              <td>Giới thiệu hình dáng thiết bị, chân dung</td>
+              <td><strong>Hình ảnh (Pictures)</strong></td>
+              <td>Chèn ảnh <code>Pascaline.png</code> bên cạnh 3 gạch đầu dòng tóm tắt ngắn gọn.</td>
+            </tr>
+            <tr>
+              <td>Mô phỏng nguyên lý hoạt động phức tạp</td>
+              <td><strong>Video minh họa (Video)</strong></td>
+              <td>Chèn đoạn phim ngắn mô phỏng cơ chế hoạt động của máy phân tích Babbage.</td>
+            </tr>
+            <tr>
+              <td>So sánh đặc điểm 5 thế hệ máy tính</td>
+              <td><strong>Bảng biểu (Table)</strong></td>
+              <td>Bảng 3 cột (Thế hệ – Linh kiện điện tử – Đặc điểm) giúp dễ đối chiếu.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHẦN 2: BÀI THỰC HÀNH SÁT VỚI BÀI HỌC -->
+  <div id="tab-practice" class="section-panel">
+    <div class="card">
+      <h2>🛠️ Bài thực hành 1: Tạo sơ đồ tư duy cấu trúc dự án (Cơ bản)</h2>
+      <p><strong>🎯 Mục tiêu:</strong> Làm quen với phần mềm MindMaple Lite, biết cách xây dựng hệ thống nhánh chính và nhánh phụ để tổ chức ý tưởng.</p>
+      <div class="example-box">
+        <div class="example-title">📋 Yêu cầu & Hướng dẫn chi tiết:</div>
+        <ol class="styled-list">
+          <li><strong>Khởi động & tạo mới:</strong> Mở <strong>MindMaple Lite</strong> ➔ Chọn <code>File ➔ New</code> (hoặc nhấn <span class="kbd">Ctrl + N</span>).</li>
+          <li><strong>Nhập chủ đề trung tâm:</strong> Nháy đúp vào khung trung tâm (<em>Central Topic</em>), gõ: <code>Triển lãm Tin học của lớp</code> ➔ nhấn <span class="kbd">Enter</span>.</li>
+          <li><strong>Tạo 4 nhánh chính (Main Topic):</strong> Chọn khung trung tâm, nhấn phím <span class="kbd">Insert</span> 4 lần để tạo 4 nhánh chính và đặt tên lần lượt là: <code>Mục tiêu</code>, <code>Nội dung trưng bày</code>, <code>Phân công nhiệm vụ</code>, <code>Dự trù kinh phí</code>.</li>
+          <li><strong>Tạo nhánh phụ (Subtopic):</strong> Chọn nhánh <em>Nội dung trưng bày</em>, nhấn phím <span class="kbd">Tab</span> để tạo 2 nhánh con: <code>Máy tính cơ học</code> và <code>Máy tính điện tử</code>. Thêm ít nhất 2 ý nhỏ cho mỗi nhánh còn lại.</li>
+          <li><strong>Lưu tệp:</strong> Nhấn <span class="kbd">Ctrl + S</span>, đặt tên tệp là <code>KeHoachTrienLam.emm</code> ➔ nhấn <strong>Save</strong>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Bài thực hành 2: Đính kèm tệp dữ liệu đa dạng vào sơ đồ tư duy (Nhiệm vụ 1)</h2>
+      <p><strong>🎯 Mục tiêu:</strong> Nhúng các tệp tài liệu (<code>Kinhphi.xlsx</code>, <code>Pascaline.png</code>, <code>CharlesBabbage.docx</code>) vào đúng nhánh nội dung trên sơ đồ tư duy.</p>
+      <div class="example-box">
+        <div class="example-title">📋 Các bước thực hiện:</div>
+        <ol class="styled-list">
+          <li>Mở tệp sơ đồ tư duy <code>LuocSu.emm</code> (hoặc tệp <code>KeHoachTrienLam.emm</code> ở Bài 1).</li>
+          <li><strong>Đính kèm tệp bảng tính:</strong> Chọn nhánh <em>Dự trù kinh phí</em> ➔ Chọn <code>Insert ➔ Attachment ➔ Attachment</code> ➔ Chọn tệp <code>Kinhphi.xlsx</code> ➔ Nhấn <strong>Open</strong>.</li>
+          <li><strong>Đính kèm tệp hình ảnh:</strong> Chọn nhánh <em>Máy tính cơ học</em> ➔ Chọn <code>Insert ➔ Attachment ➔ Attachment</code> ➔ Chọn tệp <code>Pascaline.png</code> ➔ Nhấn <strong>Open</strong>.</li>
+          <li><strong>Đính kèm tệp văn bản:</strong> Chọn nhánh <em>Charles Babbage</em> ➔ Chọn <code>Insert ➔ Attachment ➔ Attachment</code> ➔ Chọn tệp <code>CharlesBabbage.docx</code> ➔ Nhấn <strong>Open</strong>.</li>
+          <li>Nháy đúp chuột vào từng biểu tượng tệp đính kèm trên sơ đồ để kiểm tra khả năng mở tệp trực tiếp, sau đó nhấn <span class="kbd">Ctrl + S</span> để lưu lại.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Bài thực hành 3: Chèn siêu liên kết (Hyperlink) và trình bày nhóm (Nhiệm vụ 1c & 2)</h2>
+      <p><strong>🎯 Mục tiêu:</strong> Gắn liên kết video trực tuyến vào sơ đồ tư duy và sử dụng sơ đồ làm công cụ trực quan để thuyết trình, thu thập ý kiến đóng góp từ nhóm.</p>
+      <div class="example-box">
+        <div class="example-title">📋 Các bước thực hiện:</div>
+        <ol class="styled-list">
+          <li><strong>Lấy đường liên kết video:</strong> Mở trình duyệt web, tìm một video ngắn giới thiệu về <em>Charles Babbage và máy tính sai phân</em> trên YouTube và sao chép đường dẫn (URL).</li>
+          <li><strong>Chèn siêu liên kết:</strong> Trong MindMaple Lite, chọn nhánh <em>Charles Babbage</em> ➔ Chọn <code>Insert ➔ Hyperlink</code> (hoặc <span class="kbd">Ctrl + K</span>) ➔ Dán đường dẫn video vào ô <strong>Link to:</strong> ➔ Nhấn <strong>OK</strong>.</li>
+          <li><strong>Trình bày & thảo luận nhóm:</strong> Nhấn phím <span class="kbd">F5</span> để bật chế độ trình chiếu sơ đồ. Trưởng nhóm thuyết trình từ trung tâm ra các nhánh, mở trực tiếp tệp đính kèm và video minh họa.</li>
+          <li><strong>Cập nhật góp ý:</strong> Thoát chế độ trình chiếu, bổ sung góp ý từ thành viên nhóm bằng <code>Insert ➔ Note</code> (Ghi chú) hoặc thêm nhánh phụ mới rồi lưu tệp.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Bài thực hành 4: Thiết kế bài trình chiếu "Lược sử công cụ tính toán" (Nhiệm vụ 3)</h2>
+      <p><strong>🎯 Mục tiêu:</strong> Chuyển hóa thông tin từ sơ đồ tư duy thành bài trình chiếu PowerPoint có sử dụng kết hợp sơ đồ dòng thời gian, hình ảnh và video một cách hợp lý.</p>
+      <div class="notebook-box">
+        <div class="notebook-title">📋 Cấu trúc 4 trang chiếu chuẩn (Lưu tên tệp: <code>LuocSuMayTinh.pptx</code>):</div>
+        <ul class="styled-list">
+          <li><strong>Trang 1 (Trang tiêu đề):</strong> Tiêu đề chính: <code>LƯỢC SỬ CÔNG CỤ TÍNH TOÁN</code>; Tiêu đề phụ: Tên nhóm và lớp thực hiện.</li>
+          <li><strong>Trang 2 (Trang dàn ý bằng sơ đồ dòng thời gian):</strong> Chọn <code>Insert ➔ SmartArt ➔ Process ➔ Basic Timeline</code>. Nhập các mốc chính: <em>Bàn tính cổ đại ➔ Máy tính cơ học Pascaline (1642) ➔ Máy tính đa năng của Babbage (1833) ➔ Máy tính điện tử hiện đại</em>.</li>
+          <li><strong>Trang 3 (Blaise Pascal – Kết hợp hình ảnh):</strong> Dùng bố cục <em>Two Content</em>. Cột trái ghi 3 gạch đầu dòng ngắn gọn (Năm sáng chế: 1642; Tên máy: Pascaline; Chức năng: Cộng, trừ bằng bánh răng). Cột phải chọn <code>Insert ➔ Pictures</code> chèn ảnh <code>Pascaline.png</code>.</li>
+          <li><strong>Trang 4 (Charles Babbage – Kết hợp video):</strong> Dùng bố cục <em>Two Content</em>. Cột trái tóm tắt vai trò "Cha đẻ của máy tính" và nguyên lý máy phân tích (<em>Analytical Engine</em>). Cột phải chọn <code>Insert ➔ Video ➔ This Device...</code> để chèn video minh họa.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Bài thực hành 5: Rà soát, chỉnh sửa và hợp tác mở rộng (Luyện tập & Vận dụng)</h2>
+      <p><strong>🎯 Mục tiêu:</strong> Rèn luyện kỹ năng phản biện, biên tập trực quan và chia sẻ tệp làm việc nhóm trực tuyến.</p>
+      <div class="example-box">
+        <div class="example-title">📋 Yêu cầu thực hiện:</div>
+        <ol class="styled-list">
+          <li><strong>Rà soát 4 trang chiếu cũ:</strong> Kiểm tra lỗi chính tả, cỡ chữ (tiêu đề 32pt–40pt, nội dung 20pt–24pt), rút gọn đoạn văn dài thành cụm từ khóa ngắn gọn.</li>
+          <li><strong>Bổ sung Trang 5 (Đặc điểm 5 thế hệ máy tính):</strong> Chọn <code>Insert ➔ Table</code> tạo bảng 3 cột, 6 hàng (<em>Thế hệ – Linh kiện điện tử chính – Đặc điểm nổi bật</em>) từ Thế hệ 1 (đèn điện tử chân không) đến Thế hệ 5 (trí tuệ nhân tạo, vi xử lý siêu lớn).</li>
+          <li><strong>Hợp tác nhóm trực tuyến:</strong> Tải tệp <code>LuocSuMayTinh.pptx</code> lên Google Drive hoặc OneDrive ➔ Nhấn nút <strong>Share (Chia sẻ)</strong> ➔ Nhập email các thành viên và chọn quyền <strong>Editor (Người chỉnh sửa)</strong> để cùng nhận xét (<em>Comment</em>) và hoàn thiện.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHẦN 3: 20 CÂU HỎI TRẮC NGHIỆM ĐA DẠNG TƯƠNG TÁC -->
+  <div id="tab-quiz" class="section-panel">
+    <div class="quiz-header-bar">
+      <div>
+        <h2 style="color:var(--primary); font-size:1.35em;">🎯 LUYỆN TẬP TƯƠNG TÁC (20 CÂU HỎI)</h2>
+        <p style="font-size:0.9em; color:#475569;">Đáp án được tự động đảo ngẫu nhiên. Chọn hoặc hoàn thành từng câu để xem kết quả ngay!</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div class="score-badge" id="scoreBoard">Điểm: 0 / 20</div>
+        <button class="btn-tool" style="background:#d97706; border-color:#f59e0b;" onclick="initAllQuestions()">🔀 Làm lại & Đảo đáp án</button>
+      </div>
+    </div>
+
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<script>
+  /* ================= QUẢN LÝ GIAO DIỆN TIVI & TABS ================= */
+  let currentFontSize = 20;
+  let boardFontSize = 26;
+
+  function changeFontSize(delta) {
+    currentFontSize = Math.min(34, Math.max(16, currentFontSize + delta));
+    document.documentElement.style.setProperty('--base-size', currentFontSize + 'px');
+    setTimeout(redrawAllSVGs, 100);
+  }
+
+  function changeBoardFont(delta) {
+    boardFontSize = Math.min(42, Math.max(20, boardFontSize + delta));
+    document.getElementById('boardContent').style.fontSize = boardFontSize + 'px';
+  }
+
+  function toggleBoard(show) {
+    const overlay = document.getElementById('boardOverlay');
+    if (show) {
+      overlay.classList.add('open');
+      document.getElementById('boardContent').style.fontSize = boardFontSize + 'px';
+    } else {
+      overlay.classList.remove('open');
+    }
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    setTimeout(redrawAllSVGs, 100);
+  }
+
+  /* ================= TIỆN ÍCH XÁO TRỘN MẢNG ================= */
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  /* ================= DỮ LIỆU 20 CÂU HỎI ĐA DẠNG ================= */
+  const questionsData = [
+    // --- DẠNG 1: TRẮC NGHIỆM 4 ĐÁP ÁN CHỌN 1 (8 CÂU) ---
+    {
+      id: 1,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Trong phần mềm tạo sơ đồ tư duy MindMaple Lite, để đính kèm một tệp tài liệu (như tệp bảng tính, hình ảnh, văn bản) vào nhánh đang chọn, ta thực hiện thao tác nào?',
+      options: [
+        { text: 'Chọn Insert ➔ Attachment ➔ Attachment, chọn tệp rồi nhấn Open.', correct: true },
+        { text: 'Chọn Insert ➔ Hyperlink, gõ tên tệp rồi nhấn Cancel.', correct: false },
+        { text: 'Chọn File ➔ Print để in trực tiếp tệp tài liệu ra giấy.', correct: false },
+        { text: 'Nhấn tổ hợp phím Ctrl + Z để tự động chèn tệp vào sơ đồ.', correct: false }
+      ],
+      explanation: 'Lệnh Insert ➔ Attachment ➔ Attachment cho phép nhúng trực tiếp các tệp tin (Excel, Word, hình ảnh...) vào nhánh của sơ đồ tư duy.'
+    },
+    {
+      id: 2,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Để gắn đường liên kết (URL) dẫn tới một video trực tuyến trên Internet vào một nhánh của sơ đồ tư duy MindMaple Lite, ta sử dụng lệnh nào?',
+      options: [
+        { text: 'Insert ➔ Hyperlink (hoặc nhấn tổ hợp phím Ctrl + K).', correct: true },
+        { text: 'Insert ➔ Attachment ➔ Attachment.', correct: false },
+        { text: 'View ➔ Presentation Mode.', correct: false },
+        { text: 'File ➔ Save As.', correct: false }
+      ],
+      explanation: 'Lệnh Insert ➔ Hyperlink (Ctrl + K) dùng để chèn siêu liên kết dẫn tới trang web hoặc video trực tuyến vào ô Link to:.'
+    },
+    {
+      id: 3,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Tệp sơ đồ tư duy được tạo và lưu mặc định từ phần mềm MindMaple Lite có phần mở rộng là gì?',
+      options: [
+        { text: '.emm', correct: true },
+        { text: '.pptx', correct: false },
+        { text: '.xlsx', correct: false },
+        { text: '.docx', correct: false }
+      ],
+      explanation: 'Phần mềm MindMaple Lite lưu tệp sơ đồ tư duy với đuôi mở rộng mặc định là .emm (ví dụ: LuocSu.emm).'
+    },
+    {
+      id: 4,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Trong phần mềm MindMaple Lite, phím tắt nào giúp tạo nhanh một nhánh phụ (Subtopic) từ nhánh đang chọn?',
+      options: [
+        { text: 'Phím Tab', correct: true },
+        { text: 'Phím Esc', correct: false },
+        { text: 'Phím Caps Lock', correct: false },
+        { text: 'Phím Delete', correct: false }
+      ],
+      explanation: 'Phím Insert dùng để tạo nhánh cùng cấp (Topic), còn phím Tab dùng để tạo nhanh một nhánh con/nhánh phụ (Subtopic).'
+    },
+    {
+      id: 5,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Khi trình bày các mốc thời gian phát triển của công cụ tính toán trong phần mềm trình chiếu PowerPoint, công cụ trực quan nào là hợp lý nhất?',
+      options: [
+        { text: 'Sơ đồ dòng thời gian trong Insert ➔ SmartArt (nhóm Process).', correct: true },
+        { text: 'Một đoạn văn bản dài 20 dòng không có ngắt dòng.', correct: false },
+        { text: 'Chèn một tệp âm thanh nền kéo dài 10 phút.', correct: false },
+        { text: 'Chỉ sử dụng duy nhất một bức ảnh chân dung nhỏ ở góc trang.', correct: false }
+      ],
+      explanation: 'Sơ đồ dòng thời gian (Timeline trong SmartArt) giúp người xem nắm bắt ngay trình tự các mốc lịch sử một cách trực quan, mạch lạc.'
+    },
+    {
+      id: 6,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Để chèn một tệp video minh họa đã lưu sẵn trong máy tính vào trang chiếu PowerPoint, em thực hiện thao tác nào?',
+      options: [
+        { text: 'Chọn Insert ➔ Video ➔ This Device... rồi chọn tệp video và nhấn Insert.', correct: true },
+        { text: 'Chọn Insert ➔ Pictures ➔ Online Pictures.', correct: false },
+        { text: 'Chọn Design ➔ Slide Size ➔ Widescreen.', correct: false },
+        { text: 'Chọn Transitions ➔ Fade.', correct: false }
+      ],
+      explanation: 'Lệnh Insert ➔ Video ➔ This Device... cho phép chèn tệp video từ bộ nhớ máy tính vào trang chiếu.'
+    },
+    {
+      id: 7,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Việc đính kèm dữ liệu đa phương tiện (bảng tính, hình ảnh, văn bản, liên kết video) vào sơ đồ tư duy mang lại lợi ích chính nào?',
+      options: [
+        { text: 'Giúp lưu trữ tập trung, mở nhanh tài liệu minh họa ngay khi thảo luận mà giữ cho sơ đồ gọn gàng.', correct: true },
+        { text: 'Giúp máy tính tự động kết nối Internet mà không cần mạng Wi-Fi.', correct: false },
+        { text: 'Làm cho dung lượng ổ cứng tăng gấp 100 lần để máy chạy nhanh hơn.', correct: false },
+        { text: 'Biến mọi tệp hình ảnh thành tệp bảng tính Excel.', correct: false }
+      ],
+      explanation: 'Đính kèm dữ liệu giúp sơ đồ tư duy vừa cô đọng ý chính bằng từ khóa, vừa truy xuất ngay được tài liệu chi tiết khi cần trình bày hoặc trao đổi nhóm.'
+    },
+    {
+      id: 8,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Để các thành viên trong nhóm có thể cùng trực tiếp chỉnh sửa một bài trình chiếu chia sẻ trực tuyến (trên Google Drive hoặc OneDrive), người chia sẻ cần cấp quyền gì?',
+      options: [
+        { text: 'Quyền Người chỉnh sửa (Editor).', correct: true },
+        { text: 'Quyền Chỉ xem (Viewer).', correct: false },
+        { text: 'Quyền Khóa tệp vĩnh viễn.', correct: false },
+        { text: 'Không cần chia sẻ liên kết cho ai.', correct: false }
+      ],
+      explanation: 'Quyền Editor (Người chỉnh sửa) cho phép các thành viên trong nhóm cùng biên tập nội dung, chèn hình ảnh/sơ đồ và hoàn thiện sản phẩm chung.'
+    },
+
+    // --- DẠNG 2: KÉO THẢ TỪ / CỤM TỪ VÀO Ô TRỐNG (3 CÂU) ---
+    {
+      id: 9,
+      type: 'drag',
+      typeLabel: '🔹 Kéo thả từ/cụm từ vào ô trống (hoặc chạm thẻ từ rồi chạm ô trống)',
+      question: 'Hoàn thiện quy trình đính kèm tệp và siêu liên kết trong phần mềm MindMaple Lite:',
+      chips: [
+        { id: 'c1', text: '📎 Attachment', icon: '📎' },
+        { id: 'c2', text: '🔗 Hyperlink', icon: '🔗' },
+        { id: 'c3', text: '🌐 Link to:', icon: '🌐' },
+        { id: 'c4', text: '🗑️ Delete', icon: '🗑️' }
+      ],
+      segments: [
+        'Để đính kèm tệp văn bản, hình ảnh hoặc bảng tính vào một nhánh của sơ đồ tư duy, ta chọn Insert ➔ ',
+        { slotId: 's1', answer: '📎 Attachment' },
+        '. Để gắn đường dẫn tới video trực tuyến, ta chọn Insert ➔ ',
+        { slotId: 's2', answer: '🔗 Hyperlink' },
+        ' và dán địa chỉ URL vào ô ',
+        { slotId: 's3', answer: '🌐 Link to:' },
+        '.'
+      ],
+      explanation: 'Insert ➔ Attachment dùng để đính kèm tệp; Insert ➔ Hyperlink và ô Link to: dùng để gắn đường liên kết web/video.'
+    },
+    {
+      id: 10,
+      type: 'drag',
+      typeLabel: '🔹 Kéo thả từ/cụm từ vào ô trống',
+      question: 'Lựa chọn công cụ trực quan tương ứng với từng nội dung trong bài trình chiếu "Lược sử công cụ tính toán":',
+      chips: [
+        { id: 'b1', text: '⏳ sơ đồ dòng thời gian', icon: '⏳' },
+        { id: 'b2', text: '🖼️ hình ảnh', icon: '🖼️' },
+        { id: 'b3', text: '🎬 video', icon: '🎬' },
+        { id: 'b4', text: '🎵 tệp nhạc chuông', icon: '🎵' }
+      ],
+      segments: [
+        'Trang dàn ý trình bày các mốc lịch sử nên dùng ',
+        { slotId: 's1', answer: '⏳ sơ đồ dòng thời gian' },
+        '. Trang giới thiệu máy tính cơ học Pascaline nên chèn ',
+        { slotId: 's2', answer: '🖼️ hình ảnh' },
+        ' minh họa. Trang giới thiệu nguyên lý hoạt động máy phân tích của Charles Babbage nên chèn thêm ',
+        { slotId: 's3', answer: '🎬 video' },
+        ' để sinh động, dễ hiểu.'
+      ],
+      explanation: 'Sơ đồ dòng thời gian dùng cho các mốc lịch sử; hình ảnh dùng minh họa máy Pascaline; video dùng mô phỏng máy của Babbage.'
+    },
+    {
+      id: 11,
+      type: 'drag',
+      typeLabel: '🔹 Kéo thả từ/cụm từ vào ô trống',
+      question: 'Hoàn thiện các bước tổ chức trình bày và hoàn thiện sản phẩm nhóm:',
+      chips: [
+        { id: 'w1', text: '🖥️ Presentation Mode (F5)', icon: '🖥️' },
+        { id: 'w2', text: '📝 Note (Ghi chú)', icon: '📝' },
+        { id: 'w3', text: '🤝 Editor (Người chỉnh sửa)', icon: '🤝' },
+        { id: 'w4', text: '🔒 Chỉ đọc', icon: '🔒' }
+      ],
+      segments: [
+        'Khi thuyết trình sơ đồ tư duy trước nhóm, trưởng nhóm bật chế độ ',
+        { slotId: 's1', answer: '🖥️ Presentation Mode (F5)' },
+        '. Sau khi thảo luận, nhóm ghi lại ý kiến đóng góp bằng công cụ ',
+        { slotId: 's2', answer: '📝 Note (Ghi chú)' },
+        '. Khi chia sẻ bài trình chiếu lên đám mây để cùng sửa, cần cấp quyền ',
+        { slotId: 's3', answer: '🤝 Editor (Người chỉnh sửa)' },
+        '.'
+      ],
+      explanation: 'F5 bật trình chiếu sơ đồ; Note ghi lại nhận xét; quyền Editor cho phép các thành viên cùng chỉnh sửa.'
+    },
+
+    // --- DẠNG 3: NỐI CỘT A VỚI CỘT B BẰNG ĐƯỜNG NỐI TRỰC QUAN (3 CÂU) ---
+    {
+      id: 12,
+      type: 'match',
+      typeLabel: '🔹 Nối cột A với cột B bằng đường nối trực quan (Chạm 1 mục bên trái rồi chạm 1 mục bên phải)',
+      question: 'Nối tên tệp/dữ liệu ở Cột A với nội dung minh họa tương ứng ở Cột B trong dự án Triển lãm Tin học:',
+      leftItems: [
+        { id: 'L1', text: '1. Tệp bảng tính Kinhphi.xlsx' },
+        { id: 'L2', text: '2. Tệp hình ảnh Pascaline.png' },
+        { id: 'L3', text: '3. Tệp văn bản CharlesBabbage.docx' },
+        { id: 'L4', text: '4. Đường liên kết (Hyperlink)' }
+      ],
+      rightItems: [
+        { id: 'R1', text: 'Tính toán dự trù chi phí tổ chức triển lãm.', matchWith: 'L1' },
+        { id: 'R2', text: 'Minh họa cấu tạo máy tính cơ học đầu tiên.', matchWith: 'L2' },
+        { id: 'R3', text: 'Trình bày tiểu sử nhà khoa học Charles Babbage.', matchWith: 'L3' },
+        { id: 'R4', text: 'Dẫn tới video giới thiệu máy tính trên Internet.', matchWith: 'L4' }
+      ],
+      explanation: 'Kinhphi.xlsx tính chi phí; Pascaline.png minh họa máy Pascaline; CharlesBabbage.docx chứa tiểu sử; Hyperlink dẫn tới video trực tuyến.'
+    },
+    {
+      id: 13,
+      type: 'match',
+      typeLabel: '🔹 Nối cột A với cột B bằng đường nối trực quan',
+      question: 'Nối thao tác/lệnh ở Cột A với chức năng đúng ở Cột B:',
+      leftItems: [
+        { id: 'L1', text: '1. Insert ➔ Attachment ➔ Attachment' },
+        { id: 'L2', text: '2. Insert ➔ Hyperlink (Ctrl + K)' },
+        { id: 'L3', text: '3. Insert ➔ SmartArt ➔ Process' },
+        { id: 'L4', text: '4. Insert ➔ Video ➔ This Device...' }
+      ],
+      rightItems: [
+        { id: 'R1', text: 'Đính kèm tệp tài liệu vào nhánh sơ đồ tư duy.', matchWith: 'L1' },
+        { id: 'R2', text: 'Chèn siêu liên kết tới trang web hoặc video.', matchWith: 'L2' },
+        { id: 'R3', text: 'Tạo sơ đồ quy trình hoặc dòng thời gian.', matchWith: 'L3' },
+        { id: 'R4', text: 'Chèn tệp video từ máy tính vào trang chiếu.', matchWith: 'L4' }
+      ],
+      explanation: 'Mỗi lệnh trong nhóm Insert đều gắn với chức năng chèn đối tượng trực quan tương ứng.'
+    },
+    {
+      id: 14,
+      type: 'match',
+      typeLabel: '🔹 Nối cột A với cột B bằng đường nối trực quan',
+      question: 'Nối công cụ trực quan ở Cột A với ưu điểm nổi bật khi trao đổi và hợp tác ở Cột B:',
+      leftItems: [
+        { id: 'L1', text: '1. Sơ đồ tư duy có đính kèm tệp' },
+        { id: 'L2', text: '2. Sơ đồ dòng thời gian (Timeline)' },
+        { id: 'L3', text: '3. Bảng biểu (Table) so sánh' },
+        { id: 'L4', text: '4. Tính năng Share & Comment trực tuyến' }
+      ],
+      rightItems: [
+        { id: 'R1', text: 'Hệ thống hóa ý tưởng và truy xuất nhanh tài liệu gốc.', matchWith: 'L1' },
+        { id: 'R2', text: 'Làm nổi bật trình tự các mốc lịch sử phát triển.', matchWith: 'L2' },
+        { id: 'R3', text: 'Giúp đối chiếu đặc điểm giữa các đối tượng rõ ràng.', matchWith: 'L3' },
+        { id: 'R4', text: 'Giúp các thành viên nhóm cùng góp ý và sửa bài từ xa.', matchWith: 'L4' }
+      ],
+      explanation: 'Lựa chọn đúng công cụ trực quan giúp nâng cao hiệu quả truyền đạt thông tin và làm việc nhóm.'
+    },
+
+    // --- DẠNG 4: XỬ LÝ TÌNH HUỐNG (3 CÂU) ---
+    {
+      id: 15,
+      type: 'mcq',
+      typeLabel: '🔹 Xử lý tình huống thực tế',
+      question: 'Tình huống 1: Nhóm của Minh tạo sơ đồ tư duy trên MindMaple Lite. Khi sao chép tệp sơ đồ sang máy tính phòng thực hành để trình chiếu, Minh nháy đúp vào nhánh video thì không mở được vì phòng máy bị mất mạng Internet. Cách khắc phục tốt nhất để lần sau không gặp sự cố này là gì?',
+      options: [
+        { text: 'Tải sẵn tệp video về máy tính và dùng lệnh Insert ➔ Attachment để đính kèm trực tiếp tệp video vào sơ đồ.', correct: true },
+        { text: 'Xóa bỏ nhánh Charles Babbage khỏi sơ đồ tư duy.', correct: false },
+        { text: 'Chép toàn bộ nội dung kịch bản video thành một đoạn văn dài 3 trang giấy.', correct: false },
+        { text: 'Đổi tên tệp sơ đồ tư duy từ .emm sang .mp4.', correct: false }
+      ],
+      explanation: 'Hyperlink cần kết nối Internet để mở liên kết trực tuyến; khi không có mạng, đính kèm tệp trực tiếp (Attachment) từ máy tính sẽ đảm bảo mở được ngay.'
+    },
+    {
+      id: 16,
+      type: 'mcq',
+      typeLabel: '🔹 Xử lý tình huống thực tế',
+      question: 'Tình huống 2: Khi thiết kế trang chiếu giới thiệu về máy tính cơ học Pascaline, bạn Lan chép nguyên 3 đoạn văn dài từ sách giáo khoa dán kín màn hình khiến chữ rất nhỏ và không còn chỗ chèn hình ảnh. Em hãy tư vấn cho Lan cách chỉnh sửa hợp lý nhất:',
+      options: [
+        { text: 'Rút gọn văn bản thành 3–4 gạch đầu dòng chứa từ khóa chính, tăng cỡ chữ lên 24pt và chèn hình ảnh Pascaline.png bên cạnh.', correct: true },
+        { text: 'Giảm cỡ chữ xuống 10pt để có thêm chỗ trống chèn hình ảnh.', correct: false },
+        { text: 'Xóa hết chữ trên trang chiếu, chỉ để lại một bức ảnh không có chú thích.', correct: false },
+        { text: 'Giữ nguyên 3 đoạn văn dài và chèn hình ảnh đè lên trên mặt chữ.', correct: false }
+      ],
+      explanation: 'Trang chiếu trực quan cần cô đọng thông tin bằng từ khóa, cỡ chữ đủ lớn (từ 20pt–24pt trở lên) và bố trí cân đối với hình ảnh minh họa.'
+    },
+    {
+      id: 17,
+      type: 'mcq',
+      typeLabel: '🔹 Xử lý tình huống thực tế',
+      question: 'Tình huống 3: Nhóm 4 bạn được giao nhiệm vụ bổ sung nội dung "Đặc điểm của 5 thế hệ máy tính" vào tệp LuocSuMayTinh.pptx trong vòng 1 ngày tại nhà. Phương án hợp tác nào giúp cả nhóm hoàn thành nhanh và đồng bộ nhất?',
+      options: [
+        { text: 'Đưa tệp lên Google Drive/OneDrive, chia sẻ quyền Editor cho cả 4 bạn, phân công mỗi bạn phụ trách 1–2 thế hệ và dùng tính năng Comment để rà soát chung.', correct: true },
+        { text: 'Mỗi bạn tự làm một tệp PowerPoint riêng biệt trên máy cá nhân với màu sắc hoàn toàn khác nhau rồi nộp cả 4 tệp.', correct: false },
+        { text: 'Một bạn làm xong rồi chụp ảnh màn hình gửi qua tin nhắn để các bạn khác gõ lại từ đầu.', correct: false },
+        { text: 'Chỉ gửi tệp với quyền Chỉ xem (Viewer) cho các thành viên khác.', correct: false }
+      ],
+      explanation: 'Sử dụng công cụ lưu trữ đám mây và chia sẻ quyền Editor giúp cả nhóm cùng làm việc đồng thời trên một phiên bản duy nhất.'
+    },
+
+    // --- DẠNG 5: TRẮC NGHIỆM ĐÚNG – SAI (3 CÂU) ---
+    {
+      id: 18,
+      type: 'tf',
+      typeLabel: '🔹 Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng phát biểu)',
+      question: 'Đánh giá tính Đúng / Sai của các phát biểu sau về sử dụng sơ đồ tư duy trong trao đổi và hợp tác:',
+      statements: [
+        { id: 'st1', text: 'a) Sơ đồ tư duy có thể đính kèm đồng thời tệp văn bản, bảng tính, hình ảnh và siêu liên kết.', answer: true },
+        { id: 'st2', text: 'b) Trong MindMaple Lite, lệnh Insert ➔ Hyperlink dùng để đính kèm một tệp Excel lưu trên ổ đĩa D.', answer: false },
+        { id: 'st3', text: 'c) Chế độ Presentation Mode (F5) giúp trình chiếu sơ đồ tư duy trực quan theo từng nhánh.', answer: true },
+        { id: 'st4', text: 'd) Sau khi lập xong sơ đồ tư duy, các thành viên nhóm không nên trao đổi hay chỉnh sửa thêm.', answer: false }
+      ],
+      explanation: 'a) Đúng; b) Sai (đính kèm tệp phải dùng Insert ➔ Attachment); c) Đúng; d) Sai (cần thảo luận nhóm để bổ sung và hoàn thiện).'
+    },
+    {
+      id: 19,
+      type: 'tf',
+      typeLabel: '🔹 Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng phát biểu)',
+      question: 'Đánh giá tính Đúng / Sai về thiết kế bài trình chiếu sử dụng công cụ trực quan:',
+      statements: [
+        { id: 'st1', text: 'a) Sơ đồ dòng thời gian (SmartArt Timeline) rất phù hợp để trình bày lược sử phát triển của máy tính.', answer: true },
+        { id: 'st2', text: 'b) Càng chèn nhiều hiệu ứng chuyển động nhấp nháy và nhiều chữ trên một trang chiếu thì bài càng chuyên nghiệp.', answer: false },
+        { id: 'st3', text: 'c) Hình ảnh và video minh họa cần phù hợp với chủ đề, rõ nét và bố trí cân đối với văn bản.', answer: true },
+        { id: 'st4', text: 'd) Có thể dùng bảng biểu (Table) để tóm tắt đặc điểm của 5 thế hệ máy tính một cách khoa học.', answer: true }
+      ],
+      explanation: 'a, c, d) Đều đúng; b) Sai (nhồi nhét nhiều chữ và hiệu ứng gây rối mắt, giảm hiệu quả truyền đạt).'
+    },
+    {
+      id: 20,
+      type: 'tf',
+      typeLabel: '🔹 Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng phát biểu)',
+      question: 'Đánh giá tính Đúng / Sai về kỹ năng hợp tác và rà soát sản phẩm số:',
+      statements: [
+        { id: 'st1', text: 'a) Khi chia sẻ bài trình chiếu để các bạn cùng sửa, cần chọn quyền Người chỉnh sửa (Editor).', answer: true },
+        { id: 'st2', text: 'b) Tính năng Bình luận (Comment) giúp các thành viên góp ý trực tiếp vào từng trang chiếu mà không làm hỏng bố cục gốc.', answer: true },
+        { id: 'st3', text: 'c) Khi lấy hình ảnh hoặc video từ Internet đưa vào bài trình chiếu, không cần quan tâm đến độ phân giải hay tính chính xác của nội dung.', answer: false },
+        { id: 'st4', text: 'd) Trước khi trình bày trước lớp, cả nhóm nên rà soát lại lỗi chính tả, cỡ chữ và kiểm tra chạy thử video đính kèm.', answer: true }
+      ],
+      explanation: 'a, b, d) Đều đúng; c) Sai (cần chọn lọc hình ảnh/video rõ nét, nội dung chính xác và phù hợp với bài học).'
+    }
+  ];
+
+  /* ================= TRẠNG THÁI CHẤM ĐIỂM & TƯƠNG TÁC ================= */
+  let scores = {};
+  let activeDragChip = null;
+  let activeMatchLeft = null;
+  let matchConnections = {};
+
+  function updateScoreBoard() {
+    const total = Object.values(scores).reduce((sum, v) => sum + (v ? 1 : 0), 0);
+    document.getElementById('scoreBoard').textContent = `Điểm: ${total} / ${questionsData.length}`;
+  }
+
+  function initAllQuestions() {
+    scores = {};
+    activeDragChip = null;
+    activeMatchLeft = null;
+    matchConnections = {};
+    updateScoreBoard();
+
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+
+    questionsData.forEach((q, idx) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.id = `q-card-${q.id}`;
+
+      let html = `
+        <div class="q-type-tag">${q.typeLabel}</div>
+        <div class="q-title">Câu ${idx + 1}: ${q.question}</div>
+      `;
+
+      if (q.type === 'mcq') {
+        const shuffledOpts = shuffleArray(q.options);
+        const letters = ['A', 'B', 'C', 'D'];
+        html += `<div class="options-grid" id="opts-${q.id}">`;
+        shuffledOpts.forEach((opt, i) => {
+          html += `
+            <button class="opt-btn" data-correct="${opt.correct}" onclick="handleMCQ(${q.id}, this)">
+              <span class="opt-letter">${letters[i]}</span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } 
+      else if (q.type === 'drag') {
+        const shuffledChips = shuffleArray(q.chips);
+        html += `<div class="drag-bank" id="bank-${q.id}">`;
+        shuffledChips.forEach(chip => {
+          html += `
+            <div class="drag-chip" draggable="true" data-qid="${q.id}" data-text="${chip.text}"
+                 ondragstart="onDragStart(event)" onclick="onChipClick(this)">
+              ${chip.text}
+            </div>
+          `;
+        });
+        html += `</div><div class="drop-sentence" id="sentence-${q.id}">`;
+        q.segments.forEach(seg => {
+          if (typeof seg === 'string') {
+            html += `<span>${seg}</span>`;
+          } else {
+            html += `<span class="drop-zone" data-qid="${q.id}" data-answer="${seg.answer}"
+                          ondragover="onDragOver(event)" ondragleave="onDragLeave(event)"
+                          ondrop="onDrop(event)" onclick="onZoneClick(this)">[ Thả vào đây ]</span>`;
+          }
+        });
+        html += `</div>
+          <div>
+            <button class="btn-check" onclick="checkDragQuestion(${q.id})">✅ Kiểm tra kết quả</button>
+            <button class="btn-reset-sm" onclick="resetDragQuestion(${q.id})">🔄 Đặt lại câu này</button>
+          </div>
+        `;
+      } 
+      else if (q.type === 'match') {
+        matchConnections[q.id] = {};
+        const shuffledLeft = shuffleArray(q.leftItems);
+        const shuffledRight = shuffleArray(q.rightItems);
+
+        html += `
+          <div class="match-container" id="match-box-${q.id}">
+            <svg class="match-svg" id="svg-${q.id}"></svg>
+            <div class="match-col">
+              ${shuffledLeft.map(item => `
+                <div class="match-item" id="node-${q.id}-${item.id}" data-qid="${q.id}" data-side="left" data-id="${item.id}" onclick="onMatchClick(this)">
+                  <span>${item.text}</span>
+                  <span class="dot-anchor"></span>
+                </div>
+              `).join('')}
+            </div>
+            <div></div>
+            <div class="match-col">
+              ${shuffledRight.map(item => `
+                <div class="match-item" id="node-${q.id}-${item.id}" data-qid="${q.id}" data-side="right" data-id="${item.id}" data-matchwith="${item.matchWith}" onclick="onMatchClick(this)">
+                  <span class="dot-anchor"></span>
+                  <span>${item.text}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div>
+            <button class="btn-check" onclick="checkMatchQuestion(${q.id})">✅ Kiểm tra đường nối</button>
+            <button class="btn-reset-sm" onclick="resetMatchQuestion(${q.id})">🔄 Xóa đường nối</button>
+          </div>
+        `;
+      } 
+      else if (q.type === 'tf') {
+        const shuffledStmts = shuffleArray(q.statements);
+        html += `<div id="tf-list-${q.id}">`;
+        shuffledStmts.forEach((st, sIdx) => {
+          html += `
+            <div class="tf-row" data-answer="${st.answer}" id="tf-row-${q.id}-${sIdx}">
+              <div class="tf-text">${st.text}</div>
+              <div class="tf-btns">
+                <button class="tf-choice" data-val="true" onclick="selectTF(this)">✔️ Đúng</button>
+                <button class="tf-choice" data-val="false" onclick="selectTF(this)">❌ Sai</button>
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>
+          <div>
+            <button class="btn-check" onclick="checkTFQuestion(${q.id})">✅ Kiểm tra Đúng/Sai</button>
+          </div>
+        `;
+      }
+
+      html += `<div class="feedback-box" id="fb-${q.id}"></div>`;
+      card.innerHTML = html;
+      container.appendChild(card);
+    });
+  }
+
+  /* ================= XỬ LÝ DẠNG 1 & 4: CHỌN 1 ĐÁP ÁN ================= */
+  function handleMCQ(qId, btn) {
+    const optsContainer = document.getElementById(`opts-${qId}`);
+    const buttons = optsContainer.querySelectorAll('.opt-btn');
+    const isCorrect = btn.dataset.correct === 'true';
+    const qObj = questionsData.find(x => x.id === qId);
+
+    buttons.forEach(b => {
+      b.disabled = true;
+      if (b.dataset.correct === 'true') {
+        b.classList.add('correct');
+      }
+    });
+
+    if (!isCorrect) {
+      btn.classList.add('wrong');
+    }
+
+    scores[qId] = isCorrect;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${isCorrect ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${isCorrect ? '🎉 Chính xác! ' : '❌ Chưa chính xác! '} ${qObj.explanation}`;
+  }
+
+  /* ================= XỬ LÝ DẠNG 2: KÉO THẢ & CHẠM-CHỌN ================= */
+  function onDragStart(e) {
+    e.dataTransfer.setData('text/plain', e.target.dataset.text);
+    e.dataTransfer.setData('qid', e.target.dataset.qid);
+  }
+
+  function onDragOver(e) {
+    e.preventDefault();
+    e.currentTarget.classList.add('drag-over');
+  }
+
+  function onDragLeave(e) {
+    e.currentTarget.classList.remove('drag-over');
+  }
+
+  function onDrop(e) {
+    e.preventDefault();
+    const zone = e.currentTarget;
+    zone.classList.remove('drag-over');
+    const text = e.dataTransfer.getData('text/plain');
+    const srcQid = e.dataTransfer.getData('qid');
+    if (srcQid !== zone.dataset.qid) return;
+    fillDropZone(zone, text);
+  }
+
+  function onChipClick(chip) {
+    document.querySelectorAll('.drag-chip').forEach(c => c.classList.remove('selected-chip'));
+    if (activeDragChip === chip) {
+      activeDragChip = null;
+    } else {
+      activeDragChip = chip;
+      chip.classList.add('selected-chip');
+    }
+  }
+
+  function onZoneClick(zone) {
+    if (activeDragChip && activeDragChip.dataset.qid === zone.dataset.qid) {
+      fillDropZone(zone, activeDragChip.dataset.text);
+      activeDragChip.classList.remove('selected-chip');
+      activeDragChip = null;
+    } else if (zone.dataset.filled === 'true') {
+      zone.textContent = '[ Thả vào đây ]';
+      zone.dataset.filled = 'false';
+      zone.classList.remove('filled', 'correct-slot', 'wrong-slot');
+    }
+  }
+
+  function fillDropZone(zone, text) {
+    zone.textContent = text;
+    zone.dataset.filled = 'true';
+    zone.classList.add('filled');
+    zone.classList.remove('correct-slot', 'wrong-slot');
+  }
+
+  function resetDragQuestion(qId) {
+    const sentence = document.getElementById(`sentence-${qId}`);
+    sentence.querySelectorAll('.drop-zone').forEach(z => {
+      z.textContent = '[ Thả vào đây ]';
+      z.dataset.filled = 'false';
+      z.classList.remove('filled', 'correct-slot', 'wrong-slot');
+    });
+    document.getElementById(`fb-${qId}`).className = 'feedback-box';
+    scores[qId] = false;
+    updateScoreBoard();
+  }
+
+  function checkDragQuestion(qId) {
+    const sentence = document.getElementById(`sentence-${qId}`);
+    const zones = sentence.querySelectorAll('.drop-zone');
+    const qObj = questionsData.find(x => x.id === qId);
+    let allRight = true;
+
+    zones.forEach(z => {
+      const val = z.textContent.trim();
+      const ans = z.dataset.answer.trim();
+      z.classList.remove('correct-slot', 'wrong-slot');
+      if (val === ans) {
+        z.classList.add('correct-slot');
+      } else {
+        z.classList.add('wrong-slot');
+        allRight = false;
+      }
+    });
+
+    scores[qId] = allRight;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${allRight ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${allRight ? '🎉 Tuyệt vời! Em đã điền đúng tất cả các ô trống.' : '❌ Có ô trống chưa chính xác (màu đỏ). Hãy sửa lại nhé!'}<br>💡 Giải thích: ${qObj.explanation}`;
+  }
+
+  /* ================= XỬ LÝ DẠNG 3: NỐI CỘT TRỰC QUAN SVG ================= */
+  function onMatchClick(node) {
+    const qId = parseInt(node.dataset.qid);
+    const side = node.dataset.side;
+    const id = node.dataset.id;
+
+    if (side === 'left') {
+      document.querySelectorAll(`#match-box-${qId} .match-item`).forEach(el => el.classList.remove('active-node'));
+      node.classList.add('active-node');
+      activeMatchLeft = { qId, id };
+    } else if (side === 'right' && activeMatchLeft && activeMatchLeft.qId === qId) {
+      for (const lKey in matchConnections[qId]) {
+        if (matchConnections[qId][lKey] === id) {
+          delete matchConnections[qId][lKey];
+        }
+      }
+      matchConnections[qId][activeMatchLeft.id] = id;
+      document.querySelectorAll(`#match-box-${qId} .match-item`).forEach(el => el.classList.remove('active-node', 'correct-node', 'wrong-node'));
+      activeMatchLeft = null;
+      drawSVGForQuestion(qId, false);
+    }
+  }
+
+  function drawSVGForQuestion(qId, showValidation) {
+    const box = document.getElementById(`match-box-${qId}`);
+    if (!box) return;
+    const svg = document.getElementById(`svg-${qId}`);
+    const boxRect = box.getBoundingClientRect();
+    svg.innerHTML = '';
+
+    box.querySelectorAll('.match-item').forEach(el => el.classList.remove('matched-node', 'correct-node', 'wrong-node'));
+
+    const conns = matchConnections[qId] || {};
+    for (const [lId, rId] of Object.entries(conns)) {
+      const lEl = document.getElementById(`node-${qId}-${lId}`);
+      const rEl = document.getElementById(`node-${qId}-${rId}`);
+      if (!lEl || !rEl) continue;
+
+      const lDot = lEl.querySelector('.dot-anchor').getBoundingClientRect();
+      const rDot = rEl.querySelector('.dot-anchor').getBoundingClientRect();
+
+      const x1 = lDot.left + lDot.width / 2 - boxRect.left;
+      const y1 = lDot.top + lDot.height / 2 - boxRect.top;
+      const x2 = rDot.left + rDot.width / 2 - boxRect.left;
+      const y2 = rDot.top + rDot.height / 2 - boxRect.top;
+
+      let strokeColor = '#2563eb';
+      if (showValidation) {
+        const isPairRight = rEl.dataset.matchwith === lId;
+        strokeColor = isPairRight ? '#15803d' : '#b91c1c';
+        lEl.classList.add(isPairRight ? 'correct-node' : 'wrong-node');
+        rEl.classList.add(isPairRight ? 'correct-node' : 'wrong-node');
+      } else {
+        lEl.classList.add('matched-node');
+        rEl.classList.add('matched-node');
+      }
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const cx1 = x1 + (x2 - x1) * 0.4;
+      const cx2 = x2 - (x2 - x1) * 0.4;
+      path.setAttribute('d', `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}`);
+      path.setAttribute('stroke', strokeColor);
+      path.setAttribute('stroke-width', '5');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(path);
+    }
+  }
+
+  function redrawAllSVGs() {
+    questionsData.filter(q => q.type === 'match').forEach(q => drawSVGForQuestion(q.id, false));
+  }
+
+  window.addEventListener('resize', redrawAllSVGs);
+
+  function resetMatchQuestion(qId) {
+    matchConnections[qId] = {};
+    activeMatchLeft = null;
+    drawSVGForQuestion(qId, false);
+    document.getElementById(`fb-${qId}`).className = 'feedback-box';
+    scores[qId] = false;
+    updateScoreBoard();
+  }
+
+  function checkMatchQuestion(qId) {
+    const qObj = questionsData.find(x => x.id === qId);
+    const conns = matchConnections[qId] || {};
+    const totalNeeded = qObj.leftItems.length;
+    let rightCount = 0;
+
+    for (const [lId, rId] of Object.entries(conns)) {
+      const rEl = document.getElementById(`node-${qId}-${rId}`);
+      if (rEl && rEl.dataset.matchwith === lId) {
+        rightCount++;
+      }
+    }
+
+    drawSVGForQuestion(qId, true);
+    const allRight = (rightCount === totalNeeded);
+    scores[qId] = allRight;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${allRight ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${allRight ? '🎉 Xuất sắc! Tất cả các đường nối đều chính xác.' : `❌ Em đã nối đúng ${rightCount}/${totalNeeded} cặp. Các đường màu đỏ chưa đúng, hãy thử nối lại nhé!`}<br>💡 Giải thích: ${qObj.explanation}`;
+  }
+
+  /* ================= XỬ LÝ DẠNG 5: ĐÚNG – SAI ================= */
+  function selectTF(btn) {
+    const row = btn.closest('.tf-row');
+    row.querySelectorAll('.tf-choice').forEach(b => b.classList.remove('selected', 'tf-correct', 'tf-wrong'));
+    btn.classList.add('selected');
+  }
+
+  function checkTFQuestion(qId) {
+    const list = document.getElementById(`tf-list-${qId}`);
+    const rows = list.querySelectorAll('.tf-row');
+    const qObj = questionsData.find(x => x.id === qId);
+    let rightCount = 0;
+
+    rows.forEach(row => {
+      const ans = row.dataset.answer;
+      const selected = row.querySelector('.tf-choice.selected');
+      row.querySelectorAll('.tf-choice').forEach(b => b.classList.remove('tf-correct', 'tf-wrong'));
+
+      if (selected) {
+        if (selected.dataset.val === ans) {
+          selected.classList.add('tf-correct');
+          rightCount++;
+        } else {
+          selected.classList.add('tf-wrong');
+        }
+      }
+    });
+
+    const allRight = (rightCount === rows.length);
+    scores[qId] = allRight;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${allRight ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${allRight ? '🎉 Chính xác 100% cả 4 ý!' : `❌ Em trả lời đúng ${rightCount}/${rows.length} ý.`}<br>💡 Giải thích: ${qObj.explanation}`;
+  }
+
+  window.addEventListener('DOMContentLoaded', initAllQuestions);
+</script>
+
+</body>
+</html>
