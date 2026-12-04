@@ -1,12 +1,286 @@
-<ul id="ds-bai">Đang tải...</ul>
-<script>
-  fetch('/api/files')
-    .then(r => r.json())
-    .then(files => {
-      const ul = document.getElementById('ds-bai');
-      ul.innerHTML = files.map(f => {
-        const label = f.replace(/\.html$/, '').replace(/-/g, ' ');
-        return `<li><a href="/bai-viet/${f}">${label}</a></li>`;
-      }).join('');
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Bài Giảng Tương Tác – Lớp Học</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 56px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+      color: #fff;
+      padding: 44px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.02rem;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: -24px auto 0;
+      padding: 0 20px;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      margin-bottom: 24px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      max-width: 320px;
+      padding: 9px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--primary); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      border-color: #93c5fd;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .tag.gdcp { background: #fef3c7; color: #92400e; }
+    .tag.qt { background: #ccfbf1; color: #0f766e; }
+
+    .card h2 {
+      font-size: 1.08rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .card .filename {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+
+    .open-btn:hover { background: #1e40af; }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: var(--surface);
+      padding: 40px 20px;
+      border-radius: var(--radius);
+      border: 1px dashed #cbd5e1;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>📘 Kho Bài Giảng & Luyện Tập Tương Tác</h1>
+    <p>Tự động cập nhật bài mới mỗi khi tải thêm file bài giảng lên kho lưu trữ</p>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-cat="all">Tất cả</button>
+        <button class="filter-btn" data-cat="tin">Tin học</button>
+        <button class="filter-btn" data-cat="qt">Tin học Quốc tế</button>
+        <button class="filter-btn" data-cat="gdcp">GD Địa phương</button>
+      </div>
+      <input id="searchInput" class="search-input" type="search" placeholder="Tìm tên bài, chủ đề, khối lớp..." />
+    </section>
+
+    <section class="grid" id="lessonGrid">
+      <div class="empty">Đang tải danh sách bài giảng...</div>
+    </section>
+  </main>
+
+  <script>
+    let allLessons = [];
+    let currentCat = 'all';
+
+    function detectCategory(file, title) {
+      const s = `${file} ${title}`.toLowerCase();
+      if (s.includes('tinqt') || s.includes('quốc tế') || s.includes('planner') || s.includes('định dạng số')) {
+        return { key: 'qt', label: 'Tin học Quốc tế' };
+      }
+      if (s.includes('gdcp') || s.includes('giáo dục địa phương') || s.includes('ngôn ngữ')) {
+        return { key: 'gdcp', label: 'GD Địa phương' };
+      }
+      return { key: 'tin', label: 'Tin học' };
+    }
+
+    function renderLessons() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('lessonGrid');
+
+      const filtered = allLessons.filter((item) => {
+        const matchCat = currentCat === 'all' || item.cat.key === currentCat;
+        const matchText = !q || `${item.title} ${item.file}`.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">Không tìm thấy bài giảng phù hợp.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="card">
+            <div>
+              <span class="tag ${item.cat.key}">${item.cat.label}</span>
+              <h2>${item.title}</h2>
+            </div>
+            <div>
+              <div class="filename">${item.file}</div>
+              <a class="open-btn" style="margin-top:10px; width:100%;" href="${item.url}">Mở bài giảng →</a>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    async function loadLessons() {
+      try {
+        const res = await fetch('/api/files');
+        if (!res.ok) throw new Error('API chưa khả dụng');
+        const raw = await res.json();
+        allLessons = raw.map((x) => ({ ...x, cat: detectCategory(x.file, x.title) }));
+        renderLessons();
+      } catch (err) {
+        document.getElementById('lessonGrid').innerHTML = `
+          <div class="empty">
+            Chưa kết nối được <code>/api/files</code> (nếu đang mở trực tiếp file cục bộ, hãy chạy trên Vercel hoặc local server có hỗ trợ API).
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById('filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCat = btn.dataset.cat;
+      renderLessons();
     });
-</script>
+
+    document.getElementById('searchInput').addEventListener('input', renderLessons);
+
+    loadLessons();
+  </script>
+</body>
+</html>
