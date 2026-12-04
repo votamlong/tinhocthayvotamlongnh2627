@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tin Học 6 - Bài 7: Tìm Kiếm Thông Tin Trên Internet</title>
+<style>
+  :root {
+    --base-size: 20px;
+    --primary: #1d4ed8;
+    --primary-light: #eff6ff;
+    --secondary: #0f766e;
+    --accent: #d97706;
+    --bg-main: #f8fafc;
+    --text-main: #0f172a;
+    --card-bg: #ffffff;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --error: #b91c1c;
+    --error-bg: #fee2e2;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-size: var(--base-size);
+    line-height: 1.65;
+    padding-top: 84px;
+    padding-bottom: 60px;
+    transition: font-size 0.2s ease;
+  }
+
+  /* THANH ĐIỀU KHIỂN TRÌNH CHIẾU TIVI */
+  .tv-toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #1e293b;
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .tv-toolbar-title {
+    font-weight: 700;
+    font-size: 1.05em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #38bdf8;
+  }
+
+  .tv-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-tool {
+    background: #334155;
+    color: #fff;
+    border: 2px solid #475569;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .btn-tool:hover {
+    background: #475569;
+    border-color: #94a3b8;
+  }
+
+  .btn-tool.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+  }
+
+  .btn-board {
+    background: #047857;
+    border-color: #10b981;
+  }
+  .btn-board:hover {
+    background: #059669;
+  }
+
+  /* BỐ CỤC CHÍNH */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .lesson-header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 32px 36px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+  }
+
+  .lesson-header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .lesson-header h1 {
+    font-size: 1.8em;
+    line-height: 1.3;
+  }
+
+  /* TABS CHUYỂN PHẦN */
+  .nav-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 220px;
+    padding: 16px 24px;
+    font-size: 1.05em;
+    font-weight: 700;
+    border: 3px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+  }
+
+  .section-panel {
+    display: none;
+  }
+  .section-panel.active {
+    display: block;
+  }
+
+  /* THẺ NỘI DUNG LÝ THUYẾT & THỰC HÀNH */
+  .card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 2px solid #e2e8f0;
+  }
+
+  .card h2 {
+    color: var(--primary);
+    font-size: 1.45em;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #dbeafe;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card h3 {
+    color: var(--secondary);
+    font-size: 1.2em;
+    margin: 20px 0 10px;
+  }
+
+  .notebook-box {
+    background: #fefce8;
+    border-left: 8px solid #eab308;
+    padding: 20px 24px;
+    border-radius: 12px;
+    margin: 16px 0;
+  }
+
+  .notebook-title {
+    font-weight: 800;
+    color: #854d0e;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.05em;
+  }
+
+  .example-box {
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+
+  .example-title {
+    font-weight: 700;
+    color: #166534;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  ul.styled-list, ol.styled-list {
+    padding-left: 28px;
+    margin: 12px 0;
+  }
+
+  ul.styled-list li, ol.styled-list li {
+    margin-bottom: 10px;
+  }
+
+  .highlight {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  .kbd {
+    background: #e2e8f0;
+    border: 2px solid #94a3b8;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.9em;
+  }
+
+  /* CHẾ ĐỘ BẢNG CHÉP BÀI TO TO TRÊN TIVI */
+  .board-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #064e3b; /* Màu bảng xanh học đường */
+    color: #ffffff;
+    z-index: 2000;
+    overflow-y: auto;
+    padding: 30px 40px;
+  }
+
+  .board-overlay.open {
+    display: block;
+  }
+
+  .board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #34d399;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .board-header h2 {
+    font-size: 1.6em;
+    color: #fde047;
+  }
+
+  .board-content {
+    font-size: 1.35em;
+    line-height: 1.75;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .board-section {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    padding: 24px 30px;
+    margin-bottom: 24px;
+  }
+
+  .board-section h3 {
+    color: #fde047;
+    font-size: 1.25em;
+    margin-bottom: 12px;
+  }
+
+  .board-section ul {
+    padding-left: 32px;
+  }
+
+  .board-section li {
+    margin-bottom: 12px;
+  }
+
+  .board-yellow { color: #fde047; font-weight: 700; }
+  .board-cyan { color: #67e8f9; font-weight: 700; }
+
+  /* PHẦN TRẮC NGHIỆM TƯƠNG TÁC */
+  .quiz-header-bar {
+    background: #fff;
+    padding: 20px 28px;
+    border-radius: 18px;
+    border: 2px solid #cbd5e1;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .score-badge {
+    background: #eff6ff;
+    border: 2px solid #3b82f6;
+    color: #1d4ed8;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1.1em;
+  }
+
+  .q-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin-bottom: 26px;
+    border: 3px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+
+  .q-type-tag {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    font-weight: 700;
+    font-size: 0.82em;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .q-title {
+    font-weight: 700;
+    font-size: 1.15em;
+    margin-bottom: 18px;
+    color: #0f172a;
+  }
+
+  /* Dạng 1 & 4: Chọn 1 trong 4 đáp án */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 900px) {
+    .options-grid.two-cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .opt-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 1em;
+    font-family: inherit;
+    color: #1e293b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    transform: translateY(-1px);
+  }
+
+  .opt-letter {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #1e293b;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .opt-btn.correct {
+    background: var(--success-bg) !important;
+    border-color: var(--success) !important;
+    color: #14532d !important;
+    font-weight: 700;
+  }
+  .opt-btn.correct .opt-letter {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .opt-btn.wrong {
+    background: var(--error-bg) !important;
+    border-color: var(--error) !important;
+    color: #7f1d1d !important;
+  }
+  .opt-btn.wrong .opt-letter {
+    background: var(--error);
+    color: #fff;
+  }
+
+  /* Dạng 2: Kéo thả từ vào chỗ trống */
+  .drag-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 14px;
+    border: 2px dashed #94a3b8;
+    margin-bottom: 18px;
+  }
+
+  .drag-chip {
+    background: #2563eb;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: grab;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 3px 6px rgba(37,99,235,0.25);
+    transition: transform 0.15s, opacity 0.15s;
+  }
+
+  .drag-chip.selected-chip {
+    outline: 4px solid #f59e0b;
+    transform: scale(1.05);
+  }
+
+  .drag-chip.used {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .drop-sentence {
+    line-height: 2.2;
+    font-size: 1.05em;
+  }
+
+  .drop-zone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 190px;
+    min-height: 44px;
+    padding: 4px 14px;
+    margin: 0 6px;
+    border: 3px dashed #3b82f6;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 700;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .drop-zone.drag-over {
+    background: #dbeafe;
+    transform: scale(1.03);
+  }
+
+  .drop-zone.filled {
+    border-style: solid;
+    background: #dbeafe;
+  }
+
+  .drop-zone.correct-slot {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .drop-zone.wrong-slot {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: var(--error);
+  }
+
+  /* Dạng 3: Nối cột A - B bằng đường nối SVG */
+  .match-container {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    gap: 12px;
+    align-items: stretch;
+    margin: 16px 0;
+  }
+
+  @media (max-width: 768px) {
+    .match-container {
+      grid-template-columns: 1fr 50px 1fr;
+    }
+  }
+
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 2;
+  }
+
+  .match-item {
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 68px;
+    transition: all 0.2s;
+  }
+
+  .match-item:hover {
+    border-color: #3b82f6;
+    background: #eff6ff;
+  }
+
+  .match-item.active-node {
+    border-color: #f59e0b;
+    background: #fef3c7;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+  }
+
+  .match-item.matched-node {
+    border-color: #2563eb;
+    background: #dbeafe;
+  }
+
+  .match-item.correct-node {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #14532d;
+  }
+
+  .match-item.wrong-node {
+    border-color: var(--error);
+    background: var(--error-bg);
+    color: #7f1d1d;
+  }
+
+  .dot-anchor {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #64748b;
+    flex-shrink: 0;
+  }
+
+  .match-item.active-node .dot-anchor { background: #d97706; }
+  .match-item.matched-node .dot-anchor { background: #2563eb; }
+  .match-item.correct-node .dot-anchor { background: var(--success); }
+  .match-item.wrong-node .dot-anchor { background: var(--error); }
+
+  .match-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Dạng 5: Đúng / Sai */
+  .tf-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    margin-bottom: 12px;
+  }
+
+  .tf-text {
+    flex: 1;
+    min-width: 260px;
+    font-weight: 500;
+  }
+
+  .tf-btns {
+    display: flex;
+    gap: 10px;
+  }
+
+  .tf-choice {
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: 3px solid #94a3b8;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tf-choice.selected {
+    background: #2563eb;
+    color: #fff;
+    border-color: #1d4ed8;
+  }
+
+  .tf-choice.tf-correct {
+    background: var(--success) !important;
+    color: #fff !important;
+    border-color: #14532d !important;
+  }
+
+  .tf-choice.tf-wrong {
+    background: var(--error) !important;
+    color: #fff !important;
+    border-color: #7f1d1d !important;
+  }
+
+  /* NÚT KIỂM TRA & PHẢN HỒI KẾT QUẢ TỨC THÌ */
+  .btn-check {
+    margin-top: 14px;
+    background: #0284c7;
+    color: #fff;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 12px;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+  }
+
+  .btn-check:hover {
+    background: #0369a1;
+  }
+
+  .btn-reset-sm {
+    margin-top: 14px;
+    margin-left: 10px;
+    background: #64748b;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .feedback-box {
+    margin-top: 16px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-weight: 600;
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .feedback-box.show {
+    display: block;
+  }
+
+  .feedback-box.ok {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+    color: #14532d;
+  }
+
+  .feedback-box.fail {
+    background: var(--error-bg);
+    border: 2px solid var(--error);
+    color: #7f1d1d;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- THANH CÔNG CỤ TRÌNH CHIẾU TIVI -->
+<div class="tv-toolbar">
+  <div class="tv-toolbar-title">
+    <span>🖥️ TIN HỌC 6 – BÀI 7: TÌM KIẾM THÔNG TIN TRÊN INTERNET</span>
+  </div>
+  <div class="tv-controls">
+    <button class="btn-tool" onclick="changeFontSize(-2)" title="Giảm cỡ chữ">🔎 A-</button>
+    <button class="btn-tool" onclick="changeFontSize(2)" title="Tăng cỡ chữ cho Tivi">🔍 A+</button>
+    <button class="btn-tool btn-board" onclick="toggleBoard(true)">📋 Chế độ Bảng chép bài (To)</button>
+  </div>
+</div>
+
+<!-- CHẾ ĐỘ BẢNG CHÉP BÀI TO TO CHO HỌC SINH -->
+<div id="boardOverlay" class="board-overlay">
+  <div class="board-header">
+    <h2>📋 BẢNG GHI BÀI – BÀI 7: TÌM KIẾM THÔNG TIN TRÊN INTERNET</h2>
+    <div style="display:flex; gap:10px;">
+      <button class="btn-tool" onclick="changeBoardFont(-2)">A-</button>
+      <button class="btn-tool" onclick="changeBoardFont(2)">A+</button>
+      <button class="btn-tool" style="background:#dc2626; border-color:#f87171;" onclick="toggleBoard(false)">✖ Đóng bảng</button>
+    </div>
+  </div>
+  <div id="boardContent" class="board-content">
+    <div class="board-section">
+      <h3>1. Tìm kiếm thông tin trên Internet</h3>
+      <ul>
+        <li><span class="board-yellow">a) Máy tìm kiếm:</span> Là một trang web đặc biệt, giúp người sử dụng tìm kiếm thông tin trên Internet một cách nhanh chóng, hiệu quả thông qua các từ khóa.</li>
+        <li><span class="board-cyan">Một số máy tìm kiếm phổ biến:</span> Google (google.com), Bing (bing.com), Cốc Cốc (coccoc.com), Yahoo (yahoo.com)...</li>
+        <li><span class="board-yellow">b) Từ khóa:</span> Là một từ hoặc cụm từ liên quan đến nội dung cần tìm kiếm do người sử dụng cung cấp.</li>
+        <li>Đặt từ khóa trong dấu ngoặc kép <span class="board-cyan">(" ")</span> giúp thu hẹp phạm vi tìm kiếm, cho kết quả chính xác cụm từ đó.</li>
+        <li><span class="board-yellow">c) Kết quả tìm kiếm:</span> Là danh sách các liên kết (văn bản, hình ảnh, video, tin tức...) trỏ đến các trang web có chứa từ khóa.</li>
+        <li><span class="board-yellow">d) Lưu ý an toàn:</span> Tuân thủ pháp luật; hỏi ý kiến người lớn trước khi truy cập; thận trọng khi chia sẻ thông tin cá nhân trên mạng.</li>
+      </ul>
+    </div>
+    <div class="board-section">
+      <h3>2. Thực hành – Khai thác và lưu trữ thông tin trên Internet</h3>
+      <ul>
+        <li><span class="board-yellow">a) Các bước tìm kiếm:</span> Mở trình duyệt ➔ Truy cập máy tìm kiếm ➔ Gõ từ khóa ➔ Nhấn <span class="board-cyan">Enter</span> ➔ Nháy chuột vào liên kết phù hợp.</li>
+        <li><span class="board-yellow">b) Lưu nội dung văn bản:</span> Bôi đen đoạn văn bản cần lấy ➔ Nhấn <span class="board-cyan">Ctrl + C</span> (Sao chép) ➔ Mở tệp văn bản (Word) ➔ Nhấn <span class="board-cyan">Ctrl + V</span> (Dán).</li>
+        <li><span class="board-yellow">c) Lưu hình ảnh về máy:</span> Nháy nút phải chuột vào hình ảnh ➔ Chọn <span class="board-cyan">Lưu hình ảnh thành... (Save image as...)</span> ➔ Chọn thư mục, đặt tên tệp ➔ Nhấn <span class="board-cyan">Save</span>.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- TIÊU ĐỀ BÀI HỌC -->
+  <div class="lesson-header">
+    <div class="badge">CHỦ ĐỀ 3: TỔ CHỨC LƯU TRỮ, TÌM KIẾM VÀ TRAO ĐỔI THÔNG TIN</div>
+    <h1>BÀI 7: TÌM KIẾM THÔNG TIN TRÊN INTERNET</h1>
+  </div>
+
+  <!-- CÁC TAB CHUYỂN ĐỔI -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-theory', this)">📖 1. Lý thuyết & Ví dụ</button>
+    <button class="tab-btn" onclick="switchTab('tab-practice', this)">💻 2. Bài thực hành</button>
+    <button class="tab-btn" onclick="switchTab('tab-quiz', this)">🎯 3. Luyện tập 20 câu hỏi</button>
+  </div>
+
+  <!-- PHẦN 1: LÝ THUYẾT CHI TIẾT + VÍ DỤ THỰC TẾ -->
+  <div id="tab-theory" class="section-panel active">
+    <div class="card">
+      <h2>🌐 1. Tìm kiếm thông tin trên Internet</h2>
+      
+      <h3>a) Máy tìm kiếm là gì?</h3>
+      <div class="notebook-box">
+        <div class="notebook-title">✍️ NỘI DUNG GHI BÀI:</div>
+        <p><strong>Máy tìm kiếm (Search Engine)</strong> là một trang web đặc biệt, hỗ trợ người sử dụng tìm kiếm thông tin trên Internet một cách nhanh chóng và hiệu quả thông qua các từ khóa.</p>
+        <ul class="styled-list">
+          <li><strong>Một số máy tìm kiếm phổ biến:</strong> Google (<code>www.google.com</code>), Cốc Cốc (<code>coccoc.com</code>), Microsoft Bing (<code>www.bing.com</code>), Yahoo (<code>www.yahoo.com</code>).</li>
+          <li><strong>Kết quả tìm kiếm:</strong> Là danh sách các <strong>liên kết</strong> (dạng trang web, hình ảnh, video, tin tức...) trỏ đến các trang web có chứa từ khóa đó.</li>
+        </ul>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">💡 Ví dụ thực tế dễ hiểu:</div>
+        <p>Thư viện khổng lồ của thế giới có hàng tỉ cuốn sách nhưng không có người hướng dẫn thì em sẽ mất cả năm để tìm một trang sách. <strong>Máy tìm kiếm</strong> giống như một <em>"cô thủ thư siêu thông minh"</em>: em chỉ cần nói tên chủ đề (từ khóa), trong chưa đầy 1 giây cô sẽ đưa ra danh sách các kệ sách và số trang (danh sách liên kết) chứa đúng thông tin em cần!</p>
+      </div>
+
+      <h3>b) Từ khóa và nghệ thuật chọn từ khóa</h3>
+      <div class="notebook-box">
+        <div class="notebook-title">✍️ NỘI DUNG GHI BÀI:</div>
+        <ul class="styled-list">
+          <li><strong>Từ khóa:</strong> Là một từ hoặc cụm từ liên quan đến nội dung cần tìm kiếm do người sử dụng nhập vào ô tìm kiếm.</li>
+          <li><strong>Ý nghĩa:</strong> Lựa chọn từ khóa ngắn gọn, đúng trọng tâm giúp tìm kiếm nhanh và chính xác hơn.</li>
+          <li><strong>Mẹo thu hẹp phạm vi:</strong> Đặt cụm từ khóa trong cặp dấu ngoặc kép <span class="highlight">" "</span> để máy tìm kiếm chỉ trả về các trang web chứa <strong>chính xác nguyên văn</strong> cụm từ đó.</li>
+        </ul>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">💡 Ví dụ thực tế so sánh:</div>
+        <ul class="styled-list">
+          <li><strong>Tình huống 1 (Từ khóa quá rộng):</strong> Bạn An gõ chữ <code>lịch sử</code> ➔ Google trả về hàng trăm triệu kết quả từ lịch sử bóng đá, lịch sử thế giới đến lịch sử Việt Nam, rất khó chọn.</li>
+          <li><strong>Tình huống 2 (Từ khóa đúng trọng tâm):</strong> Bạn An đổi thành <code>chiến thắng Bạch Đằng năm 938</code> ➔ Kết quả tập trung ngay vào trận đánh của Ngô Quyền.</li>
+          <li><strong>Tình huống 3 (Dùng dấu ngoặc kép):</strong> Khi tìm lời bài hát chỉ nhớ một câu, gõ <code>"Em yêu trường em với bao bạn thân"</code> giúp Google tìm đúng bài hát có y hệt câu này, loại bỏ các trang chỉ chứa rời rạc từng chữ.</li>
+        </ul>
+      </div>
+
+      <h3>c) Quy trình 5 bước tìm kiếm thông tin & Lưu ý an toàn</h3>
+      <div class="notebook-box">
+        <div class="notebook-title">✍️ NỘI DUNG GHI BÀI:</div>
+        <ol class="styled-list">
+          <li><strong>Bước 1:</strong> Mở trình duyệt web (Chrome, Cốc Cốc, Edge...).</li>
+          <li><strong>Bước 2:</strong> Truy cập vào trang web máy tìm kiếm (ví dụ: <code>google.com</code>).</li>
+          <li><strong>Bước 3:</strong> Gõ từ khóa vào ô tìm kiếm.</li>
+          <li><strong>Bước 4:</strong> Nhấn phím <span class="kbd">Enter</span> hoặc nháy nút tìm kiếm (biểu tượng kính lúp 🔍).</li>
+          <li><strong>Bước 5:</strong> Quan sát danh sách kết quả và nháy chuột vào liên kết phù hợp để xem nội dung.</li>
+        </ol>
+        <p style="margin-top:12px;"><strong>⚠️ Lưu ý quan trọng khi sử dụng Internet:</strong></p>
+        <ul class="styled-list">
+          <li>Tuân thủ quy định của pháp luật khi khai thác và chia sẻ thông tin.</li>
+          <li>Trên mạng có cả thông tin bổ ích lẫn thông tin độc hại, sai sự thật; cần hỏi ý kiến thầy cô, bố mẹ trước khi truy cập các trang lạ.</li>
+          <li>Thận trọng, không tự ý chia sẻ thông tin cá nhân (số điện thoại, địa chỉ nhà, mật khẩu) lên mạng.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💾 2. Khai thác và lưu trữ thông tin tìm được về máy tính</h2>
+      <div class="notebook-box">
+        <div class="notebook-title">✍️ NỘI DUNG GHI BÀI:</div>
+        <ul class="styled-list">
+          <li><strong>Lọc loại thông tin:</strong> Trên trang kết quả tìm kiếm, có thể chọn các thẻ <span class="highlight">Tất cả</span>, <span class="highlight">Hình ảnh</span>, <span class="highlight">Video</span>, <span class="highlight">Tin tức</span> để lọc đúng định dạng cần tìm.</li>
+          <li><strong>Lưu nội dung văn bản:</strong>
+            <br>1. Kéo thả chuột bôi đen đoạn văn bản cần lưu ➔ Nhấn tổ hợp phím <span class="kbd">Ctrl</span> + <span class="kbd">C</span> (Sao chép).
+            <br>2. Mở phần mềm soạn thảo văn bản (Word) ➔ Nhấn tổ hợp phím <span class="kbd">Ctrl</span> + <span class="kbd">V</span> (Dán) rồi lưu tệp.
+          </li>
+          <li><strong>Lưu hình ảnh về máy tính:</strong>
+            <br>1. Nháy nút phải chuột vào hình ảnh trên trang web.
+            <br>2. Chọn lệnh <strong>Lưu hình ảnh thành...</strong> (<em>Save image as...</em>).
+            <br>3. Chọn thư mục lưu, đặt tên tệp gợi nhớ và nhấn <strong>Save</strong>.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHẦN 2: BÀI THỰC HÀNH SÁT VỚI BÀI HỌC -->
+  <div id="tab-practice" class="section-panel">
+    <div class="card">
+      <h2>🛠️ BÀI THỰC HÀNH 1: Tìm hiểu vai trò tầng Ozon & So sánh dấu ngoặc kép</h2>
+      <p><strong>🎯 Mục tiêu:</strong> Biết cách chọn từ khóa, sử dụng dấu ngoặc kép để thu hẹp phạm vi tìm kiếm và lọc kết quả theo dạng Hình ảnh, Video.</p>
+      <div class="example-box">
+        <div class="example-title">📋 Yêu cầu thực hiện trên máy tính:</div>
+        <ol class="styled-list">
+          <li>Mở trình duyệt web và truy cập máy tìm kiếm <code>www.google.com</code>.</li>
+          <li>Gõ từ khóa <code>vai trò của tầng ozon</code> (không có ngoặc kép) và nhấn <span class="kbd">Enter</span>. Quan sát số lượng kết quả trả về.</li>
+          <li>Tiếp tục gõ từ khóa <code>"vai trò của tầng ozon"</code> (có cặp dấu ngoặc kép) và nhấn <span class="kbd">Enter</span>. So sánh sự khác biệt về độ chính xác của các tiêu đề bài viết.</li>
+          <li>Nháy chọn thẻ <strong>Hình ảnh</strong> để xem sơ đồ minh họa tầng Ozon bảo vệ Trái Đất; nháy chọn thẻ <strong>Video</strong> để xem phim khoa học ngắn.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ BÀI THỰC HÀNH 2: Sao chép văn bản và lưu hình ảnh Vịnh Hạ Long</h2>
+      <p><strong>🎯 Mục tiêu:</strong> Thành thạo thao tác sao chép văn bản (<span class="kbd">Ctrl + C</span>, <span class="kbd">Ctrl + V</span>) và tải hình ảnh từ Internet về thư mục cá nhân.</p>
+      <div class="example-box">
+        <div class="example-title">📋 Các bước thực hiện chi tiết:</div>
+        <ol class="styled-list">
+          <li><strong>Tạo thư mục lưu trữ:</strong> Trên ổ đĩa <code>D:</code> (hoặc màn hình Desktop), tạo một thư mục mới đặt tên là <code>ThucHanh_Tin6</code>.</li>
+          <li><strong>Tìm và lưu hình ảnh:</strong>
+            <br>- Tìm từ khóa <code>cảnh đẹp Vịnh Hạ Long</code> trên Google, chuyển sang thẻ <strong>Hình ảnh</strong>.
+            <br>- Nháy chuột trái vào 1 bức ảnh rõ nét để phóng to ảnh ở khung xem trước.
+            <br>- Nháy <strong>nút phải chuột</strong> vào bức ảnh đó ➔ chọn <strong>Lưu hình ảnh thành... (Save image as...)</strong>.
+            <br>- Mở thư mục <code>ThucHanh_Tin6</code>, đặt tên tệp là <code>VinhHaLong</code> và nhấn <strong>Save</strong>.
+          </li>
+          <li><strong>Sao chép đoạn giới thiệu:</strong>
+            <br>- Quay lại thẻ <strong>Tất cả</strong>, mở một trang web uy tín giới thiệu về Vịnh Hạ Long.
+            <br>- Bôi đen 1 đoạn văn bản ngắn (khoảng 4–5 dòng), nhấn <span class="kbd">Ctrl + C</span>.
+            <br>- Mở phần mềm soạn thảo văn bản (Word), nhấn <span class="kbd">Ctrl + V</span> để dán đoạn văn bản vào và lưu tệp với tên <code>GioiThieu_HaLong</code> trong thư mục <code>ThucHanh_Tin6</code>.
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ BÀI THỰC HÀNH 3 (VẬN DỤNG): Lập cẩm nang tham quan học tập</h2>
+      <p><strong>🎯 Tình huống:</strong> Lớp em chuẩn bị đi tham quan dã ngoại tại <strong>Văn Miếu - Quốc Tử Giám (Hà Nội)</strong> vào cuối tuần này. Em hãy dùng máy tìm kiếm để tạo một bản tin ngắn trên Word gồm 3 thông tin:</p>
+      <div class="notebook-box">
+        <ul class="styled-list">
+          <li><strong>Thông tin 1:</strong> Dự báo thời tiết Hà Nội cuối tuần này (nhiệt độ, trời nắng hay mưa).</li>
+          <li><strong>Thông tin 2:</strong> Giá vé tham quan hiện hành (gợi ý dùng từ khóa có dấu ngoặc kép <code>"giá vé tham quan Văn Miếu Quốc Tử Giám"</code>).</li>
+          <li><strong>Thông tin 3:</strong> Tải 01 hình ảnh cổng <strong>Khuê Văn Các</strong> về máy và chèn vào tệp Word (<em>Insert ➔ Pictures</em>), lưu tệp với tên <code>KeHoach_ThamQuan</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHẦN 3: 20 CÂU HỎI TRẮC NGHIỆM ĐA DẠNG TƯƠNG TÁC -->
+  <div id="tab-quiz" class="section-panel">
+    <div class="quiz-header-bar">
+      <div>
+        <h2 style="color:var(--primary); font-size:1.35em;">🎯 LUYỆN TẬP TƯƠNG TÁC (20 CÂU HỎI)</h2>
+        <p style="font-size:0.9em; color:#475569;">Đáp án được tự động đảo ngẫu nhiên. Chọn hoặc hoàn thành từng câu để xem kết quả ngay!</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div class="score-badge" id="scoreBoard">Điểm: 0 / 20</div>
+        <button class="btn-tool" style="background:#d97706; border-color:#f59e0b;" onclick="initAllQuestions()">🔀 Làm lại & Đảo đáp án</button>
+      </div>
+    </div>
+
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<script>
+  /* ================= QUẢN LÝ GIAO DIỆN TIVI & TABS ================= */
+  let currentFontSize = 20;
+  let boardFontSize = 26;
+
+  function changeFontSize(delta) {
+    currentFontSize = Math.min(34, Math.max(16, currentFontSize + delta));
+    document.documentElement.style.setProperty('--base-size', currentFontSize + 'px');
+    setTimeout(redrawAllSVGs, 100);
+  }
+
+  function changeBoardFont(delta) {
+    boardFontSize = Math.min(42, Math.max(20, boardFontSize + delta));
+    document.getElementById('boardContent').style.fontSize = boardFontSize + 'px';
+  }
+
+  function toggleBoard(show) {
+    const overlay = document.getElementById('boardOverlay');
+    if (show) {
+      overlay.classList.add('open');
+      document.getElementById('boardContent').style.fontSize = boardFontSize + 'px';
+    } else {
+      overlay.classList.remove('open');
+    }
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    setTimeout(redrawAllSVGs, 100);
+  }
+
+  /* ================= TIỆN ÍCH XÁO TRỘN MẢNG ================= */
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  /* ================= DỮ LIỆU 20 CÂU HỎI ĐA DẠNG ================= */
+  const questionsData = [
+    // --- DẠNG 1: TRẮC NGHIỆM 4 ĐÁP ÁN CHỌN 1 (8 CÂU) ---
+    {
+      id: 1,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Máy tìm kiếm (Search Engine) là gì?',
+      options: [
+        { text: 'Một trang web đặc biệt hỗ trợ người sử dụng tìm kiếm thông tin trên Internet thông qua từ khóa.', correct: true },
+        { text: 'Một phần mềm dùng để quét và diệt virus bảo vệ máy tính.', correct: false },
+        { text: 'Một thiết bị phần cứng giúp kết nối máy tính với mạng Wi-Fi.', correct: false },
+        { text: 'Một chương trình dùng để soạn thảo văn bản và vẽ hình.', correct: false }
+      ],
+      explanation: 'Máy tìm kiếm là một website đặc biệt (như Google, Bing, Cốc Cốc) giúp người dùng tìm kiếm thông tin trên Internet nhanh chóng bằng từ khóa.'
+    },
+    {
+      id: 2,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Tên nào dưới đây là tên của một máy tìm kiếm phổ biến?',
+      options: [
+        { text: 'Google (www.google.com)', correct: true },
+        { text: 'Microsoft Word', correct: false },
+        { text: 'Windows Explorer', correct: false },
+        { text: 'Microsoft Excel', correct: false }
+      ],
+      explanation: 'Google là máy tìm kiếm phổ biến nhất hiện nay. Word và Excel là phần mềm văn phòng, còn Windows Explorer là trình quản lý tệp.'
+    },
+    {
+      id: 3,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Từ khóa trong tìm kiếm thông tin trên Internet là gì?',
+      options: [
+        { text: 'Một từ hoặc cụm từ liên quan đến nội dung cần tìm kiếm do người sử dụng cung cấp.', correct: true },
+        { text: 'Mật khẩu dùng để đăng nhập vào trình duyệt web.', correct: false },
+        { text: 'Tập hợp các từ cố định do máy tính tự động quy định trước.', correct: false },
+        { text: 'Tên của chiếc chìa khóa mở phòng máy thực hành Tin học.', correct: false }
+      ],
+      explanation: 'Từ khóa là từ hoặc cụm từ ngắn gọn mô tả nội dung cần tìm do người dùng nhập vào ô tìm kiếm.'
+    },
+    {
+      id: 4,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Khi sử dụng máy tìm kiếm, kết quả nhận được trên màn hình là gì?',
+      options: [
+        { text: 'Danh sách các liên kết trỏ đến các trang web có chứa từ khóa đó.', correct: true },
+        { text: 'Chỉ duy nhất một trang web chứa toàn bộ kiến thức trên thế giới.', correct: false },
+        { text: 'Danh sách các tệp tin đang lưu trong ổ đĩa C của máy tính.', correct: false },
+        { text: 'Một bức ảnh chụp màn hình của máy chủ Internet.', correct: false }
+      ],
+      explanation: 'Máy tìm kiếm trả về danh sách các đường liên kết (văn bản, hình ảnh, video...) dẫn tới các trang web có chứa từ khóa.'
+    },
+    {
+      id: 5,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Để tìm kiếm thông tin về "virus Corona" sao cho thu hẹp phạm vi và chính xác cụm từ nhất, em nên nhập từ khóa nào?',
+      options: [
+        { text: '"virus Corona"', correct: true },
+        { text: 'Corona', correct: false },
+        { text: 'virus', correct: false },
+        { text: 'bệnh dịch', correct: false }
+      ],
+      explanation: 'Đặt cụm từ khóa trong cặp dấu ngoặc kép (" ") buộc máy tìm kiếm chỉ trả về các trang có chứa đúng nguyên văn cụm từ đó.'
+    },
+    {
+      id: 6,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Sau khi bôi đen một đoạn văn bản trên trang web, em nhấn tổ hợp phím nào để sao chép nội dung đó?',
+      options: [
+        { text: 'Ctrl + C', correct: true },
+        { text: 'Ctrl + V', correct: false },
+        { text: 'Ctrl + X', correct: false },
+        { text: 'Ctrl + Z', correct: false }
+      ],
+      explanation: 'Tổ hợp phím Ctrl + C dùng để sao chép (Copy), còn Ctrl + V dùng để dán (Paste) vào tệp văn bản.'
+    },
+    {
+      id: 7,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Để tải một hình ảnh đẹp từ trang web về lưu trong máy tính, thao tác đúng là gì?',
+      options: [
+        { text: 'Nháy nút phải chuột vào hình ảnh ➔ Chọn "Lưu hình ảnh thành..." (Save image as...).', correct: true },
+        { text: 'Nháy đúp chuột trái vào hình ảnh rồi nhấn phím Delete.', correct: false },
+        { text: 'Bôi đen hình ảnh rồi nhấn tổ hợp phím Ctrl + S.', correct: false },
+        { text: 'Kéo thả hình ảnh trực tiếp vào thùng rác (Recycle Bin).', correct: false }
+      ],
+      explanation: 'Nháy chuột phải vào hình ảnh và chọn "Lưu hình ảnh thành..." (Save image as...) cho phép chọn thư mục và đặt tên tệp ảnh lưu về máy.'
+    },
+    {
+      id: 8,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Cách nhanh nhất để tìm thông tin trên World Wide Web (WWW) khi em không biết trước địa chỉ trang web là gì?',
+      options: [
+        { text: 'Sử dụng máy tìm kiếm để tìm kiếm với từ khóa phù hợp.', correct: true },
+        { text: 'Gõ thử ngẫu nhiên các địa chỉ trang web lên thanh địa chỉ.', correct: false },
+        { text: 'Tắt máy tính và khởi động lại nhiều lần.', correct: false },
+        { text: 'Chỉ mở duy nhất trang web của nhà trường để đọc.', correct: false }
+      ],
+      explanation: 'Khi chưa biết địa chỉ cụ thể, dùng máy tìm kiếm với từ khóa liên quan là cách nhanh và hiệu quả nhất.'
+    },
+
+    // --- DẠNG 2: KÉO THẢ TỪ / CỤM TỪ VÀO Ô TRỐNG (3 CÂU) ---
+    {
+      id: 9,
+      type: 'drag',
+      typeLabel: '🔹 Kéo thả từ/cụm từ vào ô trống (hoặc chạm thẻ từ rồi chạm ô trống)',
+      question: 'Hoàn thiện khái niệm về máy tìm kiếm và từ khóa bằng cách kéo thả các thẻ từ thích hợp vào chỗ trống:',
+      chips: [
+        { id: 'c1', text: '🔍 tìm kiếm thông tin', icon: '🔍' },
+        { id: 'c2', text: '🔗 liên kết', icon: '🔗' },
+        { id: 'c3', text: '🔑 từ khóa', icon: '🔑' },
+        { id: 'c4', text: '🦠 phần mềm diệt virus', icon: '🦠' }
+      ],
+      segments: [
+        'Máy tìm kiếm là công cụ hỗ trợ ',
+        { slotId: 's1', answer: '🔍 tìm kiếm thông tin' },
+        ' trên Internet theo yêu cầu của người sử dụng. Kết quả trả về là danh sách các ',
+        { slotId: 's2', answer: '🔗 liên kết' },
+        ' trỏ đến các trang web. Để tìm nhanh và chính xác, em cần chọn ',
+        { slotId: 's3', answer: '🔑 từ khóa' },
+        ' phù hợp.'
+      ],
+      explanation: 'Máy tìm kiếm hỗ trợ tìm kiếm thông tin; kết quả là danh sách các liên kết; người dùng cần chọn từ khóa phù hợp.'
+    },
+    {
+      id: 10,
+      type: 'drag',
+      typeLabel: '🔹 Kéo thả từ/cụm từ vào ô trống',
+      question: 'Sắp xếp đúng trình tự các bước tìm kiếm thông tin bằng máy tìm kiếm:',
+      chips: [
+        { id: 'b1', text: '🌐 Mở trình duyệt web', icon: '🌐' },
+        { id: 'b2', text: '⌨️ Gõ từ khóa', icon: '⌨️' },
+        { id: 'b3', text: '⏎ Nhấn phím Enter', icon: '⏎' },
+        { id: 'b4', text: '🖱️ Nháy vào liên kết', icon: '🖱️' }
+      ],
+      segments: [
+        'Bước 1: ',
+        { slotId: 's1', answer: '🌐 Mở trình duyệt web' },
+        ' và truy cập máy tìm kiếm. ➔ Bước 2: ',
+        { slotId: 's2', answer: '⌨️ Gõ từ khóa' },
+        ' vào ô tìm kiếm. ➔ Bước 3: ',
+        { slotId: 's3', answer: '⏎ Nhấn phím Enter' },
+        '. ➔ Bước 4: ',
+        { slotId: 's4', answer: '🖱️ Nháy vào liên kết' },
+        ' phù hợp để đọc nội dung.'
+      ],
+      explanation: 'Trình tự chuẩn: Mở trình duyệt & vào máy tìm kiếm ➔ Gõ từ khóa ➔ Nhấn Enter ➔ Nháy chuột vào liên kết kết quả.'
+    },
+    {
+      id: 11,
+      type: 'drag',
+      typeLabel: '🔹 Kéo thả từ/cụm từ vào ô trống',
+      question: 'Hoàn thiện quy trình lưu nội dung văn bản từ trang web vào tệp Word:',
+      chips: [
+        { id: 'w1', text: '🖍️ Bôi đen đoạn văn bản', icon: '🖍️' },
+        { id: 'w2', text: '📋 Ctrl + C', icon: '📋' },
+        { id: 'w3', text: '📄 Ctrl + V', icon: '📄' },
+        { id: 'w4', text: '🗑️ Phím Delete', icon: '🗑️' }
+      ],
+      segments: [
+        'Đầu tiên, em dùng chuột ',
+        { slotId: 's1', answer: '🖍️ Bôi đen đoạn văn bản' },
+        ' cần lấy trên trang web. Tiếp theo, nhấn tổ hợp phím ',
+        { slotId: 's2', answer: '📋 Ctrl + C' },
+        ' để sao chép. Cuối cùng, mở tệp Word và nhấn tổ hợp phím ',
+        { slotId: 's3', answer: '📄 Ctrl + V' },
+        ' để dán nội dung.'
+      ],
+      explanation: 'Thao tác sao chép văn bản gồm 3 bước: Bôi đen đoạn văn bản ➔ Nhấn Ctrl + C ➔ Mở Word và nhấn Ctrl + V.'
+    },
+
+    // --- DẠNG 3: NỐI CỘT A VỚI CỘT B BẰNG ĐƯỜNG NỐI TRỰC QUAN (3 CÂU) ---
+    {
+      id: 12,
+      type: 'match',
+      typeLabel: '🔹 Nối cột A với cột B bằng đường nối trực quan (Chạm 1 mục bên trái rồi chạm 1 mục bên phải)',
+      question: 'Hãy nối mỗi ý ở Cột A với ý tương ứng ở Cột B cho đúng kiến thức về tìm kiếm thông tin:',
+      leftItems: [
+        { id: 'L1', text: '1. Em có thể tìm kiếm thông tin trên Internet' },
+        { id: 'L2', text: '2. Kết quả tìm kiếm là danh sách' },
+        { id: 'L3', text: '3. Đặt từ khóa trong dấu ngoặc kép để' },
+        { id: 'L4', text: '4. Chọn từ khóa phù hợp sẽ giúp' }
+      ],
+      rightItems: [
+        { id: 'R1', text: 'bằng cách sử dụng máy tìm kiếm.', matchWith: 'L1' },
+        { id: 'R2', text: 'liên kết trỏ đến các trang web chứa từ khóa.', matchWith: 'L2' },
+        { id: 'R3', text: 'thu hẹp phạm vi tìm kiếm chính xác hơn.', matchWith: 'L3' },
+        { id: 'R4', text: 'việc tìm kiếm nhanh và hiệu quả hơn.', matchWith: 'L4' }
+      ],
+      explanation: '1 nối với sử dụng máy tìm kiếm; 2 nối với danh sách liên kết; 3 nối với thu hẹp phạm vi; 4 nối với tìm kiếm nhanh và hiệu quả.'
+    },
+    {
+      id: 13,
+      type: 'match',
+      typeLabel: '🔹 Nối cột A với cột B bằng đường nối trực quan',
+      question: 'Nối biểu tượng/tổ hợp phím ở Cột A với chức năng đúng ở Cột B:',
+      leftItems: [
+        { id: 'L1', text: '1. Tổ hợp phím Ctrl + C' },
+        { id: 'L2', text: '2. Tổ hợp phím Ctrl + V' },
+        { id: 'L3', text: '3. Thẻ "Hình ảnh" trên Google' },
+        { id: 'L4', text: '4. Lệnh "Lưu hình ảnh thành..."' }
+      ],
+      rightItems: [
+        { id: 'R1', text: 'Sao chép đoạn văn bản đã chọn.', matchWith: 'L1' },
+        { id: 'R2', text: 'Dán văn bản vừa sao chép vào tệp Word.', matchWith: 'L2' },
+        { id: 'R3', text: 'Lọc chỉ hiển thị các kết quả dạng ảnh.', matchWith: 'L3' },
+        { id: 'R4', text: 'Tải bức ảnh từ web về lưu trong máy tính.', matchWith: 'L4' }
+      ],
+      explanation: 'Ctrl+C là sao chép; Ctrl+V là dán; Thẻ Hình ảnh dùng để lọc ảnh; Lưu hình ảnh thành... dùng để tải ảnh về máy.'
+    },
+    {
+      id: 14,
+      type: 'match',
+      typeLabel: '🔹 Nối cột A với cột B bằng đường nối trực quan',
+      question: 'Nối mục đích tìm kiếm ở Cột A với từ khóa tối ưu nhất ở Cột B:',
+      leftItems: [
+        { id: 'L1', text: '1. Tìm dự báo thời tiết Hà Nội cuối tuần' },
+        { id: 'L2', text: '2. Tìm chính xác câu hát "Bụi phấn rơi rơi"' },
+        { id: 'L3', text: '3. Tìm ảnh minh họa tầng Ozon' },
+        { id: 'L4', text: '4. Tìm giá vé Văn Miếu - Quốc Tử Giám' }
+      ],
+      rightItems: [
+        { id: 'R1', text: 'thời tiết Hà Nội cuối tuần này', matchWith: 'L1' },
+        { id: 'R2', text: '"Bụi phấn rơi rơi"', matchWith: 'L2' },
+        { id: 'R3', text: 'vai trò của tầng ozon (chọn thẻ Hình ảnh)', matchWith: 'L3' },
+        { id: 'R4', text: '"giá vé tham quan Văn Miếu Quốc Tử Giám"', matchWith: 'L4' }
+      ],
+      explanation: 'Mỗi mục đích cần chọn từ khóa ngắn gọn đúng trọng tâm, dùng dấu ngoặc kép khi cần tìm chính xác cụm từ.'
+    },
+
+    // --- DẠNG 4: XỬ LÝ TÌNH HUỐNG (3 CÂU) ---
+    {
+      id: 15,
+      type: 'mcq',
+      typeLabel: '🔹 Xử lý tình huống thực tế',
+      question: 'Tình huống 1: Bạn An chỉ nhớ duy nhất một câu hát "Đưa cơm cho mẹ đi cày" nhưng quên mất tên bài hát và tác giả. Theo em, cách nào giúp An tìm ra bài hát nhanh và chính xác nhất?',
+      options: [
+        { text: 'Mở Google, nhập từ khóa trong dấu ngoặc kép: "Đưa cơm cho mẹ đi cày" rồi nhấn Enter.', correct: true },
+        { text: 'Mở Google và chỉ gõ một chữ "mẹ" rồi ngồi đọc từng trang kết quả.', correct: false },
+        { text: 'Mở phần mềm Microsoft Word và gõ câu hát đó vào trang trắng.', correct: false },
+        { text: 'Gõ địa chỉ www.duacomchomedicay.com vào thanh địa chỉ trình duyệt.', correct: false }
+      ],
+      explanation: 'Đặt câu hát nhớ được vào cặp dấu ngoặc kép "Đưa cơm cho mẹ đi cày" giúp máy tìm kiếm trả về chính xác bài hát Hạt gạo làng ta.'
+    },
+    {
+      id: 16,
+      type: 'mcq',
+      typeLabel: '🔹 Xử lý tình huống thực tế',
+      question: 'Tình huống 2: Khi đang tìm tài liệu môn Lịch sử trên Internet, bất ngờ xuất hiện một cửa sổ quảng cáo trúng thưởng yêu cầu em nhập họ tên, số điện thoại của bố mẹ và địa chỉ nhà để nhận quà. Em nên xử lý thế nào?',
+      options: [
+        { text: 'Tuyệt đối không nhập thông tin cá nhân, đóng ngay cửa sổ quảng cáo và báo cho thầy cô hoặc bố mẹ biết.', correct: true },
+        { text: 'Nhập đầy đủ số điện thoại và địa chỉ nhà để nhận được phần quà miễn phí.', correct: false },
+        { text: 'Chia sẻ đường link trúng thưởng đó cho tất cả bạn bè trong lớp cùng nhập.', correct: false },
+        { text: 'Nháy chuột liên tục vào quảng cáo để xem thông tin chi tiết.', correct: false }
+      ],
+      explanation: 'Đây là bẫy đánh cắp thông tin cá nhân trên mạng. Học sinh cần thận trọng, không tiết lộ thông tin cá nhân và báo cho người lớn.'
+    },
+    {
+      id: 17,
+      type: 'mcq',
+      typeLabel: '🔹 Xử lý tình huống thực tế',
+      question: 'Tình huống 3: Gia đình bạn Bình chuẩn bị đi du lịch Vịnh Hạ Long vào tuần tới. Mẹ nhờ Bình tìm thông tin thời tiết và lưu 3 bức ảnh đẹp về Vịnh Hạ Long vào máy tính. Bình nên thực hiện theo quy trình nào?',
+      options: [
+        { text: 'Tìm từ khóa "thời tiết Vịnh Hạ Long tuần tới", sau đó tìm "cảnh đẹp Vịnh Hạ Long", chuyển sang thẻ Hình ảnh và dùng lệnh "Lưu hình ảnh thành..." để tải ảnh về.', correct: true },
+        { text: 'Chỉ gõ từ khóa "du lịch" rồi chép toàn bộ nội dung trang đầu tiên vào máy.', correct: false },
+        { text: 'Dùng điện thoại chụp lại màn hình tivi rồi gửi cho mẹ.', correct: false },
+        { text: 'Tìm thông tin thời tiết của năm ngoái để dự đoán cho tuần tới.', correct: false }
+      ],
+      explanation: 'Cần tách rõ 2 nhu cầu tìm kiếm (thời tiết và hình ảnh), chuyển sang thẻ Hình ảnh và lưu tệp ảnh đúng cách về máy.'
+    },
+
+    // --- DẠNG 5: TRẮC NGHIỆM ĐÚNG – SAI (3 CÂU) ---
+    {
+      id: 18,
+      type: 'tf',
+      typeLabel: '🔹 Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng phát biểu)',
+      question: 'Đánh giá tính Đúng / Sai của các phát biểu sau về Máy tìm kiếm và Từ khóa:',
+      statements: [
+        { id: 'st1', text: 'a) Google, Bing, Cốc Cốc đều là các máy tìm kiếm thông tin trên Internet.', answer: true },
+        { id: 'st2', text: 'b) Mọi thông tin tìm thấy trên Internet đều hoàn toàn chính xác và an toàn cho học sinh.', answer: false },
+        { id: 'st3', text: 'c) Đặt cụm từ khóa trong dấu ngoặc kép (" ") giúp thu hẹp phạm vi tìm kiếm.', answer: true },
+        { id: 'st4', text: 'd) Từ khóa càng dài dòng như một bài văn thì máy tìm kiếm càng dễ hiểu.', answer: false }
+      ],
+      explanation: 'a) Đúng; b) Sai (trên mạng có cả tin giả, tin độc hại cần chọn lọc); c) Đúng; d) Sai (từ khóa cần ngắn gọn, đúng trọng tâm).'
+    },
+    {
+      id: 19,
+      type: 'tf',
+      typeLabel: '🔹 Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng phát biểu)',
+      question: 'Đánh giá tính Đúng / Sai về thao tác lưu trữ và khai thác thông tin từ trang web:',
+      statements: [
+        { id: 'st1', text: 'a) Tổ hợp phím Ctrl + C dùng để dán đoạn văn bản vào phần mềm Word.', answer: false },
+        { id: 'st2', text: 'b) Có thể lọc kết quả tìm kiếm theo dạng Hình ảnh, Video hoặc Tin tức trên Google.', answer: true },
+        { id: 'st3', text: 'c) Để lưu hình ảnh từ trang web về máy, ta nháy phải chuột vào ảnh và chọn "Lưu hình ảnh thành...".', answer: true },
+        { id: 'st4', text: 'd) Khi lưu tệp văn bản hay hình ảnh về máy tính, nên đặt tên tệp gợi nhớ nội dung.', answer: true }
+      ],
+      explanation: 'a) Sai (Ctrl + C là sao chép, Ctrl + V mới là dán); b, c, d) Đều đúng.'
+    },
+    {
+      id: 20,
+      type: 'tf',
+      typeLabel: '🔹 Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng phát biểu)',
+      question: 'Đánh giá tính Đúng / Sai về văn hóa và an toàn khi sử dụng Internet:',
+      statements: [
+        { id: 'st1', text: 'a) Em nên hỏi ý kiến bố mẹ hoặc thầy cô khi gặp trang web có nội dung lạ, khó hiểu.', answer: true },
+        { id: 'st2', text: 'b) Em có thể thoải mái đăng số điện thoại và địa chỉ nhà lên các trang web công cộng.', answer: false },
+        { id: 'st3', text: 'c) Sử dụng thông tin trên Internet cần tuân thủ các quy định của pháp luật.', answer: true },
+        { id: 'st4', text: 'd) Khi sao chép tài liệu từ Internet để làm bài thuyết trình, nên chọn lọc từ các trang web uy tín.', answer: true }
+      ],
+      explanation: 'a, c, d) Đều đúng; b) Sai (tuyệt đối không tự ý công khai thông tin cá nhân trên Internet).'
+    }
+  ];
+
+  /* ================= TRẠNG THÁI CHẤM ĐIỂM & TƯƠNG TÁC ================= */
+  let scores = {};
+  let activeDragChip = null; // Hỗ trợ chạm-chọn cho Dạng 2
+  let activeMatchLeft = null; // Hỗ trợ nối cột cho Dạng 3
+  let matchConnections = {}; // { qId: { leftId: rightId } }
+
+  function updateScoreBoard() {
+    const total = Object.values(scores).reduce((sum, v) => sum + (v ? 1 : 0), 0);
+    document.getElementById('scoreBoard').textContent = `Điểm: ${total} / ${questionsData.length}`;
+  }
+
+  function initAllQuestions() {
+    scores = {};
+    activeDragChip = null;
+    activeMatchLeft = null;
+    matchConnections = {};
+    updateScoreBoard();
+
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+
+    questionsData.forEach((q, idx) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.id = `q-card-${q.id}`;
+
+      let html = `
+        <div class="q-type-tag">${q.typeLabel}</div>
+        <div class="q-title">Câu ${idx + 1}: ${q.question}</div>
+      `;
+
+      if (q.type === 'mcq') {
+        const shuffledOpts = shuffleArray(q.options);
+        const letters = ['A', 'B', 'C', 'D'];
+        html += `<div class="options-grid" id="opts-${q.id}">`;
+        shuffledOpts.forEach((opt, i) => {
+          html += `
+            <button class="opt-btn" data-correct="${opt.correct}" onclick="handleMCQ(${q.id}, this)">
+              <span class="opt-letter">${letters[i]}</span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } 
+      else if (q.type === 'drag') {
+        const shuffledChips = shuffleArray(q.chips);
+        html += `<div class="drag-bank" id="bank-${q.id}">`;
+        shuffledChips.forEach(chip => {
+          html += `
+            <div class="drag-chip" draggable="true" data-qid="${q.id}" data-text="${chip.text}"
+                 ondragstart="onDragStart(event)" onclick="onChipClick(this)">
+              ${chip.text}
+            </div>
+          `;
+        });
+        html += `</div><div class="drop-sentence" id="sentence-${q.id}">`;
+        q.segments.forEach(seg => {
+          if (typeof seg === 'string') {
+            html += `<span>${seg}</span>`;
+          } else {
+            html += `<span class="drop-zone" data-qid="${q.id}" data-answer="${seg.answer}"
+                          ondragover="onDragOver(event)" ondragleave="onDragLeave(event)"
+                          ondrop="onDrop(event)" onclick="onZoneClick(this)">[ Thả vào đây ]</span>`;
+          }
+        });
+        html += `</div>
+          <div>
+            <button class="btn-check" onclick="checkDragQuestion(${q.id})">✅ Kiểm tra kết quả</button>
+            <button class="btn-reset-sm" onclick="resetDragQuestion(${q.id})">🔄 Đặt lại câu này</button>
+          </div>
+        `;
+      } 
+      else if (q.type === 'match') {
+        matchConnections[q.id] = {};
+        const shuffledLeft = shuffleArray(q.leftItems);
+        const shuffledRight = shuffleArray(q.rightItems);
+
+        html += `
+          <div class="match-container" id="match-box-${q.id}">
+            <svg class="match-svg" id="svg-${q.id}"></svg>
+            <div class="match-col">
+              ${shuffledLeft.map(item => `
+                <div class="match-item" id="node-${q.id}-${item.id}" data-qid="${q.id}" data-side="left" data-id="${item.id}" onclick="onMatchClick(this)">
+                  <span>${item.text}</span>
+                  <span class="dot-anchor"></span>
+                </div>
+              `).join('')}
+            </div>
+            <div></div>
+            <div class="match-col">
+              ${shuffledRight.map(item => `
+                <div class="match-item" id="node-${q.id}-${item.id}" data-qid="${q.id}" data-side="right" data-id="${item.id}" data-matchwith="${item.matchWith}" onclick="onMatchClick(this)">
+                  <span class="dot-anchor"></span>
+                  <span>${item.text}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div>
+            <button class="btn-check" onclick="checkMatchQuestion(${q.id})">✅ Kiểm tra đường nối</button>
+            <button class="btn-reset-sm" onclick="resetMatchQuestion(${q.id})">🔄 Xóa đường nối</button>
+          </div>
+        `;
+      } 
+      else if (q.type === 'tf') {
+        const shuffledStmts = shuffleArray(q.statements);
+        html += `<div id="tf-list-${q.id}">`;
+        shuffledStmts.forEach((st, sIdx) => {
+          html += `
+            <div class="tf-row" data-answer="${st.answer}" id="tf-row-${q.id}-${sIdx}">
+              <div class="tf-text">${st.text}</div>
+              <div class="tf-btns">
+                <button class="tf-choice" data-val="true" onclick="selectTF(this)">✔️ Đúng</button>
+                <button class="tf-choice" data-val="false" onclick="selectTF(this)">❌ Sai</button>
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>
+          <div>
+            <button class="btn-check" onclick="checkTFQuestion(${q.id})">✅ Kiểm tra Đúng/Sai</button>
+          </div>
+        `;
+      }
+
+      html += `<div class="feedback-box" id="fb-${q.id}"></div>`;
+      card.innerHTML = html;
+      container.appendChild(card);
+    });
+  }
+
+  /* ================= XỬ LÝ DẠNG 1 & 4: CHỌN 1 ĐÁP ÁN ================= */
+  function handleMCQ(qId, btn) {
+    const optsContainer = document.getElementById(`opts-${qId}`);
+    const buttons = optsContainer.querySelectorAll('.opt-btn');
+    const isCorrect = btn.dataset.correct === 'true';
+    const qObj = questionsData.find(x => x.id === qId);
+
+    buttons.forEach(b => {
+      b.disabled = true;
+      if (b.dataset.correct === 'true') {
+        b.classList.add('correct');
+      }
+    });
+
+    if (!isCorrect) {
+      btn.classList.add('wrong');
+    }
+
+    scores[qId] = isCorrect;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${isCorrect ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${isCorrect ? '🎉 Chính xác! ' : '❌ Chưa chính xác! '} ${qObj.explanation}`;
+  }
+
+  /* ================= XỬ LÝ DẠNG 2: KÉO THẢ & CHẠM-CHỌN ================= */
+  function onDragStart(e) {
+    e.dataTransfer.setData('text/plain', e.target.dataset.text);
+    e.dataTransfer.setData('qid', e.target.dataset.qid);
+  }
+
+  function onDragOver(e) {
+    e.preventDefault();
+    e.currentTarget.classList.add('drag-over');
+  }
+
+  function onDragLeave(e) {
+    e.currentTarget.classList.remove('drag-over');
+  }
+
+  function onDrop(e) {
+    e.preventDefault();
+    const zone = e.currentTarget;
+    zone.classList.remove('drag-over');
+    const text = e.dataTransfer.getData('text/plain');
+    const srcQid = e.dataTransfer.getData('qid');
+    if (srcQid !== zone.dataset.qid) return;
+    fillDropZone(zone, text);
+  }
+
+  function onChipClick(chip) {
+    document.querySelectorAll('.drag-chip').forEach(c => c.classList.remove('selected-chip'));
+    if (activeDragChip === chip) {
+      activeDragChip = null;
+    } else {
+      activeDragChip = chip;
+      chip.classList.add('selected-chip');
+    }
+  }
+
+  function onZoneClick(zone) {
+    if (activeDragChip && activeDragChip.dataset.qid === zone.dataset.qid) {
+      fillDropZone(zone, activeDragChip.dataset.text);
+      activeDragChip.classList.remove('selected-chip');
+      activeDragChip = null;
+    } else if (zone.dataset.filled === 'true') {
+      // Bấm vào ô đã điền để trả lại thẻ
+      zone.textContent = '[ Thả vào đây ]';
+      zone.dataset.filled = 'false';
+      zone.classList.remove('filled', 'correct-slot', 'wrong-slot');
+    }
+  }
+
+  function fillDropZone(zone, text) {
+    zone.textContent = text;
+    zone.dataset.filled = 'true';
+    zone.classList.add('filled');
+    zone.classList.remove('correct-slot', 'wrong-slot');
+  }
+
+  function resetDragQuestion(qId) {
+    const sentence = document.getElementById(`sentence-${qId}`);
+    sentence.querySelectorAll('.drop-zone').forEach(z => {
+      z.textContent = '[ Thả vào đây ]';
+      z.dataset.filled = 'false';
+      z.classList.remove('filled', 'correct-slot', 'wrong-slot');
+    });
+    document.getElementById(`fb-${qId}`).className = 'feedback-box';
+    scores[qId] = false;
+    updateScoreBoard();
+  }
+
+  function checkDragQuestion(qId) {
+    const sentence = document.getElementById(`sentence-${qId}`);
+    const zones = sentence.querySelectorAll('.drop-zone');
+    const qObj = questionsData.find(x => x.id === qId);
+    let allRight = true;
+
+    zones.forEach(z => {
+      const val = z.textContent.trim();
+      const ans = z.dataset.answer.trim();
+      z.classList.remove('correct-slot', 'wrong-slot');
+      if (val === ans) {
+        z.classList.add('correct-slot');
+      } else {
+        z.classList.add('wrong-slot');
+        allRight = false;
+      }
+    });
+
+    scores[qId] = allRight;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${allRight ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${allRight ? '🎉 Tuyệt vời! Em đã điền đúng tất cả các ô trống.' : '❌ Có ô trống chưa chính xác (màu đỏ). Hãy sửa lại nhé!'}<br>💡 Giải thích: ${qObj.explanation}`;
+  }
+
+  /* ================= XỬ LÝ DẠNG 3: NỐI CỘT TRỰC QUAN SVG ================= */
+  function onMatchClick(node) {
+    const qId = parseInt(node.dataset.qid);
+    const side = node.dataset.side;
+    const id = node.dataset.id;
+
+    if (side === 'left') {
+      document.querySelectorAll(`#match-box-${qId} .match-item`).forEach(el => el.classList.remove('active-node'));
+      node.classList.add('active-node');
+      activeMatchLeft = { qId, id };
+    } else if (side === 'right' && activeMatchLeft && activeMatchLeft.qId === qId) {
+      // Xóa kết nối cũ nếu bên phải đã nối với mục khác
+      for (const lKey in matchConnections[qId]) {
+        if (matchConnections[qId][lKey] === id) {
+          delete matchConnections[qId][lKey];
+        }
+      }
+      matchConnections[qId][activeMatchLeft.id] = id;
+      document.querySelectorAll(`#match-box-${qId} .match-item`).forEach(el => el.classList.remove('active-node', 'correct-node', 'wrong-node'));
+      activeMatchLeft = null;
+      drawSVGForQuestion(qId, false);
+    }
+  }
+
+  function drawSVGForQuestion(qId, showValidation) {
+    const box = document.getElementById(`match-box-${qId}`);
+    if (!box) return;
+    const svg = document.getElementById(`svg-${qId}`);
+    const boxRect = box.getBoundingClientRect();
+    svg.innerHTML = '';
+
+    // Cập nhật trạng thái node
+    box.querySelectorAll('.match-item').forEach(el => el.classList.remove('matched-node', 'correct-node', 'wrong-node'));
+
+    const conns = matchConnections[qId] || {};
+    for (const [lId, rId] of Object.entries(conns)) {
+      const lEl = document.getElementById(`node-${qId}-${lId}`);
+      const rEl = document.getElementById(`node-${qId}-${rId}`);
+      if (!lEl || !rEl) continue;
+
+      const lDot = lEl.querySelector('.dot-anchor').getBoundingClientRect();
+      const rDot = rEl.querySelector('.dot-anchor').getBoundingClientRect();
+
+      const x1 = lDot.left + lDot.width / 2 - boxRect.left;
+      const y1 = lDot.top + lDot.height / 2 - boxRect.top;
+      const x2 = rDot.left + rDot.width / 2 - boxRect.left;
+      const y2 = rDot.top + rDot.height / 2 - boxRect.top;
+
+      let strokeColor = '#2563eb';
+      if (showValidation) {
+        const isPairRight = rEl.dataset.matchwith === lId;
+        strokeColor = isPairRight ? '#15803d' : '#b91c1c';
+        lEl.classList.add(isPairRight ? 'correct-node' : 'wrong-node');
+        rEl.classList.add(isPairRight ? 'correct-node' : 'wrong-node');
+      } else {
+        lEl.classList.add('matched-node');
+        rEl.classList.add('matched-node');
+      }
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const cx1 = x1 + (x2 - x1) * 0.4;
+      const cx2 = x2 - (x2 - x1) * 0.4;
+      path.setAttribute('d', `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}`);
+      path.setAttribute('stroke', strokeColor);
+      path.setAttribute('stroke-width', '5');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(path);
+    }
+  }
+
+  function redrawAllSVGs() {
+    questionsData.filter(q => q.type === 'match').forEach(q => drawSVGForQuestion(q.id, false));
+  }
+
+  window.addEventListener('resize', redrawAllSVGs);
+
+  function resetMatchQuestion(qId) {
+    matchConnections[qId] = {};
+    activeMatchLeft = null;
+    drawSVGForQuestion(qId, false);
+    document.getElementById(`fb-${qId}`).className = 'feedback-box';
+    scores[qId] = false;
+    updateScoreBoard();
+  }
+
+  function checkMatchQuestion(qId) {
+    const qObj = questionsData.find(x => x.id === qId);
+    const conns = matchConnections[qId] || {};
+    const totalNeeded = qObj.leftItems.length;
+    let rightCount = 0;
+
+    for (const [lId, rId] of Object.entries(conns)) {
+      const rEl = document.getElementById(`node-${qId}-${rId}`);
+      if (rEl && rEl.dataset.matchwith === lId) {
+        rightCount++;
+      }
+    }
+
+    drawSVGForQuestion(qId, true);
+    const allRight = (rightCount === totalNeeded);
+    scores[qId] = allRight;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${allRight ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${allRight ? '🎉 Xuất sắc! Tất cả các đường nối đều chính xác.' : `❌ Em đã nối đúng ${rightCount}/${totalNeeded} cặp. Các đường màu đỏ chưa đúng, hãy thử nối lại nhé!`}<br>💡 Giải thích: ${qObj.explanation}`;
+  }
+
+  /* ================= XỬ LÝ DẠNG 5: ĐÚNG – SAI ================= */
+  function selectTF(btn) {
+    const row = btn.closest('.tf-row');
+    row.querySelectorAll('.tf-choice').forEach(b => b.classList.remove('selected', 'tf-correct', 'tf-wrong'));
+    btn.classList.add('selected');
+  }
+
+  function checkTFQuestion(qId) {
+    const list = document.getElementById(`tf-list-${qId}`);
+    const rows = list.querySelectorAll('.tf-row');
+    const qObj = questionsData.find(x => x.id === qId);
+    let rightCount = 0;
+
+    rows.forEach(row => {
+      const ans = row.dataset.answer;
+      const selected = row.querySelector('.tf-choice.selected');
+      row.querySelectorAll('.tf-choice').forEach(b => b.classList.remove('tf-correct', 'tf-wrong'));
+
+      if (selected) {
+        if (selected.dataset.val === ans) {
+          selected.classList.add('tf-correct');
+          rightCount++;
+        } else {
+          selected.classList.add('tf-wrong');
+        }
+      }
+    });
+
+    const allRight = (rightCount === rows.length);
+    scores[qId] = allRight;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${allRight ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${allRight ? '🎉 Chính xác 100% cả 4 ý!' : `❌ Em trả lời đúng ${rightCount}/${rows.length} ý.`}<br>💡 Giải thích: ${qObj.explanation}`;
+  }
+
+  // Khởi tạo bài tập ngay khi mở trang
+  window.addEventListener('DOMContentLoaded', initAllQuestions);
+</script>
+
+</body>
+</html>
