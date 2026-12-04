@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Đề Cương Tin Học Lớp 6</title>
+    <!-- Tải Tailwind CSS qua CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        /* Thanh cuộn mượt mà */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Hiệu ứng chuyển động nhẹ cho thẻ */
+        .card-hover {
+            transition: all 0.2s ease-in-out;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+        }
+        /* Tùy chỉnh radio button */
+        input[type="radio"]:checked + label {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            color: #1e40af;
+            font-weight: 600;
+        }
+        /* Kiểu hiển thị sau khi chấm điểm */
+        .option-correct {
+            border-color: #16a34a !important;
+            background-color: #dcfce7 !important;
+            color: #14532d !important;
+            font-weight: 600 !important;
+        }
+        .option-wrong {
+            border-color: #dc2626 !important;
+            background-color: #fee2e2 !important;
+            color: #7f1d1d !important;
+            font-weight: 600 !important;
+        }
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Thanh điều hướng & Theo dõi tiến độ cố định phía trên -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo & Tiêu đề -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xl shadow-md">
+                    💻
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-800 text-base sm:text-lg leading-tight">ÔN TẬP TIN HỌC 6</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">Hệ thống luyện tập & chấm điểm tự động</p>
+                </div>
+            </div>
+
+            <!-- Thanh tiến độ -->
+            <div class="flex-1 max-w-xs mx-2 hidden md:block">
+                <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                    <span>Tiến độ hoàn thành</span>
+                    <span id="progress-text">0 / 44 ý</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Đồng hồ đếm ngược & Nút điều khiển -->
+            <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                    <span class="text-lg">⏱️</span>
+                    <span id="timer-display" class="font-mono font-bold text-slate-800 text-base sm:text-lg">45:00</span>
+                    <button id="toggle-timer-btn" onclick="toggleTimer()" title="Tạm dừng / Tiếp tục đồng hồ" class="ml-1 p-1.5 rounded-lg bg-white hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-semibold transition">
+                        Tạm dừng
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Thanh tiến độ cho thiết bị di động -->
+        <div class="md:hidden bg-slate-100 px-4 py-1.5 border-t border-slate-200 flex items-center gap-3">
+            <span class="text-xs font-semibold text-slate-600 whitespace-nowrap">Đã làm: <span id="progress-text-mobile" class="text-blue-600">0/44</span></span>
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                <div id="progress-bar-mobile" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-8">
+
+        <!-- Khung Thông tin học sinh & Cấu hình bài làm -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">ĐỀ CƯƠNG ÔN TẬP KIỂM TRA ĐỊNH KÌ</h2>
+                    <p class="text-sm text-slate-500 mt-1">Môn: Tin học Lớp 6 • Tổng điểm: 10.0 điểm • Thời gian dự kiến: 45 phút</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label class="inline-flex items-center cursor-pointer bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 transition">
+                        <input type="checkbox" id="shuffle-options-checkbox" onchange="handleShuffleToggle()" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                        <span class="ml-2 text-xs sm:text-sm font-medium text-slate-700">Xáo trộn đáp án A/B/C/D</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="student-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Họ và tên học sinh</label>
+                    <input type="text" id="student-name" placeholder="Nhập họ tên của em (Ví dụ: Nguyễn Văn An)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition text-slate-800 font-medium">
+                </div>
+                <div>
+                    <label for="student-class" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Lớp</label>
+                    <input type="text" id="student-class" placeholder="Nhập tên lớp (Ví dụ: 6A1)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition text-slate-800 font-medium">
+                </div>
+            </div>
+        </section>
+
+        <!-- Bảng Kết Quả Tổng Hợp (Ẩn trước khi nộp bài) -->
+        <section id="result-summary-section" class="hidden bg-white rounded-2xl p-6 sm:p-8 shadow-lg border-2 border-blue-500 animate-fade-in">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-slate-200 pb-6">
+                <div class="text-center md:text-left space-y-1">
+                    <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider">Phiếu Kết Quả Bài Làm</span>
+                    <h2 id="res-student-info" class="text-2xl font-extrabold text-slate-800 mt-2">Học sinh: Chưa nhập tên</h2>
+                    <p id="res-time-taken" class="text-sm text-slate-500">Thời gian hoàn thành: 00 phút 00 giây</p>
+                    <p id="res-feedback" class="text-base font-semibold text-emerald-700 pt-2">Nhận xét: Làm bài rất tốt!</p>
+                </div>
+
+                <!-- Vòng tròn điểm tổng -->
+                <div class="flex flex-col items-center justify-center bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-5 min-w-[160px] shadow-md">
+                    <span class="text-xs uppercase tracking-wider font-semibold opacity-90">Tổng điểm</span>
+                    <div class="text-4xl sm:text-5xl font-black my-1"><span id="res-total-score">0.00</span></div>
+                    <span class="text-xs opacity-90">Thang điểm 10</span>
+                </div>
+            </div>
+
+            <!-- Chi tiết điểm từng phần -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                    <div class="text-xs font-bold text-slate-500 uppercase">Phần I: Trắc nghiệm (3.0đ)</div>
+                    <div class="flex items-baseline justify-between mt-2">
+                        <span id="res-p1-score" class="text-2xl font-extrabold text-blue-600">0.00 đ</span>
+                        <span id="res-p1-detail" class="text-sm font-medium text-slate-600">Đúng 0/12 câu</span>
+                    </div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                    <div class="text-xs font-bold text-slate-500 uppercase">Phần II: Đúng / Sai (4.0đ)</div>
+                    <div class="flex items-baseline justify-between mt-2">
+                        <span id="res-p2-score" class="text-2xl font-extrabold text-indigo-600">0.00 đ</span>
+                        <span id="res-p2-detail" class="text-sm font-medium text-slate-600">Đúng 0/16 ý</span>
+                    </div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                    <div class="text-xs font-bold text-slate-500 uppercase">Phần III: Điền khuyết (3.0đ)</div>
+                    <div class="flex items-baseline justify-between mt-2">
+                        <span id="res-p3-score" class="text-2xl font-extrabold text-purple-600">0.00 đ</span>
+                        <span id="res-p3-detail" class="text-sm font-medium text-slate-600">Đúng 0/16 câu</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thanh công cụ lọc xem nhanh và làm lại -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+                    <button id="filter-all-btn" onclick="filterQuestions('all')" class="px-4 py-2 rounded-lg text-sm font-bold bg-white text-blue-600 shadow-sm transition">
+                        Tất cả câu hỏi
+                    </button>
+                    <button id="filter-wrong-btn" onclick="filterQuestions('wrong')" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                        Chỉ xem câu làm sai (<span id="wrong-count-badge">0</span>)
+                    </button>
+                </div>
+
+                <button onclick="confirmResetQuiz()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+                    <span>🔄</span> Làm lại bài từ đầu
+                </button>
+            </div>
+        </section>
+
+        <!-- Điều hướng nhanh giữa các phần -->
+        <nav class="flex flex-wrap gap-2 justify-center sm:justify-start">
+            <a href="#part-1-section" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-blue-500 hover:text-blue-600 font-semibold text-sm shadow-sm transition">
+                Phần I: Trắc nghiệm (12 câu)
+            </a>
+            <a href="#part-2-section" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-blue-500 hover:text-blue-600 font-semibold text-sm shadow-sm transition">
+                Phần II: Đúng / Sai (4 câu)
+            </a>
+            <a href="#part-3-section" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-blue-500 hover:text-blue-600 font-semibold text-sm shadow-sm transition">
+                Phần III: Điền khuyết (16 câu)
+            </a>
+        </nav>
+
+        <!-- PHẦN I: TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN -->
+        <section id="part-1-section" class="space-y-4">
+            <div class="bg-blue-600 text-white rounded-2xl p-4 sm:p-5 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg sm:text-xl font-bold">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (3.0 điểm)</h2>
+                    <span class="px-3 py-1 bg-blue-500 rounded-lg text-xs font-bold">0.25đ / câu</span>
+                </div>
+                <p class="text-blue-100 text-sm mt-1">Em hãy chọn một phương án trả lời đúng nhất cho mỗi câu hỏi từ Câu 1 đến Câu 12.</p>
+            </div>
+            <div id="part-1-container" class="space-y-4"></div>
+        </section>
+
+        <!-- PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI -->
+        <section id="part-2-section" class="space-y-4 pt-4">
+            <div class="bg-indigo-600 text-white rounded-2xl p-4 sm:p-5 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg sm:text-xl font-bold">PHẦN II. Câu trắc nghiệm Đúng / Sai (4.0 điểm)</h2>
+                    <span class="px-3 py-1 bg-indigo-500 rounded-lg text-xs font-bold">Tối đa 1.0đ / câu</span>
+                </div>
+                <p class="text-indigo-100 text-sm mt-1">Trong mỗi ý a), b), c), d) ở từng câu hỏi, em hãy chọn Đúng hoặc Sai. (Đúng 1 ý: 0.1đ; 2 ý: 0.25đ; 3 ý: 0.5đ; 4 ý: 1.0đ).</p>
+            </div>
+            <div id="part-2-container" class="space-y-5"></div>
+        </section>
+
+        <!-- PHẦN III: TỰ LUẬN ĐIỀN KHUYẾT -->
+        <section id="part-3-section" class="space-y-4 pt-4">
+            <div class="bg-purple-600 text-white rounded-2xl p-4 sm:p-5 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg sm:text-xl font-bold">PHẦN III. Tự luận điền khuyết (3.0 điểm)</h2>
+                    <span class="px-3 py-1 bg-purple-500 rounded-lg text-xs font-bold">0.1875đ / câu</span>
+                </div>
+                <p class="text-purple-100 text-sm mt-1">Em hãy điền từ hoặc cụm từ thích hợp nhất vào ô trống để hoàn thành mỗi câu từ Câu 1 đến Câu 16.</p>
+            </div>
+            <div id="part-3-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- Nút Nộp bài / Làm lại ở cuối trang -->
+        <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button id="submit-btn" onclick="handleSubmitClick()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-lg shadow-lg hover:shadow-xl transition transform active:scale-95 flex items-center justify-center gap-2">
+                <span>✅</span> NỘP BÀI & CHẤM ĐIỂM
+            </button>
+            <button id="reset-btn-bottom" onclick="confirmResetQuiz()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base border border-slate-300 transition flex items-center justify-center gap-2">
+                <span>🔄</span> Làm lại bài
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Chân trang -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+        <div class="max-w-5xl mx-auto px-4 text-center text-sm text-slate-500">
+            <p class="font-medium text-slate-600">Ứng dụng Ôn tập Đề cương Tin học Lớp 6</p>
+            <p class="mt-1">Chúc các em học sinh ôn tập hiệu quả và đạt kết quả cao trong kì kiểm tra!</p>
+        </div>
+    </footer>
+
+    <!-- Hộp thoại xác nhận tùy chỉnh (Thay thế cho confirm/alert) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 transform transition-all">
+            <div class="flex items-center gap-3 mb-3">
+                <div id="modal-icon" class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl font-bold">
+                    ⚠️
+                </div>
+                <h3 id="modal-title" class="text-lg font-extrabold text-slate-800">Xác nhận nộp bài</h3>
+            </div>
+            <p id="modal-message" class="text-slate-600 text-sm leading-relaxed mb-6">
+                Em vẫn còn một số câu hỏi chưa hoàn thành. Em có chắc chắn muốn nộp bài ngay bây giờ không?
+            </p>
+            <div class="flex items-center justify-end gap-3">
+                <button id="modal-cancel-btn" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                    Quay lại làm tiếp
+                </button>
+                <button id="modal-confirm-btn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
+                    Đồng ý nộp bài
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DỮ LIỆU ĐỀ CƯƠNG & LOGIC XỬ LÝ -->
+    <script>
+        // =========================================================================
+        // 1. DỮ LIỆU ĐỀ CƯƠNG CHÍNH XÁC (Đã loại bỏ các mã năng lực và dấu * lộ đáp án)
+        // =========================================================================
+        const quizData = {
+            part1: [
+                {
+                    id: 1,
+                    question: "Thiết bị nào sau đây là thiết bị đầu cuối trong một hệ thống mạng máy tính?",
+                    options: [
+                        { id: "A", text: "Máy in" },
+                        { id: "B", text: "Bộ chuyển mạch (Switch)" },
+                        { id: "C", text: "Bộ định tuyến (Router)" },
+                        { id: "D", text: "Cáp mạng xoắn đôi" }
+                    ],
+                    correctId: "A",
+                    explanation: "Máy tính, điện thoại, máy in là các thiết bị đầu cuối (nơi gửi hoặc nhận dữ liệu trực tiếp cho người dùng). Switch, Router và cáp mạng là các thiết bị kết nối mạng."
+                },
+                {
+                    id: 2,
+                    question: "Lợi ích chủ yếu của việc kết nối các máy tính và máy in thành mạng trong văn phòng nhà trường là gì?",
+                    options: [
+                        { id: "A", text: "Tăng dung lượng bộ nhớ RAM của từng máy tính" },
+                        { id: "B", text: "Dùng chung thiết bị và chia sẻ dữ liệu dễ dàng giữa các máy" },
+                        { id: "C", text: "Ngăn chặn triệt để 100% virus xâm nhập từ ngoài vào" },
+                        { id: "D", text: "Giúp máy tính có thể tự động làm bài tập thay cho học sinh" }
+                    ],
+                    correctId: "B",
+                    explanation: "Mạng máy tính giúp các thiết bị kết nối với nhau để chia sẻ dữ liệu (tệp tin, tài liệu) và dùng chung các thiết bị phần cứng (như máy in, máy quét) giúp tiết kiệm chi phí."
+                },
+                {
+                    id: 3,
+                    question: "Trong phòng thực hành máy tính của trường, thầy cô nên ưu tiên giải pháp kết nối nào để đảm bảo đường truyền ổn định nhất cho toàn bộ các máy tính để bàn cố định?",
+                    options: [
+                        { id: "A", text: "Mạng không dây sử dụng sóng Bluetooth" },
+                        { id: "B", text: "Mạng có dây dùng cáp mạng kết nối qua Switch" },
+                        { id: "C", text: "Mạng dữ liệu di động 4G phát từ điện thoại" },
+                        { id: "D", text: "Mạng vệ tinh chuyên dụng tầm xa" }
+                    ],
+                    correctId: "B",
+                    explanation: "Đối với các máy tính để bàn đặt cố định trong phòng thực hành, kết nối mạng có dây thông qua cáp mạng và bộ chuyển mạch (Switch) cho tốc độ truyền tải nhanh, ổn định cao và ít bị nhiễu sóng."
+                },
+                {
+                    id: 4,
+                    question: "Internet là gì?",
+                    options: [
+                        { id: "A", text: "Mạng liên kết các mạng máy tính trên phạm vi toàn cầu" },
+                        { id: "B", text: "Mạng máy tính nội bộ trong phạm vi một trường học" },
+                        { id: "C", text: "Hệ thống phần mềm dùng để soạn thảo và in ấn văn bản" },
+                        { id: "D", text: "Thiết bị phần cứng dùng để phát sóng không dây" }
+                    ],
+                    correctId: "A",
+                    explanation: "Internet là mạng liên kết các mạng máy tính nhỏ hơn (mạng nội bộ, mạng của các tổ chức, quốc gia) trên phạm vi toàn thế giới."
+                },
+                {
+                    id: 5,
+                    question: "Đặc điểm nào của Internet thể hiện rõ nhất sự khác biệt so với các phương tiện truyền thông một chiều truyền thống (như truyền hình, phát thanh)?",
+                    options: [
+                        { id: "A", text: "Chỉ cung cấp duy nhất dữ liệu dạng văn bản đơn giản" },
+                        { id: "B", text: "Có một cơ quan duy nhất trên thế giới toàn quyền quản lý" },
+                        { id: "C", text: "Tính tương tác: người dùng có thể tức thời gửi, nhận và chia sẻ thông tin" },
+                        { id: "D", text: "Luôn luôn miễn phí cước sử dụng đối với mọi người dân" }
+                    ],
+                    correctId: "C",
+                    explanation: "Truyền hình, phát thanh truyền thống chỉ truyền tin một chiều từ đài phát đến khán giả. Internet có tính tương tác hai chiều, cho phép người dùng vừa tiếp nhận vừa phản hồi, trao đổi và chia sẻ thông tin ngay lập tức."
+                },
+                {
+                    id: 6,
+                    question: "Ứng dụng dịch vụ Internet nào sau đây phù hợp nhất giúp các bạn học sinh tổ chức thảo luận nhóm và học trực tuyến từ xa khi không thể đến lớp?",
+                    options: [
+                        { id: "A", text: "Phần mềm vẽ tranh Paint cài sẵn trên máy tính" },
+                        { id: "B", text: "Trình phát nhạc ngoại tuyến Windows Media Player" },
+                        { id: "C", text: "Phòng họp trực tuyến (Google Meet / Zoom) kết hợp ứng dụng nhắn tin số" },
+                        { id: "D", text: "Trình gõ tiếng Việt Unikey" }
+                    ],
+                    correctId: "C",
+                    explanation: "Google Meet, Zoom là các dịch vụ phòng họp trực tuyến trên Internet hỗ trợ gọi video, chia sẻ màn hình và trao đổi nhóm từ xa hiệu quả."
+                },
+                {
+                    id: 7,
+                    question: "Phần mềm được sử dụng để truy cập và xem nội dung các trang thông tin trên mạng Internet được gọi là gì?",
+                    options: [
+                        { id: "A", text: "Hệ điều hành" },
+                        { id: "B", text: "Trình duyệt web" },
+                        { id: "C", text: "Trình biên dịch ngôn ngữ máy" },
+                        { id: "D", text: "Phần mềm bảng tính điện tử" }
+                    ],
+                    correctId: "B",
+                    explanation: "Trình duyệt web (như Google Chrome, Cốc Cốc, Microsoft Edge, Safari...) là phần mềm giúp người dùng truy cập, hiển thị và tương tác với các trang web trên World Wide Web."
+                },
+                {
+                    id: 8,
+                    question: "Khi rê con trỏ chuột vào một dòng chữ hoặc hình ảnh trên trang web, nếu con trỏ chuyển từ dạng mũi tên sang hình bàn tay có ngón trỏ chỉ lên, điều đó cho biết đối tượng đó là:",
+                    options: [
+                        { id: "A", text: "Văn bản thuần túy không thể nhấp vào" },
+                        { id: "B", text: "Đoạn mã bị lỗi hệ thống của trình duyệt" },
+                        { id: "C", text: "Siêu liên kết (link) dẫn tới nội dung hoặc trang web khác" },
+                        { id: "D", text: "Hình ảnh đồ họa trang trí cố định" }
+                    ],
+                    correctId: "C",
+                    explanation: "Biểu tượng bàn tay chỉ lên là dấu hiệu nhận biết siêu liên kết (hyperlink). Khi nhấp chuột vào đó, trình duyệt sẽ mở ra trang web hoặc tài nguyên được gắn kết."
+                },
+                {
+                    id: 9,
+                    question: "Khi tìm kiếm tài liệu học tập, địa chỉ website nào dưới đây thường mang độ tin cậy và tính xác thực cao nhất về mặt kiến thức chuẩn mực?",
+                    options: [
+                        { id: "A", text: "diendan-gameonline.net" },
+                        { id: "B", text: "tintuc-giaitri-hongbien.xyz" },
+                        { id: "C", text: "moet.gov.vn (Cổng thông tin Bộ Giáo dục và Đào tạo)" },
+                        { id: "D", text: "blogcanhan-chiase123.tk" }
+                    ],
+                    correctId: "C",
+                    explanation: "Các trang web có đuôi tên miền .gov.vn là trang thông tin điện tử chính thức của cơ quan nhà nước (ở đây là Bộ Giáo dục và Đào tạo), do đó có độ chính xác và tin cậy rất cao."
+                },
+                {
+                    id: 10,
+                    question: "Kết quả trả về của một máy tìm kiếm (như Google, Bing) sau khi người dùng nhập từ khóa thường hiển thị dưới dạng nào?",
+                    options: [
+                        { id: "A", text: "Tự động tải về toàn bộ các tệp tin nén trong ổ cứng" },
+                        { id: "B", text: "Danh sách các liên kết trỏ đến trang web liên quan chứa văn bản, hình ảnh hoặc video" },
+                        { id: "C", text: "Duy nhất một văn bản tóm tắt cố định không có đường dẫn" },
+                        { id: "D", text: "Giao diện chương trình soạn thảo văn bản Word" }
+                    ],
+                    correctId: "B",
+                    explanation: "Máy tìm kiếm không tự động tải tệp về máy mà trả về một danh sách các siêu liên kết dẫn đến những trang web có nội dung phù hợp nhất với từ khóa người dùng đã nhập."
+                },
+                {
+                    id: 11,
+                    question: "Đặt từ khóa tìm kiếm vào trong cặp dấu ngoặc kép (ví dụ: \"vai trò của tầng ozon\") có tác dụng chính là gì?",
+                    options: [
+                        { id: "A", text: "Mở rộng phạm vi tìm kiếm sang tất cả các ngôn ngữ khác" },
+                        { id: "B", text: "Thu hẹp phạm vi tìm kiếm, máy sẽ tìm chính xác cụm từ khớp nguyên vẹn thứ tự chữ" },
+                        { id: "C", text: "Báo cho máy tìm kiếm biết cụm từ đó chứa mã độc cần chặn" },
+                        { id: "D", text: "Đổi giao diện trình duyệt sang chế độ toàn màn hình" }
+                    ],
+                    correctId: "B",
+                    explanation: "Dấu ngoặc kép (\" \") là toán tử tìm kiếm chính xác, yêu cầu máy tìm kiếm chỉ hiển thị các kết quả chứa đúng nguyên văn cụm từ và đúng thứ tự các chữ bên trong dấu ngoặc."
+                },
+                {
+                    id: 12,
+                    question: "Khi tiếp nhận kết quả trả về từ công cụ tìm kiếm hoặc đoạn văn do AI tự động tổng hợp, thao tác nào thể hiện tính trách nhiệm và cẩn trọng của học sinh?",
+                    options: [
+                        { id: "A", text: "Sao chép toàn bộ nguyên văn nộp cho thầy cô mà không cần đọc lại" },
+                        { id: "B", text: "Chia sẻ ngay lập tức lên mạng xã hội để tăng lượt xem" },
+                        { id: "C", text: "Đọc, phân tích, đối chiếu lại với SGK và nguồn tin chính thống từ các tên miền uy tín" },
+                        { id: "D", text: "Xóa bỏ hoàn toàn bài tập vì máy tính trả về quá nhiều kết quả" }
+                    ],
+                    correctId: "C",
+                    explanation: "Thông tin trên Internet và nội dung do AI tạo ra vẫn có thể có sai sót hoặc thiếu chính xác. Học sinh cần biết kiểm chứng, đối chiếu với Sách giáo khoa và các nguồn chính thống trước khi sử dụng."
+                }
+            ],
+            part2: [
+                {
+                    id: 1,
+                    stem: "Một thư viện trường học trang bị 10 máy tính để bàn, 2 máy in văn bản và hệ thống mạng nội bộ có gắn bộ định tuyến không dây (Wireless Router). Bạn An và các bạn đang cùng nhau tìm hiểu cách vận hành các thiết bị này.",
+                    items: [
+                        {
+                            key: "a",
+                            text: "Máy tính để bàn và máy in trong thư viện đều thuộc nhóm các thiết bị đầu cuối của mạng.",
+                            answer: true,
+                            explanation: "Máy tính và máy in là thiết bị đầu cuối vì chúng là điểm cuối nhận hoặc gửi thông tin phục vụ trực tiếp nhu cầu sử dụng của con người."
+                        },
+                        {
+                            key: "b",
+                            text: "Để hai máy tính trong thư viện có thể in chung một máy in, bắt buộc phải cắm rút dây cáp USB trực tiếp qua lại giữa các máy mà mạng không thể hỗ trợ.",
+                            answer: false,
+                            explanation: "Khi các máy tính và máy in đã kết nối cùng một mạng nội bộ, ta có thể thiết lập chế độ chia sẻ máy in qua mạng để nhiều máy cùng in mà không cần cắm rút cáp thủ công."
+                        },
+                        {
+                            key: "c",
+                            text: "Nhờ có bộ định tuyến không dây (Wifi), thủ thư có thể cầm máy tính xách tay di chuyển giữa các kệ sách để kiểm kê sách mà vẫn giữ được kết nối mạng liên tục.",
+                            answer: true,
+                            explanation: "Bộ định tuyến không dây phát sóng Wifi giúp các thiết bị di động (laptop, máy tính bảng) kết nối mạng linh hoạt trong vùng phủ sóng mà không cần dây cáp."
+                        },
+                        {
+                            key: "d",
+                            text: "Robot hút bụi thông minh tự di chuyển làm sạch thư viện có thể tự ra quyết định độc lập hoàn toàn mà không cần đến chương trình lập trình hay sự giám sát, điều khiển của con người.",
+                            answer: false,
+                            explanation: "Mọi thiết bị thông minh hay robot đều hoạt động dựa trên các thuật toán, chương trình do con người lập trình sẵn và vẫn chịu sự thiết lập, giám sát của con người."
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    stem: "Lớp 6A được giao nhiệm vụ thực hiện một dự án học tập trực tuyến. Các bạn cùng thảo luận về việc sử dụng Internet và các công cụ công nghệ số để hỗ trợ hoàn thành bài thuyết trình của nhóm.",
+                    items: [
+                        {
+                            key: "a",
+                            text: "Internet là mạng máy tính công cộng toàn cầu, không thuộc quyền sở hữu riêng của bất kì một cá nhân hay tổ chức nào trên thế giới.",
+                            answer: true,
+                            explanation: "Internet là mạng toàn cầu mang tính công cộng, không do một cá nhân, công ty hay quốc gia riêng lẻ nào sở hữu độc quyền."
+                        },
+                        {
+                            key: "b",
+                            text: "Người dùng chỉ có thể tiếp nhận thông tin thụ động từ Internet tương tự như khi xem một bản tin thời sự phát sóng trên tivi.",
+                            answer: false,
+                            explanation: "Khác với tivi truyền thống, Internet cho phép người dùng tương tác chủ động: tìm kiếm, bình luận, đăng tải và trao đổi thông tin hai chiều."
+                        },
+                        {
+                            key: "c",
+                            text: "Cùng một thông tin bài học, các bạn trong nhóm có thể trao đổi tức thì, gửi tệp bài làm và bình luận đóng góp ý kiến qua thư điện tử hoặc nền tảng học tập số.",
+                            answer: true,
+                            explanation: "Nhờ dịch vụ thư điện tử (Email), lưu trữ đám mây và các nền tảng học tập trực tuyến, các thành viên có thể cộng tác và gửi nhận tệp tin nhanh chóng."
+                        },
+                        {
+                            key: "d",
+                            text: "Khi gặp một câu hỏi mở của bài tập, học sinh có thể sử dụng chatbot AI hoặc công cụ tìm kiếm để tham khảo gợi ý, sau đó tự tổng hợp và viết lại bài theo cách hiểu của mình thay vì lạm dụng chép nguyên văn.",
+                            answer: true,
+                            explanation: "Sử dụng công cụ số và AI để tham khảo ý tưởng rồi tự tư duy, diễn đạt lại bằng ngôn ngữ của mình là cách học tập chủ động, trung thực và hiệu quả."
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    stem: "Trong tiết thực hành khai thác thông tin trên World Wide Web (WWW), bạn Khoa mở trình duyệt Google Chrome để tra cứu thông tin dự báo thời tiết và tài liệu học tập lớp 6.",
+                    items: [
+                        {
+                            key: "a",
+                            text: "Google Chrome, Cốc Cốc, Mozilla Firefox là tên của các trang web thông tin trực tuyến chứ không phải là trình duyệt web.",
+                            answer: false,
+                            explanation: "Google Chrome, Cốc Cốc, Mozilla Firefox là tên của các phần mềm trình duyệt web (Web Browser), không phải là trang web."
+                        },
+                        {
+                            key: "b",
+                            text: "Trang chủ (Homepage) của một website là trang đầu tiên được mở ra khi người dùng nhập địa chỉ website đó vào thanh địa chỉ của trình duyệt.",
+                            answer: true,
+                            explanation: "Trang chủ là trang web chính thức xuất hiện đầu tiên khi truy cập vào địa chỉ tên miền gốc của một website."
+                        },
+                        {
+                            key: "c",
+                            text: "Khi muốn quay lại trang web vừa xem trước đó, Khoa chỉ cần nháy vào nút mũi tên quay lại (Back) trên thanh điều hướng của trình duyệt web.",
+                            answer: true,
+                            explanation: "Nút mũi tên hướng sang trái (Back) trên thanh công cụ trình duyệt dùng để lùi về trang web vừa truy cập ngay trước đó."
+                        },
+                        {
+                            key: "d",
+                            text: "Để lưu trữ các trang web học tập bổ ích nhằm mở lại nhanh chóng vào lần sau mà không cần ghi nhớ địa chỉ dài, Khoa nên nháy vào biểu tượng ngôi sao để thêm vào thanh đánh dấu (Bookmarks bar).",
+                            answer: true,
+                            explanation: "Tính năng Đánh dấu trang (Bookmark - biểu tượng ngôi sao) giúp lưu địa chỉ web yêu thích để mở lại nhanh chỉ với một cú nhấp chuột."
+                        }
+                    ]
+                },
+                {
+                    id: 4,
+                    stem: "Minh được giao nhiệm vụ chuẩn bị bài thuyết trình về chủ đề \"Bảo vệ môi trường và tầng ozon\". Minh sử dụng máy tìm kiếm Google trên máy tính để thu thập tư liệu và hình ảnh minh họa.",
+                    items: [
+                        {
+                            key: "a",
+                            text: "Khi nhập từ khóa trên máy tìm kiếm, kết quả trả về chỉ có thể là tài liệu chữ (văn bản) chứ không thể tìm kiếm dạng hình ảnh hay video.",
+                            answer: false,
+                            explanation: "Máy tìm kiếm hiện đại hỗ trợ tìm đa dạng định dạng thông tin như trang web văn bản, hình ảnh, video, tin tức, bản đồ..."
+                        },
+                        {
+                            key: "b",
+                            text: "Việc chọn từ khóa ngắn gọn, mang tính đại diện chính xác cho nội dung cần tìm sẽ giúp kết quả tìm kiếm sát với mục đích hơn.",
+                            answer: true,
+                            explanation: "Từ khóa càng cô đọng, đúng trọng tâm thì máy tìm kiếm càng lọc ra được những kết quả chính xác và liên quan nhất."
+                        },
+                        {
+                            key: "c",
+                            text: "Minh nhấp chuột vào thẻ \"Hình ảnh\" trên giao diện Google để lọc riêng các bức ảnh tư liệu về tầng ozon, sau đó nháy nút phải chuột vào ảnh và chọn \"Lưu hình ảnh thành...\" để lưu về máy tính.",
+                            answer: true,
+                            explanation: "Đây là thao tác chuẩn xác để lọc tìm ảnh trên Google và tải hình ảnh từ trình duyệt về lưu trữ trên máy tính."
+                        },
+                        {
+                            key: "d",
+                            text: "Do thông tin trên Internet và các đoạn trả lời tóm tắt của AI luôn bảo đảm độ chính xác tuyệt đối 100%, Minh hoàn toàn có thể trích dẫn tất cả dữ liệu từ bất kì trang blog ẩn danh nào mà không cần kiểm tra lại tác giả hay nguồn gốc.",
+                            answer: false,
+                            explanation: "Thông tin trên Internet rất đa dạng nhưng không phải lúc nào cũng được kiểm duyệt; các trang blog cá nhân hoặc AI vẫn có thể sai lệch, do đó luôn cần kiểm chứng nguồn gốc và tác giả."
+                        }
+                    ]
+                }
+            ],
+            part3: [
+                {
+                    id: 1,
+                    questionBefore: "Người sử dụng muốn máy tính cá nhân hoặc điện thoại của mình truy cập được Internet thì cần phải đăng kí với nhà cung cấp dịch vụ Internet, viết tắt theo tiếng Anh là",
+                    questionAfter: ".",
+                    acceptedAnswers: ["ISP", "Internet Service Provider"],
+                    displayAnswer: "ISP (hoặc Internet Service Provider)",
+                    explanation: "ISP là viết tắt của cụm từ tiếng Anh \"Internet Service Provider\" (Nhà cung cấp dịch vụ Internet, ví dụ như VNPT, Viettel, FPT...)."
+                },
+                {
+                    id: 2,
+                    questionBefore: "Internet là một mạng công cộng liên kết các mạng máy tính trên khắp",
+                    questionAfter: ".",
+                    acceptedAnswers: ["thế giới", "toàn cầu"],
+                    displayAnswer: "thế giới (hoặc toàn cầu)",
+                    explanation: "Internet kết nối hàng tỉ máy tính và mạng máy tính trên phạm vi toàn cầu (khắp thế giới)."
+                },
+                {
+                    id: 3,
+                    questionBefore: "Khác với tính chất truyền tin một chiều của truyền hình hay báo in truyền thống, Internet có tính",
+                    questionAfter: "cao vì cho phép người dùng có thể tức thời vừa nhận vừa gửi phản hồi, bình luận hoặc chia sẻ dữ liệu.",
+                    acceptedAnswers: ["tương tác"],
+                    displayAnswer: "tương tác",
+                    explanation: "Tính tương tác là đặc trưng nổi bật của Internet, cho phép trao đổi thông tin hai chiều tức thời giữa người dùng với nhau."
+                },
+                {
+                    id: 4,
+                    questionBefore: "Để tổ chức thảo luận nhóm trực tuyến phục vụ học tập từ xa mà không cần gặp mặt trực tiếp, học sinh thường sử dụng các dịch vụ phòng họp trực tuyến như Zoom hoặc Google",
+                    questionAfter: ".",
+                    acceptedAnswers: ["Meet"],
+                    displayAnswer: "Meet",
+                    explanation: "Google Meet là ứng dụng họp và học trực tuyến phổ biến của Google."
+                },
+                {
+                    id: 5,
+                    questionBefore: "Trang thông tin mở ra đầu tiên khi người dùng truy cập vào một website được gọi là",
+                    questionAfter: "của website đó.",
+                    acceptedAnswers: ["Trang chủ", "homepage"],
+                    displayAnswer: "Trang chủ (hoặc homepage)",
+                    explanation: "Trang chủ (Homepage) đóng vai trò như \"cánh cổng\" chính, xuất hiện đầu tiên khi mở địa chỉ một website."
+                },
+                {
+                    id: 6,
+                    questionBefore: "Khi đang duyệt web, để quay trở lại trang web vừa xem ngay trước đó, em nháy chuột vào nút lệnh",
+                    questionAfter: "(mũi tên hướng sang trái) trên thanh điều hướng của trình duyệt.",
+                    acceptedAnswers: ["Back", "quay lại"],
+                    displayAnswer: "Back (hoặc quay lại)",
+                    explanation: "Nút Back (mũi tên trỏ sang trái) trên thanh điều hướng cho phép quay lại trang web vừa truy cập trước đó."
+                },
+                {
+                    id: 7,
+                    questionBefore: "Để lưu lại địa chỉ của những trang web học tập bổ ích (như Wikipedia, VTV7) giúp truy cập lại nhanh chóng lần sau mà không phải gõ lại địa chỉ, em thêm trang đó vào thanh",
+                    questionAfter: "của trình duyệt.",
+                    acceptedAnswers: ["đánh dấu", "Bookmarks", "Bookmark", "thanh đánh dấu"],
+                    displayAnswer: "đánh dấu (hoặc Bookmarks / Bookmark)",
+                    explanation: "Thanh đánh dấu (Bookmarks bar) lưu giữ các liên kết trang web yêu thích để mở nhanh khi cần."
+                },
+                {
+                    id: 8,
+                    questionBefore: "Khi tìm kiếm thông tin tài liệu chính thống của các cơ quan quản lý nhà nước Việt Nam, em nên ưu tiên lựa chọn các website có phần mở rộng (đuôi tên miền) là",
+                    questionAfter: ".",
+                    acceptedAnswers: [".gov.vn", "gov.vn", ".gov", "gov"],
+                    displayAnswer: ".gov.vn (hoặc gov.vn / .gov)",
+                    explanation: "Đuôi tên miền .gov.vn dành riêng cho các cơ quan nhà nước, chính phủ tại Việt Nam, đảm bảo tính chính thống cao nhất."
+                },
+                {
+                    id: 9,
+                    questionBefore: "Website đặc biệt hỗ trợ người sử dụng tra cứu, tìm kiếm thông tin nhanh chóng trên Internet thông qua các từ khóa được gọi là",
+                    questionAfter: ".",
+                    acceptedAnswers: ["máy tìm kiếm", "search engine", "công cụ tìm kiếm"],
+                    displayAnswer: "máy tìm kiếm (hoặc search engine)",
+                    explanation: "Máy tìm kiếm (Search Engine, ví dụ Google, Bing) giúp người dùng tìm thông tin trên Internet dựa trên từ khóa."
+                },
+                {
+                    id: 10,
+                    questionBefore: "Khi tìm kiếm thông tin về chủ đề bảo vệ tầng ozon, từ hoặc cụm từ ngắn gọn, đặc trưng đại diện cho nội dung cần tìm do người dùng nhập vào ô tìm kiếm được gọi là",
+                    questionAfter: ".",
+                    acceptedAnswers: ["từ khóa", "keyword"],
+                    displayAnswer: "từ khóa (hoặc keyword)",
+                    explanation: "Từ khóa (Keyword) là từ hoặc cụm từ đại diện cho nội dung chính mà người dùng muốn tìm kiếm."
+                },
+                {
+                    id: 11,
+                    questionBefore: "Trên trang kết quả tìm kiếm của Google, để chỉ xem và thu thập các tệp tranh ảnh minh họa cho bài thuyết trình, em nháy chuột vào mục lọc kết quả có tên là",
+                    questionAfter: ".",
+                    acceptedAnswers: ["Hình ảnh", "Images"],
+                    displayAnswer: "Hình ảnh (hoặc Images)",
+                    explanation: "Thẻ \"Hình ảnh\" (Images) trên Google giúp lọc và chỉ hiển thị các kết quả là tệp ảnh."
+                },
+                {
+                    id: 12,
+                    questionBefore: "Để thu hẹp phạm vi và yêu cầu máy tìm kiếm trả về danh sách liên kết chứa chính xác trọn vẹn cụm từ tra cứu, em cần đặt cụm từ đó trong cặp",
+                    questionAfter: ".",
+                    acceptedAnswers: ["dấu ngoặc kép", "dấu \" \"", "ngoặc kép", "\"\"", "dấu \"\""],
+                    displayAnswer: "dấu ngoặc kép (hoặc dấu \" \")",
+                    explanation: "Đặt cụm từ trong cặp dấu ngoặc kép (\" \") giúp tìm kiếm chính xác tuyệt đối cụm từ đó theo đúng thứ tự."
+                },
+                {
+                    id: 13,
+                    questionBefore: "Thiết bị dùng để kết nối các máy tính với nhau trong mạng có dây nhằm tập trung và truyền tải dữ liệu giữa các máy được gọi là",
+                    questionAfter: ".",
+                    acceptedAnswers: ["Bộ chuyển mạch", "Switch"],
+                    displayAnswer: "Bộ chuyển mạch (hoặc Switch)",
+                    explanation: "Bộ chuyển mạch (Switch) là thiết bị trung tâm kết nối các máy tính trong mạng LAN có dây và chuyển tiếp dữ liệu đúng đích."
+                },
+                {
+                    id: 14,
+                    questionBefore: "Trên các trang web, văn bản hoặc hình ảnh có gắn đường dẫn giúp người dùng chuyển hướng nhanh sang một trang web khác khi nhấp chuột vào được gọi là",
+                    questionAfter: ".",
+                    acceptedAnswers: ["siêu liên kết", "link", "hyperlink", "liên kết"],
+                    displayAnswer: "siêu liên kết (hoặc link / hyperlink)",
+                    explanation: "Siêu liên kết (Hyperlink/Link) là thành phần trên trang web chứa đường dẫn liên kết tới trang web hoặc tài liệu khác."
+                },
+                {
+                    id: 15,
+                    questionBefore: "Khi muốn lưu hình ảnh từ một trang web về máy tính, em nháy nút phải chuột vào hình ảnh rồi chọn lệnh",
+                    questionAfter: ".",
+                    acceptedAnswers: ["Lưu hình ảnh thành...", "Save image as...", "Lưu hình ảnh thành", "Save image as"],
+                    displayAnswer: "Lưu hình ảnh thành... (hoặc Save image as...)",
+                    explanation: "Trong menu chuột phải trên ảnh của trình duyệt web, lệnh \"Lưu hình ảnh thành...\" (Save image as...) dùng để tải ảnh về máy tính."
+                },
+                {
+                    id: 16,
+                    questionBefore: "Khi thu thập thông tin từ Internet, để đảm bảo độ tin cậy của bài làm, học sinh cần đối chiếu thông tin với các nguồn tin chính thống và tài liệu như",
+                    questionAfter: ".",
+                    acceptedAnswers: ["Sách giáo khoa", "SGK"],
+                    displayAnswer: "Sách giáo khoa (hoặc SGK)",
+                    explanation: "Sách giáo khoa (SGK) là tài liệu học tập chuẩn mực, chính thống giúp học sinh kiểm chứng độ chính xác của thông tin tìm được trên mạng."
+                }
+            ]
+        };
+
+        // =========================================================================
+        // 2. TRẠNG THÁI ỨNG DỤNG (STATE)
+        // =========================================================================
+        let state = {
+            isSubmitted: false,
+            shuffleOptions: false,
+            p1RenderedOptions: {}, // Lưu thứ tự lựa chọn đã render cho từng câu Phần I
+            userAnswers: {
+                part1: {}, // { questionId: "A" | "B" | "C" | "D" (original id) }
+                part2: {}, // { "1_a": true | false }
+                part3: {}  // { questionId: "string" }
+            },
+            timer: {
+                totalSeconds: 45 * 60,
+                remainingSeconds: 45 * 60,
+                isRunning: true,
+                intervalId: null
+            },
+            currentFilter: 'all' // 'all' | 'wrong'
+        };
+
+        const TOTAL_ITEMS = 12 + 16 + 16; // 44 ý cần hoàn thành
+
+        // =========================================================================
+        // 3. KHỞI TẠO VÀ HIỂN THỊ CÂU HỎI
+        // =========================================================================
+        window.onload = function () {
+            preparePart1Options();
+            renderAllSections();
+            startTimer();
+            updateProgress();
+        };
+
+        // Chuẩn bị thứ tự các phương án Phần I (có hỗ trợ xáo trộn)
+        function preparePart1Options() {
+            const labels = ["A", "B", "C", "D"];
+            quizData.part1.forEach(q => {
+                let opts = [...q.options];
+                if (state.shuffleOptions) {
+                    // Thuật toán xáo trộn Fisher-Yates
+                    for (let i = opts.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [opts[i], opts[j]] = [opts[j], opts[i]];
+                    }
+                }
+                // Gán nhãn hiển thị A, B, C, D mới theo vị trí nhưng giữ originalId để chấm điểm
+                state.p1RenderedOptions[q.id] = opts.map((opt, idx) => ({
+                    displayLabel: labels[idx],
+                    originalId: opt.id,
+                    text: opt.text
+                }));
+            });
+        }
+
+        function handleShuffleToggle() {
+            if (state.isSubmitted) {
+                document.getElementById('shuffle-options-checkbox').checked = state.shuffleOptions;
+                return;
+            }
+            state.shuffleOptions = document.getElementById('shuffle-options-checkbox').checked;
+            preparePart1Options();
+            renderPart1();
+        }
+
+        function renderAllSections() {
+            renderPart1();
+            renderPart2();
+            renderPart3();
+        }
+
+        // Render Phần I: Trắc nghiệm 4 lựa chọn
+        function renderPart1() {
+            const container = document.getElementById('part-1-container');
+            container.innerHTML = '';
+
+            quizData.part1.forEach(q => {
+                const options = state.p1RenderedOptions[q.id];
+                const selectedOriginalId = state.userAnswers.part1[q.id];
+
+                const card = document.createElement('div');
+                card.id = `p1-card-${q.id}`;
+                card.className = "question-card bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 card-hover";
+
+                let optionsHtml = options.map(opt => {
+                    const isChecked = selectedOriginalId === opt.originalId ? 'checked' : '';
+                    const inputId = `p1-q${q.id}-${opt.displayLabel}`;
+                    return `
+                        <div class="relative">
+                            <input type="radio" name="p1-q${q.id}" id="${inputId}" value="${opt.originalId}" ${isChecked}
+                                onchange="selectPart1(${q.id}, '${opt.originalId}')"
+                                class="peer sr-only" ${state.isSubmitted ? 'disabled' : ''}>
+                            <label for="${inputId}" id="label-${inputId}"
+                                class="flex items-start gap-3 p-3.5 rounded-xl border-2 border-slate-200 cursor-pointer hover:bg-slate-50 transition select-none">
+                                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5 border border-slate-300">
+                                    ${opt.displayLabel}
+                                </span>
+                                <span class="text-slate-800 text-sm sm:text-base leading-relaxed pt-0.5">${opt.text}</span>
+                            </label>
+                        </div>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <div class="flex items-start gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-700 font-extrabold text-sm border border-blue-200 shrink-0">
+                                Câu ${q.id}
+                            </span>
+                            <h3 class="font-semibold text-slate-800 text-base sm:text-lg leading-snug">${q.question}</h3>
+                        </div>
+                        <span id="p1-badge-${q.id}" class="hidden px-2.5 py-1 rounded-lg text-xs font-bold shrink-0"></span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${optionsHtml}
+                    </div>
+                    <div id="p1-exp-${q.id}" class="hidden mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-slate-800 text-sm">
+                        <div class="font-bold text-amber-800 flex items-center gap-1.5 mb-1">
+                            <span>💡</span> Giải thích chi tiết:
+                        </div>
+                        <p class="leading-relaxed text-slate-700">${q.explanation}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Render Phần II: Trắc nghiệm Đúng / Sai
+        function renderPart2() {
+            const container = document.getElementById('part-2-container');
+            container.innerHTML = '';
+
+            quizData.part2.forEach(q => {
+                const card = document.createElement('div');
+                card.id = `p2-card-${q.id}`;
+                card.className = "question-card bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 card-hover";
+
+                let itemsHtml = q.items.map(item => {
+                    const ansKey = `${q.id}_${item.key}`;
+                    const userVal = state.userAnswers.part2[ansKey];
+                    const trueChecked = userVal === true ? 'checked' : '';
+                    const falseChecked = userVal === false ? 'checked' : '';
+
+                    return `
+                        <div id="p2-row-${ansKey}" class="p-4 rounded-xl bg-slate-50 border border-slate-200 transition">
+                            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                                <div class="flex items-start gap-2.5 flex-1">
+                                    <span class="font-bold text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-md text-sm shrink-0">${item.key})</span>
+                                    <p class="text-slate-800 text-sm sm:text-base leading-relaxed">${item.text}</p>
+                                </div>
+                                <div class="flex items-center gap-2.5 shrink-0 self-end lg:self-center">
+                                    <div>
+                                        <input type="radio" name="p2-${ansKey}" id="p2-${ansKey}-true" value="true" ${trueChecked}
+                                            onchange="selectPart2(${q.id}, '${item.key}', true)" class="peer sr-only" ${state.isSubmitted ? 'disabled' : ''}>
+                                        <label for="p2-${ansKey}-true" id="label-p2-${ansKey}-true"
+                                            class="inline-flex items-center justify-center px-4 py-2 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-bold text-sm cursor-pointer hover:bg-slate-100 transition select-none">
+                                            Đúng
+                                        </label>
+                                    </div>
+                                    <div>
+                                        <input type="radio" name="p2-${ansKey}" id="p2-${ansKey}-false" value="false" ${falseChecked}
+                                            onchange="selectPart2(${q.id}, '${item.key}', false)" class="peer sr-only" ${state.isSubmitted ? 'disabled' : ''}>
+                                        <label for="p2-${ansKey}-false" id="label-p2-${ansKey}-false"
+                                            class="inline-flex items-center justify-center px-4 py-2 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-bold text-sm cursor-pointer hover:bg-slate-100 transition select-none">
+                                            Sai
+                                        </label>
+                                    </div>
+                                    <span id="p2-status-${ansKey}" class="hidden text-lg ml-1"></span>
+                                </div>
+                            </div>
+                            <div id="p2-exp-${ansKey}" class="hidden mt-3 pt-3 border-t border-slate-200/80 text-sm">
+                                <span id="p2-correct-tag-${ansKey}" class="inline-block font-bold px-2 py-0.5 rounded text-xs mr-1.5"></span>
+                                <span class="text-slate-700">${item.explanation}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+                        <div class="flex items-start gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-extrabold text-sm border border-indigo-200 shrink-0">
+                                Câu ${q.id}
+                            </span>
+                            <p class="font-semibold text-slate-800 text-base leading-relaxed">${q.stem}</p>
+                        </div>
+                        <span id="p2-score-badge-${q.id}" class="hidden px-3 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-extrabold shrink-0"></span>
+                    </div>
+                    <div class="space-y-3">
+                        ${itemsHtml}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Render Phần III: Tự luận điền khuyết
+        function renderPart3() {
+            const container = document.getElementById('part-3-container');
+            container.innerHTML = '';
+
+            quizData.part3.forEach(q => {
+                const currentVal = state.userAnswers.part3[q.id] || '';
+                const card = document.createElement('div');
+                card.id = `p3-card-${q.id}`;
+                card.className = "question-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200 card-hover flex flex-col justify-between";
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-purple-50 text-purple-700 font-extrabold text-sm border border-purple-200">
+                                Câu ${q.id}
+                            </span>
+                            <span id="p3-badge-${q.id}" class="hidden px-2.5 py-1 rounded-lg text-xs font-bold"></span>
+                        </div>
+                        <p class="text-slate-800 text-sm sm:text-base leading-relaxed mb-4">
+                            ${q.questionBefore}
+                            <span class="inline-block font-bold text-purple-600 px-1.5 bg-purple-50 rounded border border-purple-200">(...)</span>
+                            ${q.questionAfter}
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <input type="text" id="p3-input-${q.id}" value="${escapeHtml(currentVal)}"
+                                oninput="inputPart3(${q.id}, this.value)"
+                                placeholder="Nhập từ / cụm từ cần điền..."
+                                ${state.isSubmitted ? 'disabled' : ''}
+                                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none font-semibold text-slate-800 text-sm transition">
+                        </div>
+
+                        <div id="p3-exp-${q.id}" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm space-y-1.5">
+                            <div class="font-bold text-emerald-700">
+                                ✔ Đáp án đúng: <span class="underline">${q.displayAnswer}</span>
+                            </div>
+                            <div class="text-slate-700 leading-relaxed">
+                                <span class="font-semibold text-amber-800">💡 Giải thích:</span> ${q.explanation}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // =========================================================================
+        // 4. XỬ LÝ TƯƠNG TÁC NGƯỜI DÙNG & TIẾN ĐỘ
+        // =========================================================================
+        function selectPart1(qId, originalId) {
+            if (state.isSubmitted) return;
+            state.userAnswers.part1[qId] = originalId;
+            updateProgress();
+        }
+
+        function selectPart2(qId, key, val) {
+            if (state.isSubmitted) return;
+            state.userAnswers.part2[`${qId}_${key}`] = val;
+            updateProgress();
+        }
+
+        function inputPart3(qId, val) {
+            if (state.isSubmitted) return;
+            state.userAnswers.part3[qId] = val;
+            updateProgress();
+        }
+
+        function countCompletedItems() {
+            let count = 0;
+            // Đếm Phần I
+            count += Object.keys(state.userAnswers.part1).length;
+            // Đếm Phần II
+            count += Object.keys(state.userAnswers.part2).length;
+            // Đếm Phần III (chỉ tính khi có ký tự khác rỗng)
+            Object.values(state.userAnswers.part3).forEach(val => {
+                if (val && val.trim().length > 0) count++;
+            });
+            return count;
+        }
+
+        function updateProgress() {
+            const done = countCompletedItems();
+            const percent = Math.round((done / TOTAL_ITEMS) * 100);
+
+            document.getElementById('progress-text').textContent = `${done} / ${TOTAL_ITEMS} ý`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            document.getElementById('progress-text-mobile').textContent = `${done}/${TOTAL_ITEMS}`;
+            document.getElementById('progress-bar-mobile').style.width = `${percent}%`;
+        }
+
+        // =========================================================================
+        // 5. ĐỒNG HỒ ĐẾM NGƯỢC
+        // =========================================================================
+        function startTimer() {
+            if (state.timer.intervalId) clearInterval(state.timer.intervalId);
+            state.timer.isRunning = true;
+            updateTimerButtonUI();
+
+            state.timer.intervalId = setInterval(() => {
+                if (!state.timer.isRunning || state.isSubmitted) return;
+
+                if (state.timer.remainingSeconds > 0) {
+                    state.timer.remainingSeconds--;
+                    renderTimerDisplay();
+                } else {
+                    clearInterval(state.timer.intervalId);
+                    submitQuiz(); // Tự động nộp bài khi hết giờ
+                }
+            }, 1000);
+        }
+
+        function toggleTimer() {
+            if (state.isSubmitted) return;
+            state.timer.isRunning = !state.timer.isRunning;
+            updateTimerButtonUI();
+        }
+
+        function updateTimerButtonUI() {
+            const btn = document.getElementById('toggle-timer-btn');
+            if (state.timer.isRunning) {
+                btn.textContent = "Tạm dừng";
+                btn.classList.remove("bg-amber-100", "text-amber-800", "border-amber-300");
+            } else {
+                btn.textContent = "Tiếp tục";
+                btn.classList.add("bg-amber-100", "text-amber-800", "border-amber-300");
+            }
+        }
+
+        function renderTimerDisplay() {
+            const mins = Math.floor(state.timer.remainingSeconds / 60);
+            const secs = state.timer.remainingSeconds % 60;
+            const display = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const el = document.getElementById('timer-display');
+            el.textContent = display;
+
+            if (state.timer.remainingSeconds <= 300) {
+                el.classList.add('text-red-600');
+            } else {
+                el.classList.remove('text-red-600');
+            }
+        }
+
+        // =========================================================================
+        // 6. NỘP BÀI, CHẤM ĐIỂM & HIỂN THỊ GIẢI THÍCH CHI TIẾT
+        // =========================================================================
+        function handleSubmitClick() {
+            if (state.isSubmitted) return;
+
+            const completed = countCompletedItems();
+            const remaining = TOTAL_ITEMS - completed;
+
+            if (remaining > 0) {
+                openModal(
+                    "⚠️",
+                    "Xác nhận nộp bài",
+                    `Em đã hoàn thành <strong>${completed}/${TOTAL_ITEMS}</strong> ý (vẫn còn <strong>${remaining}</strong> ý chưa làm). Em có chắc chắn muốn nộp bài và xem điểm ngay không?`,
+                    "Nộp bài ngay",
+                    () => {
+                        closeModal();
+                        submitQuiz();
+                    }
+                );
+            } else {
+                submitQuiz();
+            }
+        }
+
+        // Chuẩn hóa chuỗi để so sánh đáp án tự luận điền khuyết
+        function normalizeText(str) {
+            if (!str) return "";
+            return str
+                .toLowerCase()
+                .trim()
+                .replace(/\s+/g, " "); // Gộp nhiều khoảng trắng liên tiếp thành 1 khoảng trắng
+        }
+
+        function submitQuiz() {
+            state.isSubmitted = true;
+            clearInterval(state.timer.intervalId);
+            document.getElementById('toggle-timer-btn').disabled = true;
+            document.getElementById('shuffle-options-checkbox').disabled = true;
+
+            let wrongQuestionCardsCount = 0;
+
+            // --- CHẤM ĐIỂM PHẦN I (12 câu x 0.25 = 3.0đ) ---
+            let p1CorrectCount = 0;
+            quizData.part1.forEach(q => {
+                const userAns = state.userAnswers.part1[q.id];
+                const isCorrect = userAns === q.correctId;
+                if (isCorrect) p1CorrectCount++;
+
+                const card = document.getElementById(`p1-card-${q.id}`);
+                const badge = document.getElementById(`p1-badge-${q.id}`);
+                const exp = document.getElementById(`p1-exp-${q.id}`);
+                const renderedOpts = state.p1RenderedOptions[q.id];
+
+                // Vô hiệu hóa radio và tô màu đáp án
+                renderedOpts.forEach(opt => {
+                    const inputId = `p1-q${q.id}-${opt.displayLabel}`;
+                    const inputEl = document.getElementById(inputId);
+                    const labelEl = document.getElementById(`label-${inputId}`);
+                    if (inputEl) inputEl.disabled = true;
+
+                    if (opt.originalId === q.correctId) {
+                        labelEl.classList.add('option-correct');
+                    } else if (opt.originalId === userAns && !isCorrect) {
+                        labelEl.classList.add('option-wrong');
+                    }
+                });
+
+                badge.classList.remove('hidden');
+                if (isCorrect) {
+                    badge.textContent = "✔ Đúng (+0.25đ)";
+                    badge.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 shrink-0";
+                    card.classList.add('border-emerald-300');
+                    card.dataset.hasError = "false";
+                } else {
+                    wrongQuestionCardsCount++;
+                    badge.textContent = userAns ? "✘ Sai (0đ)" : "⚠ Chưa làm (0đ)";
+                    badge.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-red-100 text-red-800 shrink-0";
+                    card.classList.add('border-red-300');
+                    card.dataset.hasError = "true";
+                }
+
+                exp.classList.remove('hidden');
+            });
+            const p1Score = p1CorrectCount * 0.25;
+
+            // --- CHẤM ĐIỂM PHẦN II (4 câu, thang điểm 0.1 - 0.25 - 0.5 - 1.0) ---
+            let p2Score = 0;
+            let p2TotalCorrectItems = 0;
+
+            quizData.part2.forEach(q => {
+                let correctInQuestion = 0;
+                q.items.forEach(item => {
+                    const ansKey = `${q.id}_${item.key}`;
+                    const userVal = state.userAnswers.part2[ansKey];
+                    const isItemCorrect = userVal === item.answer;
+
+                    if (isItemCorrect) {
+                        correctInQuestion++;
+                        p2TotalCorrectItems++;
+                    }
+
+                    // Vô hiệu hóa nút chọn
+                    const trueInput = document.getElementById(`p2-${ansKey}-true`);
+                    const falseInput = document.getElementById(`p2-${ansKey}-false`);
+                    const trueLabel = document.getElementById(`label-p2-${ansKey}-true`);
+                    const falseLabel = document.getElementById(`label-p2-${ansKey}-false`);
+                    if (trueInput) trueInput.disabled = true;
+                    if (falseInput) falseInput.disabled = true;
+
+                    // Tô màu nút được chọn & đáp án đúng
+                    if (item.answer === true) {
+                        trueLabel.classList.add('option-correct');
+                        if (userVal === false) falseLabel.classList.add('option-wrong');
+                    } else {
+                        falseLabel.classList.add('option-correct');
+                        if (userVal === true) trueLabel.classList.add('option-wrong');
+                    }
+
+                    const statusEl = document.getElementById(`p2-status-${ansKey}`);
+                    const rowEl = document.getElementById(`p2-row-${ansKey}`);
+                    const expEl = document.getElementById(`p2-exp-${ansKey}`);
+                    const correctTagEl = document.getElementById(`p2-correct-tag-${ansKey}`);
+
+                    statusEl.classList.remove('hidden');
+                    if (isItemCorrect) {
+                        statusEl.textContent = "✅";
+                        rowEl.classList.add('bg-emerald-50/50', 'border-emerald-200');
+                    } else {
+                        statusEl.textContent = "❌";
+                        rowEl.classList.add('bg-red-50/50', 'border-red-200');
+                    }
+
+                    correctTagEl.textContent = `Đáp án: ${item.answer ? 'ĐÚNG' : 'SAI'}`;
+                    correctTagEl.className = item.answer
+                        ? "inline-block font-bold px-2 py-0.5 rounded text-xs mr-1.5 bg-emerald-100 text-emerald-800"
+                        : "inline-block font-bold px-2 py-0.5 rounded text-xs mr-1.5 bg-amber-100 text-amber-800";
+
+                    expEl.classList.remove('hidden');
+                });
+
+                // Quy đổi điểm chuẩn theo số ý đúng trong mỗi câu
+                let qScore = 0;
+                if (correctInQuestion === 1) qScore = 0.1;
+                else if (correctInQuestion === 2) qScore = 0.25;
+                else if (correctInQuestion === 3) qScore = 0.5;
+                else if (correctInQuestion === 4) qScore = 1.0;
+
+                p2Score += qScore;
+
+                const card = document.getElementById(`p2-card-${q.id}`);
+                const scoreBadge = document.getElementById(`p2-score-badge-${q.id}`);
+                scoreBadge.classList.remove('hidden');
+                scoreBadge.textContent = `Đúng ${correctInQuestion}/4 ý (+${qScore.toFixed(2).replace(/\.00$/, '.0')}đ)`;
+
+                if (correctInQuestion === 4) {
+                    card.classList.add('border-emerald-300');
+                    card.dataset.hasError = "false";
+                } else {
+                    wrongQuestionCardsCount++;
+                    card.classList.add('border-red-300');
+                    card.dataset.hasError = "true";
+                }
+            });
+
+            // --- CHẤM ĐIỂM PHẦN III (16 câu x 0.1875 = 3.0đ) ---
+            let p3CorrectCount = 0;
+            quizData.part3.forEach(q => {
+                const rawUserAns = state.userAnswers.part3[q.id] || "";
+                const normalizedUser = normalizeText(rawUserAns);
+
+                const isCorrect = normalizedUser.length > 0 && q.acceptedAnswers.some(acc => {
+                    return normalizeText(acc) === normalizedUser;
+                });
+
+                if (isCorrect) p3CorrectCount++;
+
+                const card = document.getElementById(`p3-card-${q.id}`);
+                const badge = document.getElementById(`p3-badge-${q.id}`);
+                const inputEl = document.getElementById(`p3-input-${q.id}`);
+                const expEl = document.getElementById(`p3-exp-${q.id}`);
+
+                inputEl.disabled = true;
+                badge.classList.remove('hidden');
+
+                if (isCorrect) {
+                    badge.textContent = "✔ Chính xác";
+                    badge.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800";
+                    inputEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                    card.classList.add('border-emerald-300');
+                    card.dataset.hasError = "false";
+                } else {
+                    wrongQuestionCardsCount++;
+                    badge.textContent = normalizedUser.length > 0 ? "✘ Chưa đúng" : "⚠ Bỏ trống";
+                    badge.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-red-100 text-red-800";
+                    inputEl.classList.add('border-red-400', 'bg-red-50', 'text-red-900');
+                    card.classList.add('border-red-300');
+                    card.dataset.hasError = "true";
+                }
+
+                expEl.classList.remove('hidden');
+            });
+            const p3Score = p3CorrectCount * 0.1875;
+
+            // --- TỔNG HỢP KẾT QUẢ ---
+            const totalScore = p1Score + p2Score + p3Score;
+            const roundedTotal = Math.round(totalScore * 100) / 100;
+
+            const studentName = document.getElementById('student-name').value.trim() || "Học sinh lớp 6";
+            const studentClass = document.getElementById('student-class').value.trim();
+            const infoText = studentClass ? `Học sinh: ${studentName} — Lớp: ${studentClass}` : `Học sinh: ${studentName}`;
+
+            const elapsedSeconds = state.timer.totalSeconds - state.timer.remainingSeconds;
+            const eMins = Math.floor(elapsedSeconds / 60);
+            const eSecs = elapsedSeconds % 60;
+
+            document.getElementById('res-student-info').textContent = infoText;
+            document.getElementById('res-time-taken').textContent = `Thời gian hoàn thành: ${eMins} phút ${eSecs} giây`;
+            document.getElementById('res-total-score').textContent = roundedTotal.toFixed(2);
+
+            document.getElementById('res-p1-score').textContent = `${p1Score.toFixed(2)} đ`;
+            document.getElementById('res-p1-detail').textContent = `Đúng ${p1CorrectCount}/12 câu`;
+
+            document.getElementById('res-p2-score').textContent = `${p2Score.toFixed(2)} đ`;
+            document.getElementById('res-p2-detail').textContent = `Đúng ${p2TotalCorrectItems}/16 ý`;
+
+            document.getElementById('res-p3-score').textContent = `${p3Score.toFixed(2)} đ`;
+            document.getElementById('res-p3-detail').textContent = `Đúng ${p3CorrectCount}/16 câu`;
+
+            document.getElementById('wrong-count-badge').textContent = wrongQuestionCardsCount;
+
+            // Nhận xét khích lệ theo mức điểm
+            const feedbackEl = document.getElementById('res-feedback');
+            if (roundedTotal >= 9.0) {
+                feedbackEl.textContent = "🌟 Xuất sắc! Em đã nắm rất vững kiến thức Tin học lớp 6!";
+                feedbackEl.className = "text-base font-bold text-emerald-600 pt-2";
+            } else if (roundedTotal >= 7.0) {
+                feedbackEl.textContent = "👏 Khá giỏi! Em đã hiểu bài tốt, hãy xem lại các câu sai để đạt điểm tối đa nhé!";
+                feedbackEl.className = "text-base font-bold text-blue-600 pt-2";
+            } else if (roundedTotal >= 5.0) {
+                feedbackEl.textContent = "👍 Đạt yêu cầu! Em cần đọc kỹ phần giải thích bên dưới để củng cố thêm kiến thức.";
+                feedbackEl.className = "text-base font-bold text-amber-600 pt-2";
+            } else {
+                feedbackEl.textContent = "💪 Cố gắng lên nhé! Em hãy xem kỹ đáp án và giải thích chi tiết rồi làm lại bài để tiến bộ hơn!";
+                feedbackEl.className = "text-base font-bold text-rose-600 pt-2";
+            }
+
+            // Hiển thị bảng tổng kết & ẩn nút nộp bài
+            const summarySection = document.getElementById('result-summary-section');
+            summarySection.classList.remove('hidden');
+            document.getElementById('submit-btn').classList.add('hidden');
+
+            // Cuộn mượt lên bảng kết quả
+            summarySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // =========================================================================
+        // 7. LỌC CÂU HỎI & LÀM LẠI BÀI
+        // =========================================================================
+        function filterQuestions(mode) {
+            state.currentFilter = mode;
+            const allBtn = document.getElementById('filter-all-btn');
+            const wrongBtn = document.getElementById('filter-wrong-btn');
+
+            if (mode === 'all') {
+                allBtn.className = "px-4 py-2 rounded-lg text-sm font-bold bg-white text-blue-600 shadow-sm transition";
+                wrongBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition";
+            } else {
+                wrongBtn.className = "px-4 py-2 rounded-lg text-sm font-bold bg-white text-red-600 shadow-sm transition";
+                allBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition";
+            }
+
+            const cards = document.querySelectorAll('.question-card');
+            cards.forEach(card => {
+                if (mode === 'all') {
+                    card.classList.remove('hidden');
+                } else {
+                    if (card.dataset.hasError === "true") {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        function confirmResetQuiz() {
+            openModal(
+                "🔄",
+                "Làm lại bài từ đầu",
+                "Toàn bộ câu trả lời hiện tại sẽ được xóa để em bắt đầu lượt ôn tập mới. Em có đồng ý không?",
+                "Làm lại ngay",
+                () => {
+                    closeModal();
+                    resetQuiz();
+                }
+            );
+        }
+
+        function resetQuiz() {
+            state.isSubmitted = false;
+            state.currentFilter = 'all';
+            state.userAnswers = { part1: {}, part2: {}, part3: {} };
+
+            // Khôi phục đồng hồ
+            state.timer.remainingSeconds = state.timer.totalSeconds;
+            renderTimerDisplay();
+            document.getElementById('toggle-timer-btn').disabled = false;
+            document.getElementById('shuffle-options-checkbox').disabled = false;
+            startTimer();
+
+            // Ẩn bảng kết quả & hiện lại nút nộp bài
+            document.getElementById('result-summary-section').classList.add('hidden');
+            document.getElementById('submit-btn').classList.remove('hidden');
+
+            // Reset bộ lọc về tất cả
+            document.getElementById('filter-all-btn').className = "px-4 py-2 rounded-lg text-sm font-bold bg-white text-blue-600 shadow-sm transition";
+            document.getElementById('filter-wrong-btn').className = "px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition";
+
+            preparePart1Options();
+            renderAllSections();
+            updateProgress();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 8. TIỆN ÍCH MODAL & BẢO MẬT CHUỖI
+        // =========================================================================
+        function openModal(icon, title, message, confirmText, onConfirmCallback) {
+            document.getElementById('modal-icon').textContent = icon;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').innerHTML = message;
+
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+            confirmBtn.textContent = confirmText;
+            confirmBtn.onclick = onConfirmCallback;
+
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        function escapeHtml(text) {
+            if (!text) return "";
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
