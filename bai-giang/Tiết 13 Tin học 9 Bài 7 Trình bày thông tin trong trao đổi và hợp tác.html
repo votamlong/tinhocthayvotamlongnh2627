@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin học 9 - Bài 7: Trình bày thông tin trong trao đổi và hợp tác</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --base-font-size: 23px;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: var(--base-font-size);
+            line-height: 1.65;
+            overflow-x: hidden;
+            user-select: none;
+        }
+        .selectable-text {
+            user-select: text;
+        }
+
+        /* CHẾ ĐỘ BẢNG XANH PHẤN TRẮNG */
+        .chalkboard-mode {
+            background-color: #0f2922;
+            background-image: radial-gradient(rgba(255,255,255,0.045) 1px, transparent 0);
+            background-size: 26px 26px;
+            color: #f8fafc;
+            border: 14px solid #78350f;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5), 0 12px 30px rgba(0,0,0,0.25);
+        }
+        .chalkboard-mode .copy-box {
+            background-color: rgba(254, 240, 138, 0.11);
+            border: 3px dashed #fde047;
+            color: #fef9c3;
+        }
+        .chalkboard-mode .copy-badge {
+            background-color: #facc15;
+            color: #0f172a;
+        }
+        .chalkboard-mode .example-box {
+            background-color: rgba(255, 255, 255, 0.07);
+            border-left: 6px solid #38bdf8;
+            color: #e0f2fe;
+        }
+        .chalkboard-mode .section-heading {
+            color: #fde047;
+            border-bottom: 3px solid rgba(253, 224, 71, 0.35);
+        }
+
+        /* CHẾ ĐỘ BẢNG TRẮNG CHỮ ĐẬM */
+        .whiteboard-mode {
+            background-color: #ffffff;
+            color: #0f172a;
+            border: 12px solid #cbd5e1;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+        .whiteboard-mode .copy-box {
+            background-color: #fefce8;
+            border: 3px solid #eab308;
+            color: #1e293b;
+        }
+        .whiteboard-mode .copy-badge {
+            background-color: #ca8a04;
+            color: #ffffff;
+        }
+        .whiteboard-mode .example-box {
+            background-color: #f0f9ff;
+            border-left: 6px solid #0284c7;
+            color: #0c4a6e;
+        }
+        .whiteboard-mode .section-heading {
+            color: #1d4ed8;
+            border-bottom: 3px solid #bfdbfe;
+        }
+
+        /* CHẾ ĐỘ BẢNG CHÉP BÀI TO (FULLSCREEN) */
+        .fullscreen-board {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 9999 !important;
+            margin: 0 !important;
+            border-radius: 0 !important;
+            overflow-y: auto !important;
+            padding: 2rem 3.5rem !important;
+        }
+
+        /* Hiệu ứng xuất hiện mượt */
+        @keyframes popIn {
+            0% { transform: scale(0.96); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s ease-out forwards;
+        }
+
+        /* Thanh cuộn lớn dễ thao tác trên TV */
+        ::-webkit-scrollbar {
+            width: 14px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 7px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- =================================================================== -->
+    <!-- THANH ĐIỀU KHIỂN CỐ ĐỊNH TRÊN CÙNG (TỐI ƯU MÀN HÌNH TV LỚN)          -->
+    <!-- =================================================================== -->
+    <header id="main-header" class="sticky top-0 z-40 bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white shadow-xl border-b-4 border-amber-400">
+        <div class="max-w-[1680px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Thông tin môn & bài học -->
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-400 text-slate-950 font-black px-3.5 py-1.5 rounded-xl text-lg sm:text-xl shadow-md shrink-0">
+                    TIN HỌC 9
+                </div>
+                <div>
+                    <p class="text-xs sm:text-sm text-sky-300 font-bold uppercase tracking-wider">Chủ đề 3: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin</p>
+                    <h1 class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white">BÀI 7: TRÌNH BÀY THÔNG TIN TRONG TRAO ĐỔI VÀ HỢP TÁC</h1>
+                </div>
+            </div>
+
+            <!-- Bộ điều khiển Cỡ chữ, Âm thanh & Bảng chép bài to -->
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <!-- Tăng / Giảm cỡ chữ -->
+                <div class="flex items-center bg-slate-800/90 rounded-xl p-1 border border-slate-500/50" title="Điều chỉnh kích thước chữ trên Tivi">
+                    <button onclick="changeFontSize(-2)" class="px-3.5 py-2 hover:bg-indigo-600 rounded-lg font-black text-lg sm:text-xl transition active:scale-95" aria-label="Giảm cỡ chữ">A-</button>
+                    <span id="font-size-label" class="px-2.5 text-sm sm:text-base font-extrabold text-amber-300">23px</span>
+                    <button onclick="changeFontSize(2)" class="px-3.5 py-2 hover:bg-indigo-600 rounded-lg font-black text-lg sm:text-xl transition active:scale-95" aria-label="Tăng cỡ chữ">A+</button>
+                </div>
+
+                <!-- Nút bật/tắt âm thanh -->
+                <button id="btn-sound-toggle" onclick="toggleSound()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-500/50 rounded-xl font-bold text-base sm:text-lg transition active:scale-95" title="Bật/Tắt âm thanh hiệu ứng">
+                    🔊 Âm thanh: BẬT
+                </button>
+
+                <!-- Nút Chế độ Bảng chép bài to (Fullscreen) -->
+                <button id="btn-fullscreen-board" onclick="toggleFullscreenBoard()" class="flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 py-2.5 rounded-xl shadow-lg transition transform active:scale-95 text-base sm:text-lg">
+                    <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                    </svg>
+                    <span>BẢNG CHÉP BÀI TO</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 3 TAB CHUYỂN NHANH LỚN -->
+        <nav class="bg-slate-900/90 border-t border-indigo-700/60">
+            <div class="max-w-[1680px] mx-auto px-4 py-2 grid grid-cols-3 gap-2 sm:gap-4">
+                <button onclick="switchTab('theory')" id="tab-btn-theory" class="tab-btn flex items-center justify-center gap-2 sm:gap-3 py-3 px-3 rounded-xl font-black text-base sm:text-xl transition bg-amber-400 text-slate-950 shadow-md">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                    </svg>
+                    <span>1. LÝ THUYẾT &amp; VÍ DỤ THỰC TẾ</span>
+                </button>
+
+                <button onclick="switchTab('practice')" id="tab-btn-practice" class="tab-btn flex items-center justify-center gap-2 sm:gap-3 py-3 px-3 rounded-xl font-black text-base sm:text-xl transition bg-indigo-900/70 text-indigo-100 hover:bg-indigo-800">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+                    </svg>
+                    <span>2. THỰC HÀNH TƯƠNG TÁC</span>
+                </button>
+
+                <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="tab-btn flex items-center justify-center gap-2 sm:gap-3 py-3 px-3 rounded-xl font-black text-base sm:text-xl transition bg-indigo-900/70 text-indigo-100 hover:bg-indigo-800">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                    </svg>
+                    <span>3. TRẮC NGHIỆM 20 CÂU</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- NỘI DUNG CHÍNH                                                      -->
+    <!-- =================================================================== -->
+    <main class="flex-1 max-w-[1680px] w-full mx-auto px-4 py-6">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1: LÝ THUYẾT CHI TIẾT ĐỂ CHÉP BÀI + VÍ DỤ THỰC TẾ           -->
+        <!-- =============================================================== -->
+        <section id="section-theory" class="space-y-6">
+            <!-- Thanh công cụ Bảng viết -->
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-center gap-3 flex-wrap">
+                    <span class="font-extrabold text-slate-800 text-lg">Giao diện Bảng chiếu:</span>
+                    <button onclick="setBoardTheme('chalkboard')" id="btn-theme-chalk" class="px-4 py-2 rounded-xl font-bold text-base bg-[#0f2922] text-yellow-300 border-2 border-amber-500 shadow transition">
+                        🟩 Bảng Xanh Phấn Trắng
+                    </button>
+                    <button onclick="setBoardTheme('whiteboard')" id="btn-theme-white" class="px-4 py-2 rounded-xl font-bold text-base bg-slate-100 text-slate-800 border-2 border-slate-300 hover:bg-slate-200 transition">
+                        ⬜ Bảng Trắng Chữ Đậm
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-3 flex-wrap">
+                    <button onclick="toggleOnlyCopyMode()" id="btn-only-copy" class="px-4 py-2.5 rounded-xl font-extrabold text-base bg-amber-100 text-amber-950 border-2 border-amber-400 hover:bg-amber-200 transition shadow-sm">
+                        ✍️ Chỉ hiện nội dung Ghi Bài (Ẩn ví dụ)
+                    </button>
+                </div>
+            </div>
+
+            <!-- KHUNG BẢNG VIẾT LỚP HỌC -->
+            <div id="classroom-board" class="chalkboard-mode rounded-3xl p-6 sm:p-10 transition-all duration-300 selectable-text">
+                
+                <!-- Thanh thoát chế độ Toàn màn hình (chỉ hiện khi đang fullscreen) -->
+                <div id="fullscreen-exit-bar" class="hidden mb-6 pb-4 border-b border-white/25 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-50 bg-inherit py-2">
+                    <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                        <span class="bg-amber-400 text-slate-950 font-black px-3 py-1 rounded-lg">BẢNG CHÉP BÀI TO</span>
+                        <button onclick="setBoardTheme('chalkboard')" class="px-3 py-1.5 rounded-lg bg-emerald-900 text-yellow-300 border border-yellow-400 text-base font-bold">Bảng Xanh</button>
+                        <button onclick="setBoardTheme('whiteboard')" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 border border-slate-400 text-base font-bold">Bảng Trắng</button>
+                        <button onclick="toggleOnlyCopyMode()" class="px-3 py-1.5 rounded-lg bg-amber-200 text-slate-950 text-base font-bold">Ẩn/Hiện Ví dụ</button>
+                        <button onclick="changeFontSize(-2)" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white text-base font-bold">A-</button>
+                        <button onclick="changeFontSize(2)" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white text-base font-bold">A+</button>
+                    </div>
+                    <button onclick="toggleFullscreenBoard()" class="bg-rose-600 hover:bg-rose-500 text-white font-black px-5 py-2.5 rounded-xl shadow-lg text-lg">
+                        ✖ THOÁT BẢNG TO
+                    </button>
+                </div>
+
+                <!-- Tiêu đề bài học trên bảng -->
+                <div class="text-center mb-10">
+                    <div class="inline-block px-5 py-1.5 rounded-full bg-amber-400/20 border border-amber-400 text-amber-300 font-bold text-base sm:text-lg mb-2">
+                        CHỦ ĐỀ 3: TỔ CHỨC LƯU TRỮ, TÌM KIẾM VÀ TRAO ĐỔI THÔNG TIN
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-wide uppercase">
+                        BÀI 7: TRÌNH BÀY THÔNG TIN TRONG TRAO ĐỔI VÀ HỢP TÁC
+                    </h2>
+                </div>
+
+                <!-- ======================================================= -->
+                <!-- MỤC 1: TRÌNH BÀY THÔNG TIN TRONG TRAO ĐỔI VÀ HỢP TÁC    -->
+                <!-- ======================================================= -->
+                <div class="mb-12">
+                    <h3 class="section-heading text-2xl sm:text-3xl font-black pb-2 mb-6">
+                        1. Trình bày thông tin trong trao đổi và hợp tác
+                    </h3>
+
+                    <!-- PHẦN GHI BÀI VÀO VỞ - MỤC 1 -->
+                    <div class="copy-box rounded-2xl p-6 sm:p-8 mb-7 shadow-lg">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="copy-badge px-4 py-1.5 rounded-xl font-black text-base sm:text-lg uppercase tracking-wide shadow">
+                                ✍️ PHẦN GHI BÀI VÀO VỞ (MỤC 1)
+                            </span>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div>
+                                <p class="font-extrabold text-xl sm:text-2xl mb-3">
+                                    a) 4 cách sử dụng sơ đồ tư duy (SĐTD) và bài trình chiếu trong hợp tác nhóm:
+                                </p>
+                                <ul class="space-y-3.5 pl-2">
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-black text-amber-400 shrink-0">1️⃣</span>
+                                        <div>
+                                            <strong>Trình bày trực tiếp:</strong> Các thành viên gặp mặt và trực tiếp thuyết trình nội dung kết hợp với SĐTD hoặc bài trình chiếu để cùng trao đổi, làm rõ chi tiết và giải đáp thắc mắc ngay tại chỗ.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-black text-amber-400 shrink-0">2️⃣</span>
+                                        <div>
+                                            <strong>Chia sẻ để xem độc lập:</strong> Gửi tệp hoặc đường liên kết cho các thành viên tự xem trước khi họp. Sản phẩm cần dùng hình ảnh, biểu đồ, video hợp lý, gói gọn trong <strong>1 trang SĐTD</strong> kèm các tệp đính kèm.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-black text-amber-400 shrink-0">3️⃣</span>
+                                        <div>
+                                            <strong>Chia sẻ để cập nhật độc lập:</strong> Mỗi thành viên tự bổ sung, chỉnh sửa phần việc của mình vào thời gian phù hợp trên các công cụ trực tuyến (như <em>Canva, Creately, MindOnMap, Google Slides</em>).
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-black text-amber-400 shrink-0">4️⃣</span>
+                                        <div>
+                                            <strong>Chia sẻ để cộng tác theo thời gian thực:</strong> Tất cả thành viên cùng chỉnh sửa đồng thời trên một sản phẩm trực tuyến và mở kênh hội thoại (chat/gọi nhóm) để trao đổi, thống nhất tức thì.
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="pt-3 border-t border-amber-400/30">
+                                <p class="font-extrabold text-xl sm:text-2xl mb-3">
+                                    b) Nguyên tắc sử dụng công cụ trực quan hợp lý:
+                                </p>
+                                <ul class="space-y-3 pl-2">
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-black text-amber-400">▪</span>
+                                        <div>
+                                            <strong>Chọn đúng loại công cụ minh họa:</strong> Phải đơn giản, rõ ràng và phù hợp với bản chất dữ liệu (ví dụ: tiến trình lịch sử dùng <em>Sơ đồ dòng thời gian</em>; xu hướng biến thiên dùng <em>Biểu đồ đường</em>; tỉ lệ phần trăm dùng <em>Biểu đồ tròn</em>).
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-black text-amber-400">▪</span>
+                                        <div>
+                                            <strong>Đảm bảo chất lượng dữ liệu và tính thẩm mỹ:</strong> Hình ảnh sắc nét, bố cục cân đối, cỡ chữ đủ lớn để người ngồi xa nhìn rõ, màu sắc hài hòa và có <strong>độ tương phản cao</strong> giữa chữ và nền.
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VÍ DỤ THỰC TẾ & MINH HỌA TRỰC QUAN - MỤC 1 -->
+                    <div class="example-section example-box rounded-2xl p-6 sm:p-7 shadow space-y-6">
+                        <div class="font-black text-xl sm:text-2xl flex items-center gap-2">
+                            <span>💡 VÍ DỤ THỰC TẾ &amp; MINH HỌA TRỰC QUAN:</span>
+                        </div>
+
+                        <!-- Tình huống nhóm An, Minh, Khoa -->
+                        <div class="bg-black/20 p-5 rounded-2xl space-y-3">
+                            <p class="font-bold text-amber-300 text-xl">
+                                📌 Tình huống thực tế: Nhóm bạn An, Minh, Khoa chuẩn bị gian hàng "Lược sử công cụ tính toán" cho Triển lãm Tin học của trường THCS:
+                            </p>
+                            <ul class="list-disc pl-7 space-y-2">
+                                <li><strong>Giai đoạn lên ý tưởng ở nhà:</strong> An tạo khung SĐTD trên <em>MindOnMap</em> rồi gửi link để Minh và Khoa tự điền thông tin về bàn tính cổ đại và máy tính Pascaline vào buổi tối (<strong>Chia sẻ để cập nhật độc lập</strong>).</li>
+                                <li><strong>Giai đoạn hoàn thiện gấp:</strong> Tối thứ Bảy, cả 3 bạn cùng mở file trên <em>Canva</em> và gọi nhóm Zalo để vừa chỉnh sửa bố cục vừa chốt màu sắc ngay lập tức (<strong>Chia sẻ để cộng tác theo thời gian thực</strong>).</li>
+                                <li><strong>Ngày diễn ra triển lãm:</strong> Nhóm chiếu SĐTD lên màn hình lớn và thay phiên nhau thuyết trình, trả lời câu hỏi của ban giám khảo (<strong>Trình bày trực tiếp</strong>).</li>
+                            </ul>
+                        </div>
+
+                        <!-- Bảng so sánh chọn công cụ trực quan & tương phản màu sắc -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                            <!-- Chọn đúng công cụ -->
+                            <div class="p-5 rounded-2xl bg-black/20 border border-white/15 space-y-3">
+                                <p class="font-extrabold text-sky-300 text-lg sm:text-xl">📊 Chọn đúng công cụ trực quan:</p>
+                                <div class="space-y-2 text-base sm:text-lg">
+                                    <div class="p-3 rounded-xl bg-white/10 flex items-center gap-3">
+                                        <span class="text-2xl">⏳</span>
+                                        <div><strong>Các mốc phát minh máy tính (1642 &rarr; 1946 &rarr; 2026):</strong> Dùng <em>Sơ đồ dòng thời gian (Timeline)</em>.</div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-white/10 flex items-center gap-3">
+                                        <span class="text-2xl">📈</span>
+                                        <div><strong>Tốc độ tính toán tăng dần qua các thế hệ:</strong> Dùng <em>Biểu đồ đường (Line chart)</em>.</div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-white/10 flex items-center gap-3">
+                                        <span class="text-2xl">🥧</span>
+                                        <div><strong>Tỉ lệ phân chia kinh phí gian hàng (In ấn 40%, Mô hình 45%, Trang trí 15%):</strong> Dùng <em>Biểu đồ tròn (Pie chart)</em>.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- So sánh độ tương phản màu sắc -->
+                            <div class="p-5 rounded-2xl bg-black/20 border border-white/15 space-y-3">
+                                <p class="font-extrabold text-sky-300 text-lg sm:text-xl">🎨 So sánh độ tương phản màu sắc khi trình chiếu:</p>
+                                <div class="space-y-3">
+                                    <div class="p-4 rounded-xl bg-slate-950 border-2 border-emerald-400">
+                                        <div class="text-yellow-300 font-black text-xl">✔ NÊN DÙNG: Chữ vàng tươi trên nền xanh đậm / đen</div>
+                                        <p class="text-slate-200 text-base mt-1">Độ tương phản rất cao, học sinh ngồi cuối lớp vẫn đọc rõ nét từng chữ.</p>
+                                    </div>
+                                    <div class="p-4 rounded-xl bg-white border-2 border-rose-500">
+                                        <div class="text-yellow-300 font-black text-xl" style="text-shadow: 0 0 1px #ca8a04;">✘ TRÁNH DÙNG: Chữ vàng nhạt trên nền trắng sáng</div>
+                                        <p class="text-rose-700 font-bold text-base mt-1">Độ tương phản quá thấp, chữ bị chìm vào nền gây mỏi mắt và không thể đọc từ xa!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======================================================= -->
+                <!-- MỤC 2: KHẢ NĂNG ĐÍNH KÈM DỮ LIỆU VÀO SƠ ĐỒ TƯ DUY       -->
+                <!-- ======================================================= -->
+                <div>
+                    <h3 class="section-heading text-2xl sm:text-3xl font-black pb-2 mb-6">
+                        2. Khả năng đính kèm tệp văn bản, ảnh, video, trang tính vào sơ đồ tư duy
+                    </h3>
+
+                    <!-- PHẦN GHI BÀI VÀO VỞ - MỤC 2 -->
+                    <div class="copy-box rounded-2xl p-6 sm:p-8 mb-7 shadow-lg">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="copy-badge px-4 py-1.5 rounded-xl font-black text-base sm:text-lg uppercase tracking-wide shadow">
+                                ✍️ PHẦN GHI BÀI VÀO VỞ (MỤC 2)
+                            </span>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="font-black text-amber-400">▪</span>
+                                <div>
+                                    <strong>4 loại dữ liệu có thể đính kèm vào các nhánh của SĐTD:</strong>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+                                        <div class="p-3 rounded-xl bg-black/20 border border-amber-400/40">
+                                            📄 <strong>Tệp văn bản:</strong> Báo cáo chi tiết, thuyết minh, tài liệu tham khảo (<em>.docx, .pdf</em>).
+                                        </div>
+                                        <div class="p-3 rounded-xl bg-black/20 border border-amber-400/40">
+                                            🖼️ <strong>Hình ảnh:</strong> Ảnh chụp sản phẩm, sơ đồ minh họa, ảnh tư liệu (<em>.png, .jpg</em>).
+                                        </div>
+                                        <div class="p-3 rounded-xl bg-black/20 border border-amber-400/40">
+                                            🎬 <strong>Video / Liên kết video:</strong> Đoạn phim tư liệu, video giới thiệu thực tế (<em>.mp4, link YouTube</em>).
+                                        </div>
+                                        <div class="p-3 rounded-xl bg-black/20 border border-amber-400/40">
+                                            📊 <strong>Trang tính (Bảng tính):</strong> Bảng số liệu thống kê, dự trù kinh phí, phân công (<em>.xlsx, Google Sheets</em>).
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-black text-amber-400">▪</span>
+                                <div>
+                                    <strong>Lợi ích của việc đính kèm dữ liệu vào SĐTD:</strong>
+                                    <ul class="list-disc pl-7 mt-1.5 space-y-1.5">
+                                        <li>Giúp SĐTD luôn <strong>cô đọng, gọn gàng trên 1 trang</strong>, không bị nhồi nhét quá nhiều chữ gây rối mắt.</li>
+                                        <li>Vẫn cung cấp được <strong>đầy đủ dữ liệu chi tiết và dẫn chứng sinh động</strong> khi người xem nháy chuột vào biểu tượng đính kèm trên từng nhánh.</li>
+                                        <li>Nâng cao tính thuyết phục, trực quan và hiệu quả khi trao đổi, hợp tác nhóm.</li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- VÍ DỤ THỰC TẾ MINH HỌA CẤU TRÚC SĐTD ĐÍNH KÈM - MỤC 2 -->
+                    <div class="example-section example-box rounded-2xl p-6 sm:p-7 shadow space-y-4">
+                        <div class="font-black text-xl sm:text-2xl flex items-center gap-2">
+                            <span>💡 VÍ DỤ CẤU TRÚC SĐTD "LƯỢC SỬ CÔNG CỤ TÍNH TOÁN" CÓ ĐÍNH KÈM DỮ LIỆU:</span>
+                        </div>
+                        <p>
+                            Thay vì viết hàng trăm dòng chữ lên sơ đồ, nhóm bạn An chỉ ghi từ khóa ngắn gọn trên các nhánh và đính kèm tệp tương ứng:
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="p-4 rounded-2xl bg-black/20 border border-sky-400/40 space-y-2">
+                                <div class="font-black text-amber-300 text-lg">🌿 Nhánh 1: Bàn tính cổ đại</div>
+                                <p class="text-base">Từ khóa: <em>Thế kỷ III TCN, hạt tính bằng gỗ</em>.</p>
+                                <div class="inline-block px-3 py-1 rounded-lg bg-sky-500/20 border border-sky-400 text-sm font-bold">
+                                    🖼️ Đính kèm: BanTinhCoDai.jpg
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-black/20 border border-sky-400/40 space-y-2">
+                                <div class="font-black text-amber-300 text-lg">🌿 Nhánh 2: Máy Pascaline</div>
+                                <p class="text-base">Từ khóa: <em>Năm 1642, Blaise Pascal, bánh răng cơ học</em>.</p>
+                                <div class="inline-block px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400 text-sm font-bold">
+                                    📄 Đính kèm: ThuyetMinh_Pascaline.docx
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-black/20 border border-sky-400/40 space-y-2">
+                                <div class="font-black text-amber-300 text-lg">🌿 Nhánh 3: Máy tính ENIAC</div>
+                                <p class="text-base">Từ khóa: <em>Năm 1946, máy tính điện tử đầu tiên, nặng 27 tấn</em>.</p>
+                                <div class="inline-block px-3 py-1 rounded-lg bg-rose-500/20 border border-rose-400 text-sm font-bold">
+                                    🎬 Đính kèm: Video_ENIAC_1946.mp4
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-black/20 border border-sky-400/40 space-y-2">
+                                <div class="font-black text-amber-300 text-lg">🌿 Nhánh 4: Tổ chức gian hàng</div>
+                                <p class="text-base">Từ khóa: <em>Phân công nhiệm vụ &amp; vật tư triển lãm</em>.</p>
+                                <div class="inline-block px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-400 text-sm font-bold">
+                                    📊 Đính kèm: DuTruKinhPhi.xlsx
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: BÀI THỰC HÀNH TƯƠNG TÁC TRÊN TIVI                        -->
+        <!-- =============================================================== -->
+        <section id="section-practice" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-indigo-200 space-y-8">
+                <!-- Tiêu đề Thực hành -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b-2 border-slate-200">
+                    <div>
+                        <span class="px-3.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 font-black text-base">NHIỆM VỤ THỰC HÀNH TRÊN LỚP</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+                            THIẾT KẾ SƠ ĐỒ TƯ DUY: "TRIỂN LÃM TIN HỌC – LƯỢC SỬ CÔNG CỤ TÍNH TOÁN &amp; TRÍ TUỆ NHÂN TẠO"
+                        </h2>
+                        <p class="text-slate-600 font-medium mt-1">Công cụ gợi ý: <strong>Canva / MindOnMap / Google Slides</strong> (hỗ trợ đính kèm tệp &amp; cộng tác trực tuyến).</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="practice-progress-text" class="font-black text-indigo-800 text-lg sm:text-xl bg-indigo-50 px-4 py-2 rounded-xl border border-indigo-200">
+                            Tiến độ: 0 / 5 bước
+                        </span>
+                        <button onclick="resetPractice()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 font-bold text-slate-800 text-base">
+                            Đặt lại
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BẢNG MÔ PHỎNG SƠ ĐỒ TƯ DUY TƯƠNG TÁC NGAY TRÊN MÀN HÌNH TV -->
+                <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-2xl border-4 border-amber-400/80">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <div>
+                            <span class="bg-amber-400 text-slate-950 font-black px-3 py-1 rounded-lg text-sm uppercase">BẢNG MÔ PHỎNG TƯƠNG TÁC TRÊN TV</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-white mt-1">
+                                🧠 Bấm vào từng nhánh SĐTD bên dưới để mở xem tệp đính kèm &amp; đánh giá tính hợp lý:
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!-- Nút Trung tâm SĐTD -->
+                    <div class="flex justify-center mb-6">
+                        <div class="px-8 py-4 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-black text-xl sm:text-2xl shadow-xl border-4 border-white text-center">
+                            🌟 CHỦ ĐỀ TRUNG TÂM: LƯỢC SỬ CÔNG CỤ TÍNH TOÁN &amp; AI
+                        </div>
+                    </div>
+
+                    <!-- 4 Nhánh tương tác -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <button onclick="inspectMindmapBranch(1)" id="mm-btn-1" class="mm-branch-btn p-5 rounded-2xl bg-sky-900/80 hover:bg-sky-800 border-2 border-sky-400 text-left transition transform active:scale-95 shadow-lg">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2.5 py-0.5 rounded bg-sky-400 text-slate-950 font-black text-sm">NHÁNH 1</span>
+                                <span class="text-2xl">🖼️</span>
+                            </div>
+                            <div class="font-black text-xl text-white">Bàn tính cổ đại</div>
+                            <div class="text-sky-200 text-base mt-1">📎 Đính kèm: 1 Hình ảnh (.jpg)</div>
+                        </button>
+
+                        <button onclick="inspectMindmapBranch(2)" id="mm-btn-2" class="mm-branch-btn p-5 rounded-2xl bg-emerald-900/80 hover:bg-emerald-800 border-2 border-emerald-400 text-left transition transform active:scale-95 shadow-lg">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2.5 py-0.5 rounded bg-emerald-400 text-slate-950 font-black text-sm">NHÁNH 2</span>
+                                <span class="text-2xl">📄</span>
+                            </div>
+                            <div class="font-black text-xl text-white">Máy cơ học Pascaline</div>
+                            <div class="text-emerald-200 text-base mt-1">📎 Đính kèm: 1 Văn bản (.docx)</div>
+                        </button>
+
+                        <button onclick="inspectMindmapBranch(3)" id="mm-btn-3" class="mm-branch-btn p-5 rounded-2xl bg-rose-900/80 hover:bg-rose-800 border-2 border-rose-400 text-left transition transform active:scale-95 shadow-lg">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2.5 py-0.5 rounded bg-rose-400 text-slate-950 font-black text-sm">NHÁNH 3</span>
+                                <span class="text-2xl">🎬</span>
+                            </div>
+                            <div class="font-black text-xl text-white">Máy tính điện tử ENIAC</div>
+                            <div class="text-rose-200 text-base mt-1">📎 Đính kèm: 1 Video (.mp4)</div>
+                        </button>
+
+                        <button onclick="inspectMindmapBranch(4)" id="mm-btn-4" class="mm-branch-btn p-5 rounded-2xl bg-amber-900/80 hover:bg-amber-800 border-2 border-amber-400 text-left transition transform active:scale-95 shadow-lg">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-sm">NHÁNH 4</span>
+                                <span class="text-2xl">📊</span>
+                            </div>
+                            <div class="font-black text-xl text-white">Dự trù kinh phí &amp; Phân công</div>
+                            <div class="text-amber-200 text-base mt-1">📎 Đính kèm: 1 Trang tính (.xlsx)</div>
+                        </button>
+                    </div>
+
+                    <!-- Khung hiển thị nội dung tệp đính kèm giả lập -->
+                    <div id="mindmap-viewer" class="p-5 sm:p-6 rounded-2xl bg-slate-950/90 border-2 border-indigo-400 min-h-[160px]">
+                        <p class="text-sky-300 font-bold text-lg sm:text-xl">
+                            👆 Hãy nháy chuột vào một trong 4 nhánh ở trên để xem nội dung tệp đính kèm giả lập và phân tích cách trình bày trực quan!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CHECKLIST 5 BƯỚC THỰC HÀNH CÓ Ô TICK THEO DÕI TIẾN ĐỘ -->
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-black text-slate-900">📋 Checklist 5 bước thực hành của nhóm:</h3>
+
+                    <div class="practice-card p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 transition" data-task="1">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="task-1" onchange="updatePracticeProgress()" class="w-8 h-8 mt-1 accent-emerald-600 cursor-pointer shrink-0">
+                            <label for="task-1" class="cursor-pointer flex-1">
+                                <span class="px-3 py-0.5 rounded-lg bg-indigo-700 text-white font-bold text-base mr-2">Bước 1</span>
+                                <strong class="text-xl text-slate-900">Tạo SĐTD trực tuyến &amp; chia sẻ cộng tác nhóm:</strong>
+                                <p class="text-slate-700 mt-1">Nhóm trưởng mở <strong>Canva</strong> hoặc <strong>MindOnMap</strong>, tạo chủ đề trung tâm <em>"Lược sử công cụ tính toán &amp; AI"</em> và chia sẻ quyền chỉnh sửa cho các thành viên cùng cộng tác.</p>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="practice-card p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 transition" data-task="2">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="task-2" onchange="updatePracticeProgress()" class="w-8 h-8 mt-1 accent-emerald-600 cursor-pointer shrink-0">
+                            <label for="task-2" class="cursor-pointer flex-1">
+                                <span class="px-3 py-0.5 rounded-lg bg-indigo-700 text-white font-bold text-base mr-2">Bước 2</span>
+                                <strong class="text-xl text-slate-900">Xây dựng 4 nhánh chính cô đọng từ khóa:</strong>
+                                <p class="text-slate-700 mt-1">Tạo 4 nhánh: (1) Bàn tính cổ đại, (2) Máy tính cơ học Pascaline, (3) Máy tính điện tử ENIAC, (4) Dự trù kinh phí &amp; Phân công. Mỗi nhánh chỉ ghi từ khóa ngắn gọn trên 1 trang SĐTD.</p>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="practice-card p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 transition" data-task="3">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="task-3" onchange="updatePracticeProgress()" class="w-8 h-8 mt-1 accent-emerald-600 cursor-pointer shrink-0">
+                            <label for="task-3" class="cursor-pointer flex-1">
+                                <span class="px-3 py-0.5 rounded-lg bg-indigo-700 text-white font-bold text-base mr-2">Bước 3</span>
+                                <strong class="text-xl text-slate-900">Đính kèm đủ 4 loại dữ liệu minh họa vào các nhánh:</strong>
+                                <p class="text-slate-700 mt-1">Chèn/đính kèm <strong>Hình ảnh</strong> bàn tính vào Nhánh 1; <strong>Tệp văn bản/liên kết tài liệu</strong> về Pascaline vào Nhánh 2; <strong>Video tư liệu</strong> về ENIAC vào Nhánh 3; <strong>Trang tính dự trù kinh phí</strong> vào Nhánh 4.</p>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="practice-card p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 transition" data-task="4">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="task-4" onchange="updatePracticeProgress()" class="w-8 h-8 mt-1 accent-emerald-600 cursor-pointer shrink-0">
+                            <label for="task-4" class="cursor-pointer flex-1">
+                                <span class="px-3 py-0.5 rounded-lg bg-indigo-700 text-white font-bold text-base mr-2">Bước 4</span>
+                                <strong class="text-xl text-slate-900">Kiểm tra nguyên tắc trực quan &amp; độ tương phản màu sắc:</strong>
+                                <p class="text-slate-700 mt-1">Rà soát cỡ chữ đủ lớn, hình ảnh sắc nét, màu chữ và màu nền có độ tương phản cao (không dùng chữ vàng nhạt trên nền trắng), biểu đồ đúng loại.</p>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="practice-card p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 transition" data-task="5">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="task-5" onchange="updatePracticeProgress()" class="w-8 h-8 mt-1 accent-emerald-600 cursor-pointer shrink-0">
+                            <label for="task-5" class="cursor-pointer flex-1">
+                                <span class="px-3 py-0.5 rounded-lg bg-amber-500 text-slate-950 font-black text-base mr-2">Bước 5</span>
+                                <strong class="text-xl text-slate-900">Trình bày trực tiếp trước lớp:</strong>
+                                <p class="text-slate-700 mt-1">Chiếu sản phẩm lên màn hình Tivi, thuyết trình mạch lạc và nháy mở các tệp đính kèm để minh họa cho các nhóm khác nhận xét.</p>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3: 20 CÂU HỎI TRẮC NGHIỆM TƯƠNG TÁC ĐA DẠNG                 -->
+        <!-- =============================================================== -->
+        <section id="section-quiz" class="hidden space-y-6">
+            <!-- Thanh điều khiển điểm số & đảo đề -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-lg border-2 border-indigo-200 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3 sm:gap-4 flex-wrap">
+                    <div class="bg-indigo-950 text-white px-5 py-2.5 rounded-xl font-black text-lg sm:text-xl shadow">
+                        ĐIỂM SỐ: <span id="quiz-score" class="text-amber-300 text-2xl sm:text-3xl">0</span> / 20
+                    </div>
+                    <div class="bg-emerald-50 text-emerald-950 border-2 border-emerald-300 px-4 py-2 rounded-xl font-extrabold text-base sm:text-lg">
+                        Đã hoàn thành: <span id="quiz-answered-count">0</span> / 20 câu
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 flex-wrap">
+                    <button onclick="toggleQuizViewMode()" id="btn-quiz-view" class="px-4 py-2.5 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-950 font-extrabold text-base sm:text-lg border-2 border-blue-300 transition">
+                        📺 Xem từng câu lớn trên TV
+                    </button>
+                    <button onclick="initQuiz(true)" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base sm:text-lg shadow-md transition active:scale-95">
+                        🔀 Đảo lại thứ tự câu &amp; đáp án
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thanh điều hướng nhanh khi bật chế độ Xem từng câu lớn -->
+            <div id="single-question-nav" class="hidden bg-indigo-950 text-white p-4 rounded-2xl shadow-xl space-y-3 border-2 border-amber-400">
+                <div class="flex items-center justify-between gap-3">
+                    <button onclick="navigateSingleQuestion(-1)" class="px-6 py-3 bg-indigo-700 hover:bg-indigo-600 rounded-xl font-black text-lg sm:text-xl">⬅ Câu trước</button>
+                    <span id="single-q-indicator" class="font-black text-xl sm:text-3xl text-amber-300">Câu 1 / 20</span>
+                    <button onclick="navigateSingleQuestion(1)" class="px-6 py-3 bg-indigo-700 hover:bg-indigo-600 rounded-xl font-black text-lg sm:text-xl">Câu tiếp ➡</button>
+                </div>
+                <div id="question-pills" class="flex flex-wrap justify-center gap-2"></div>
+            </div>
+
+            <!-- Danh sách 20 câu hỏi -->
+            <div id="quiz-container" class="space-y-6"></div>
+        </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- JAVASCRIPT LOGIC: ÂM THANH, BẢNG TV, MÔ PHỎNG SĐTD & 20 CÂU HỎI     -->
+    <!-- =================================================================== -->
+    <script>
+        // -----------------------------------------------------------------
+        // 1. HỆ THỐNG ÂM THANH PHẢN HỒI (WEB AUDIO API - TỰ TẠO SÓNG ÂM)
+        // -----------------------------------------------------------------
+        let soundEnabled = true;
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('btn-sound-toggle');
+            btn.textContent = soundEnabled ? '🔊 Âm thanh: BẬT' : '🔇 Âm thanh: TẮT';
+        }
+
+        const AudioFeedback = {
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) this.ctx = new AudioContext();
+                }
+            },
+            playCorrect() {
+                if (!soundEnabled) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);       // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+                    osc.frequency.setValueAtTime(1046.5, now + 0.27); // C6
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                } catch (e) {}
+            },
+            playWrong() {
+                if (!soundEnabled) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(210, now);
+                    osc.frequency.linearRampToValueAtTime(155, now + 0.3);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.34);
+                } catch (e) {}
+            }
+        };
+
+        // -----------------------------------------------------------------
+        // 2. ĐIỀU KHIỂN GIAO DIỆN TV (CỠ CHỮ, TAB, BẢNG XANH/TRẮNG, FULLSCREEN)
+        // -----------------------------------------------------------------
+        let currentFontSize = 23;
+        let isFullscreenBoard = false;
+        let onlyCopyMode = false;
+
+        function changeFontSize(delta) {
+            currentFontSize = Math.min(38, Math.max(20, currentFontSize + delta));
+            document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+            document.getElementById('font-size-label').textContent = currentFontSize + 'px';
+            setTimeout(redrawAllMatchLines, 60);
+        }
+
+        function switchTab(tabName) {
+            ['theory', 'practice', 'quiz'].forEach(t => {
+                document.getElementById('section-' + t).classList.add('hidden');
+                const btn = document.getElementById('tab-btn-' + t);
+                btn.classList.remove('bg-amber-400', 'text-slate-950', 'shadow-md');
+                btn.classList.add('bg-indigo-900/70', 'text-indigo-100');
+            });
+
+            document.getElementById('section-' + tabName).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-btn-' + tabName);
+            activeBtn.classList.remove('bg-indigo-900/70', 'text-indigo-100');
+            activeBtn.classList.add('bg-amber-400', 'text-slate-950', 'shadow-md');
+
+            if (tabName === 'quiz') {
+                setTimeout(redrawAllMatchLines, 80);
+            }
+        }
+
+        function setBoardTheme(theme) {
+            const board = document.getElementById('classroom-board');
+            if (theme === 'chalkboard') {
+                board.classList.remove('whiteboard-mode');
+                board.classList.add('chalkboard-mode');
+            } else {
+                board.classList.remove('chalkboard-mode');
+                board.classList.add('whiteboard-mode');
+            }
+        }
+
+        function toggleOnlyCopyMode() {
+            onlyCopyMode = !onlyCopyMode;
+            const examples = document.querySelectorAll('.example-section');
+            const btn = document.getElementById('btn-only-copy');
+            examples.forEach(el => {
+                if (onlyCopyMode) el.classList.add('hidden');
+                else el.classList.remove('hidden');
+            });
+            if (btn) {
+                btn.textContent = onlyCopyMode
+                    ? '📖 Hiện đầy đủ cả Ví dụ & Minh họa'
+                    : '✍️ Chỉ hiện nội dung Ghi Bài (Ẩn ví dụ)';
+            }
+        }
+
+        function toggleFullscreenBoard() {
+            switchTab('theory');
+            isFullscreenBoard = !isFullscreenBoard;
+            const board = document.getElementById('classroom-board');
+            const exitBar = document.getElementById('fullscreen-exit-bar');
+
+            if (isFullscreenBoard) {
+                board.classList.add('fullscreen-board');
+                exitBar.classList.remove('hidden');
+                if (currentFontSize < 26) {
+                    currentFontSize = 26;
+                    document.documentElement.style.setProperty('--base-font-size', '26px');
+                    document.getElementById('font-size-label').textContent = '26px';
+                }
+            } else {
+                board.classList.remove('fullscreen-board');
+                exitBar.classList.add('hidden');
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // 3. TAB 2: MÔ PHỎNG SƠ ĐỒ TƯ DUY TƯƠNG TÁC & CHECKLIST THỰC HÀNH
+        // -----------------------------------------------------------------
+        const MINDMAP_BRANCH_DATA = {
+            1: {
+                title: '🌿 NHÁNH 1: Bàn tính cổ đại (Thế kỷ III TCN)',
+                fileBadge: '🖼️ Tệp hình ảnh đính kèm: BanTinhCoDai_MinhHoa.jpg',
+                badgeColor: 'bg-sky-400 text-slate-950',
+                previewHtml: `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                        <div class="bg-sky-950 border-2 border-sky-400 rounded-2xl p-4 flex flex-col items-center justify-center text-center">
+                            <svg class="w-28 h-24" viewBox="0 0 120 100">
+                                <rect x="10" y="10" width="100" height="80" rx="8" fill="none" stroke="#facc15" stroke-width="5"/>
+                                <line x1="10" y1="35" x2="110" y2="35" stroke="#facc15" stroke-width="4"/>
+                                <line x1="35" y1="10" x2="35" y2="90" stroke="#94a3b8" stroke-width="2"/>
+                                <line x1="60" y1="10" x2="60" y2="90" stroke="#94a3b8" stroke-width="2"/>
+                                <line x1="85" y1="10" x2="85" y2="90" stroke="#94a3b8" stroke-width="2"/>
+                                <circle cx="35" cy="22" r="6" fill="#38bdf8"/>
+                                <circle cx="60" cy="22" r="6" fill="#38bdf8"/>
+                                <circle cx="85" cy="22" r="6" fill="#38bdf8"/>
+                                <circle cx="35" cy="52" r="6" fill="#fb923c"/>
+                                <circle cx="35" cy="68" r="6" fill="#fb923c"/>
+                                <circle cx="60" cy="52" r="6" fill="#fb923c"/>
+                                <circle cx="85" cy="68" r="6" fill="#fb923c"/>
+                            </svg>
+                            <span class="text-xs text-sky-300 font-bold mt-1">Ảnh minh họa khung bàn tính gảy hạt</span>
+                        </div>
+                        <div class="md:col-span-2 space-y-2">
+                            <p class="text-white font-bold">📌 Nội dung hiển thị khi mở tệp ảnh đính kèm:</p>
+                            <p class="text-slate-300">Hình ảnh rõ nét cấu tạo bàn tính gồm khung gỗ và các cột hạt trượt giúp con người thực hiện phép cộng, trừ nhanh chóng từ thời cổ đại.</p>
+                            <p class="text-emerald-300 font-bold">✔ Đánh giá trực quan: Thay vì mô tả dài dòng bằng chữ, 1 bức ảnh sắc nét giúp người xem hiểu ngay cấu tạo thiết bị!</p>
+                        </div>
+                    </div>
+                `
+            },
+            2: {
+                title: '🌿 NHÁNH 2: Máy tính cơ học Pascaline (Năm 1642)',
+                fileBadge: '📄 Tệp văn bản đính kèm: ThuyetMinh_Pascaline.docx',
+                badgeColor: 'bg-emerald-400 text-slate-950',
+                previewHtml: `
+                    <div class="space-y-2">
+                        <p class="text-white font-bold">📌 Trích đoạn tệp văn bản (.docx) đính kèm:</p>
+                        <div class="p-4 rounded-xl bg-white text-slate-900 font-serif text-base sm:text-lg border-l-8 border-emerald-500">
+                            "Năm 1642, nhà toán học người Pháp Blaise Pascal (mới 19 tuổi) đã chế tạo thành công chiếc máy tính cơ học đầu tiên mang tên Pascaline để giúp cha tính thuế. Máy hoạt động dựa trên hệ thống bánh răng quay số, thực hiện được phép cộng và phép trừ."
+                        </div>
+                        <p class="text-emerald-300 font-bold">✔ Đánh giá trực quan: Trên nhánh SĐTD chỉ ghi từ khóa ngắn ("1642 - Pascal - Bánh răng"), phần thuyết minh dài được cất gọn trong tệp .docx!</p>
+                    </div>
+                `
+            },
+            3: {
+                title: '🌿 NHÁNH 3: Máy tính điện tử ENIAC (Năm 1946)',
+                fileBadge: '🎬 Tệp Video đính kèm: TuLieu_MayTinh_ENIAC.mp4',
+                badgeColor: 'bg-rose-400 text-slate-950',
+                previewHtml: `
+                    <div class="space-y-2">
+                        <p class="text-white font-bold">📌 Nội dung đoạn Video tư liệu (01 phút 30 giây) đính kèm:</p>
+                        <div class="p-4 rounded-xl bg-slate-900 border border-rose-400/50 flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-full bg-rose-600 flex items-center justify-center text-white text-2xl shrink-0 shadow-lg">▶</div>
+                            <div class="text-slate-200">
+                                Video quay cảnh phòng máy ENIAC khổng lồ chiếm diện tích 167 m², nặng khoảng 27 tấn với hơn 17.000 bóng đèn điện tử chân không đang vận hành.
+                            </div>
+                        </div>
+                        <p class="text-emerald-300 font-bold">✔ Đánh giá trực quan: Video giúp người xem cảm nhận chân thực quy mô khổng lồ và âm thanh hoạt động của máy tính thế hệ thứ nhất.</p>
+                    </div>
+                `
+            },
+            4: {
+                title: '🌿 NHÁNH 4: Dự trù kinh phí & Phân công gian hàng',
+                fileBadge: '📊 Tệp Trang tính đính kèm: DuTruKinhPhi_TrienLam.xlsx',
+                badgeColor: 'bg-amber-400 text-slate-950',
+                previewHtml: `
+                    <div class="space-y-3">
+                        <p class="text-white font-bold">📌 Bảng tính số liệu &amp; Biểu đồ tròn đi kèm trong tệp .xlsx:</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-base">
+                                <thead>
+                                    <tr class="bg-amber-400 text-slate-950 font-black">
+                                        <th class="p-2.5 border border-slate-600">Hạng mục</th>
+                                        <th class="p-2.5 border border-slate-600">Người phụ trách</th>
+                                        <th class="p-2.5 border border-slate-600">Kinh phí</th>
+                                        <th class="p-2.5 border border-slate-600">Tỉ lệ</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-slate-900 text-slate-100">
+                                    <tr>
+                                        <td class="p-2.5 border border-slate-700">In ấn poster SĐTD khổ lớn</td>
+                                        <td class="p-2.5 border border-slate-700">Bạn An</td>
+                                        <td class="p-2.5 border border-slate-700">120.000 đ</td>
+                                        <td class="p-2.5 border border-slate-700 text-amber-300 font-bold">40%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 border border-slate-700">Làm mô hình bàn tính &amp; bánh răng</td>
+                                        <td class="p-2.5 border border-slate-700">Bạn Minh</td>
+                                        <td class="p-2.5 border border-slate-700">135.000 đ</td>
+                                        <td class="p-2.5 border border-slate-700 text-amber-300 font-bold">45%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 border border-slate-700">Trang trí gian hàng</td>
+                                        <td class="p-2.5 border border-slate-700">Bạn Khoa</td>
+                                        <td class="p-2.5 border border-slate-700">45.000 đ</td>
+                                        <td class="p-2.5 border border-slate-700 text-amber-300 font-bold">15%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-emerald-300 font-bold">✔ Đánh giá trực quan: Dữ liệu tỉ lệ phần trăm kinh phí nên minh họa bằng <u>Biểu đồ tròn</u>; bảng tính giúp tự động tính tổng 300.000 đ chính xác!</p>
+                    </div>
+                `
+            }
+        };
+
+        function inspectMindmapBranch(branchId) {
+            const data = MINDMAP_BRANCH_DATA[branchId];
+            if (!data) return;
+
+            document.querySelectorAll('.mm-branch-btn').forEach(btn => {
+                btn.classList.remove('ring-4', 'ring-amber-300', 'scale-[1.02]');
+            });
+            const activeBtn = document.getElementById('mm-btn-' + branchId);
+            if (activeBtn) activeBtn.classList.add('ring-4', 'ring-amber-300', 'scale-[1.02]');
+
+            const viewer = document.getElementById('mindmap-viewer');
+            viewer.innerHTML = `
+                <div class="animate-pop space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-700">
+                        <h4 class="text-xl sm:text-2xl font-black text-amber-300">${data.title}</h4>
+                        <span class="px-3.5 py-1 rounded-xl font-black text-sm sm:text-base ${data.badgeColor}">${data.fileBadge}</span>
+                    </div>
+                    ${data.previewHtml}
+                </div>
+            `;
+        }
+
+        function updatePracticeProgress() {
+            let done = 0;
+            for (let i = 1; i <= 5; i++) {
+                const cb = document.getElementById('task-' + i);
+                const card = document.querySelector(`.practice-card[data-task="${i}"]`);
+                if (cb.checked) {
+                    done++;
+                    card.classList.remove('bg-slate-50', 'border-slate-200');
+                    card.classList.add('bg-emerald-50', 'border-emerald-500');
+                } else {
+                    card.classList.add('bg-slate-50', 'border-slate-200');
+                    card.classList.remove('bg-emerald-50', 'border-emerald-500');
+                }
+            }
+            document.getElementById('practice-progress-text').textContent = `Tiến độ: ${done} / 5 bước`;
+            if (done === 5) AudioFeedback.playCorrect();
+        }
+
+        function resetPractice() {
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById('task-' + i).checked = false;
+            }
+            updatePracticeProgress();
+        }
+
+        // -----------------------------------------------------------------
+        // 4. NGÂN HÀNG 20 CÂU HỎI TƯƠNG TÁC ĐA DẠNG (TIN HỌC 9 - BÀI 7)
+        // -----------------------------------------------------------------
+        const RAW_QUESTIONS = [
+            // === DẠNG 1: TRẮC NGHIỆM 4 ĐÁP ÁN CHỌN 1 (Câu 1 - 6) ===
+            {
+                id: 'q1',
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 lựa chọn',
+                icon: '🤝',
+                question: 'Trong trao đổi và hợp tác nhóm, việc gửi tệp hoặc đường liên kết cho các thành viên tự xem trước nội dung mà không chỉnh sửa được gọi là hình thức nào?',
+                options: [
+                    { text: 'Chia sẻ để xem độc lập', correct: true },
+                    { text: 'Chia sẻ để cộng tác theo thời gian thực', correct: false },
+                    { text: 'Chia sẻ để cập nhật độc lập', correct: false },
+                    { text: 'Trình bày trực tiếp tại hội trường', correct: false }
+                ],
+                explanation: 'Chia sẻ để xem độc lập là gửi tệp/liên kết cho các thành viên xem qua sản phẩm trước; do đó sản phẩm cần cô đọng trong 1 trang SĐTD kèm tệp đính kèm rõ ràng.'
+            },
+            {
+                id: 'q2',
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 lựa chọn',
+                icon: '⚡',
+                question: 'Đặc điểm nổi bật nhất của hình thức "Chia sẻ để cộng tác theo thời gian thực" là gì?',
+                options: [
+                    { text: 'Tất cả thành viên cùng chỉnh sửa đồng thời trên một sản phẩm trực tuyến và trao đổi tức thì qua kênh hội thoại.', correct: true },
+                    { text: 'Chỉ duy nhất nhóm trưởng được phép mở tệp và gõ nội dung, các bạn khác chỉ được nhìn.', correct: false },
+                    { text: 'Mỗi thành viên phải in sơ đồ ra giấy rồi gửi qua đường bưu điện cho nhau.', correct: false },
+                    { text: 'Các thành viên không bao giờ được trao đổi hay thảo luận với nhau trong khi làm việc.', correct: false }
+                ],
+                explanation: 'Cộng tác theo thời gian thực cho phép nhiều người cùng chỉnh sửa đồng thời trên một tệp trực tuyến (Canva, Google Slides, MindOnMap...) kết hợp chat/gọi nhóm để thống nhất ngay.'
+            },
+            {
+                id: 'q3',
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 lựa chọn',
+                icon: '📊',
+                question: 'Để minh họa tỉ lệ phần trăm các khoản chi phí trong tổng kinh phí của dự án triển lãm Tin học, công cụ trực quan nào là hợp lý nhất?',
+                options: [
+                    { text: 'Biểu đồ tròn (Pie chart)', correct: true },
+                    { text: 'Sơ đồ dòng thời gian (Timeline)', correct: false },
+                    { text: 'Bản đồ địa lý hành chính', correct: false },
+                    { text: 'Đoạn văn bản dài 2 trang giấy không có số liệu', correct: false }
+                ],
+                explanation: 'Biểu đồ tròn là công cụ trực quan tối ưu để thể hiện cơ cấu, tỉ lệ phần trăm (%) của từng thành phần trong một tổng thể.'
+            },
+            {
+                id: 'q4',
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 lựa chọn',
+                icon: '🎨',
+                question: 'Khi thiết kế sơ đồ tư duy hoặc bài trình chiếu để chiếu trên màn hình lớn trong lớp học, cách phối màu nào dưới đây đảm bảo tính thẩm mỹ và dễ đọc nhất?',
+                options: [
+                    { text: 'Chọn màu chữ và màu nền có độ tương phản cao (ví dụ: chữ vàng tươi hoặc trắng trên nền xanh đậm).', correct: true },
+                    { text: 'Dùng chữ màu vàng nhạt trên nền màu trắng tinh để tạo cảm giác nhẹ nhàng.', correct: false },
+                    { text: 'Sử dụng 15 màu sắc sặc sỡ khác nhau cho mỗi từ trong cùng một dòng.', correct: false },
+                    { text: 'Dùng chữ màu xanh dương đậm trên nền màu đen tuyền.', correct: false }
+                ],
+                explanation: 'Nguyên tắc quan trọng của trình bày trực quan là độ tương phản cao giữa chữ và nền giúp người ngồi ở cuối phòng vẫn đọc rõ ràng, không bị mỏi mắt.'
+            },
+            {
+                id: 'q5',
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 lựa chọn',
+                icon: '📎',
+                question: 'Lợi ích chính của việc đính kèm tệp văn bản, hình ảnh, video, trang tính vào các nhánh của sơ đồ tư duy là gì?',
+                options: [
+                    { text: 'Giữ cho sơ đồ tư duy cô đọng trên 1 trang mà vẫn cung cấp đầy đủ dữ liệu chi tiết, dẫn chứng sinh động khi cần mở rộng.', correct: true },
+                    { text: 'Làm cho kích thước chữ trên sơ đồ tư duy tự động phóng to gấp 10 lần.', correct: false },
+                    { text: 'Biến sơ đồ tư duy thành một phần mềm diệt virus cho máy tính.', correct: false },
+                    { text: 'Giúp máy tính hoạt động mà không cần kết nối nguồn điện.', correct: false }
+                ],
+                explanation: 'Đính kèm dữ liệu giúp sơ đồ tư duy giữ được tính tổng quan, súc tích trên 1 trang, đồng thời liên kết tới các minh chứng chi tiết (văn bản, ảnh, video, bảng tính) khi nháy vào.'
+            },
+            {
+                id: 'q6',
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 lựa chọn',
+                icon: '🛠️',
+                question: 'Công cụ trực tuyến nào dưới đây hỗ trợ tạo sơ đồ tư duy và cho phép nhiều thành viên cùng cộng tác chỉnh sửa?',
+                options: [
+                    { text: 'MindOnMap và Canva', correct: true },
+                    { text: 'Phần mềm Paint vẽ hình cơ bản trên Windows', correct: false },
+                    { text: 'Ứng dụng Máy tính bỏ túi (Calculator)', correct: false },
+                    { text: 'Trình soạn thảo văn bản thuần túy Notepad', correct: false }
+                ],
+                explanation: 'MindOnMap, Canva, Creately, Google Slides là các nền tảng trực tuyến tiêu biểu hỗ trợ tạo sơ đồ tư duy/bài trình chiếu và chia sẻ cộng tác nhóm hiệu quả.'
+            },
+
+            // === DẠNG 2: KÉO THẢ TỪ / CỤM TỪ CÓ ICON VÀO Ô TRỐNG (Câu 7 - 10) ===
+            {
+                id: 'q7',
+                type: 'fill',
+                badge: 'Dạng 2: Kéo thả / Bấm chọn từ vào ô trống',
+                icon: '🧩',
+                question: 'Kéo thả (hoặc bấm chọn) các cụm từ thích hợp vào ô trống để hoàn thành quy tắc sử dụng công cụ trực quan:',
+                segments: [
+                    'Khi trình bày thông tin, cần chọn công cụ trực quan đơn giản, rõ ràng; hình ảnh sắc nét, bố cục cân đối, cỡ chữ đủ lớn và màu sắc có độ ',
+                    { answer: 'tương phản cao' },
+                    '. Để minh họa các mốc tiến trình lịch sử, ta nên ưu tiên sử dụng ',
+                    { answer: 'sơ đồ dòng thời gian' },
+                    '.'
+                ],
+                distractors: [
+                    { text: 'biểu đồ tròn', icon: '🥧' },
+                    { text: 'màu sắc giống nhau', icon: '🎨' }
+                ],
+                iconsMap: {
+                    'tương phản cao': '🌓',
+                    'sơ đồ dòng thời gian': '⏳',
+                    'biểu đồ tròn': '🥧',
+                    'màu sắc giống nhau': '🎨'
+                },
+                explanation: 'Màu sắc cần có độ tương phản cao để dễ đọc từ xa; các mốc lịch sử theo trình tự năm tháng được minh họa rõ nhất bằng sơ đồ dòng thời gian.'
+            },
+            {
+                id: 'q8',
+                type: 'fill',
+                badge: 'Dạng 2: Kéo thả / Bấm chọn từ vào ô trống',
+                icon: '📂',
+                question: 'Hoàn thành câu mô tả khả năng đính kèm dữ liệu vào sơ đồ tư duy:',
+                segments: [
+                    'Vào các nhánh của sơ đồ tư duy, người dùng có thể đính kèm 4 loại dữ liệu gồm: tệp ',
+                    { answer: 'văn bản' },
+                    ', hình ảnh, ',
+                    { answer: 'video' },
+                    ' và ',
+                    { answer: 'trang tính' },
+                    ' để bổ sung dẫn chứng sinh động.'
+                ],
+                distractors: [
+                    { text: 'hệ điều hành', icon: '💻' },
+                    { text: 'bộ vi xử lý', icon: '🔌' }
+                ],
+                iconsMap: {
+                    'văn bản': '📄',
+                    'video': '🎬',
+                    'trang tính': '📊',
+                    'hệ điều hành': '💻',
+                    'bộ vi xử lý': '🔌'
+                },
+                explanation: 'Sơ đồ tư duy hiện đại cho phép đính kèm 4 loại dữ liệu đa dạng: tệp văn bản (.docx, .pdf), hình ảnh (.jpg, .png), video/liên kết video và trang tính (.xlsx).'
+            },
+            {
+                id: 'q9',
+                type: 'fill',
+                badge: 'Dạng 2: Kéo thả / Bấm chọn từ vào ô trống',
+                icon: '🌐',
+                question: 'Điền đúng tên 2 hình thức chia sẻ sản phẩm hợp tác nhóm vào chỗ trống:',
+                segments: [
+                    'Nếu mỗi thành viên tự chỉnh sửa phần việc của mình vào thời gian rảnh khác nhau, nhóm đang dùng cách chia sẻ để ',
+                    { answer: 'cập nhật độc lập' },
+                    '. Nếu cả nhóm cùng sửa đồng thời và mở chat trao đổi ngay lập tức, đó là chia sẻ để ',
+                    { answer: 'cộng tác theo thời gian thực' },
+                    '.'
+                ],
+                distractors: [
+                    { text: 'xem độc lập', icon: '👁️' },
+                    { text: 'in ấn thủ công', icon: '🖨️' }
+                ],
+                iconsMap: {
+                    'cập nhật độc lập': '🕒',
+                    'cộng tác theo thời gian thực': '⚡',
+                    'xem độc lập': '👁️',
+                    'in ấn thủ công': '🖨️'
+                },
+                explanation: 'Phân biệt rõ: Cập nhật độc lập (mỗi người sửa vào lúc rảnh khác nhau) và Cộng tác theo thời gian thực (cùng sửa đồng thời và trao đổi tức thì).'
+            },
+            {
+                id: 'q10',
+                type: 'fill',
+                badge: 'Dạng 2: Kéo thả / Bấm chọn từ vào ô trống',
+                icon: '✨',
+                question: 'Hoàn thành nhận xét về lợi ích khi trình bày thông tin bằng SĐTD có đính kèm tệp:',
+                segments: [
+                    'Việc đính kèm tệp giúp sơ đồ tư duy giữ được sự ',
+                    { answer: 'cô đọng' },
+                    ' trên một trang duy nhất, tránh nhồi nhét quá nhiều chữ gây rối mắt, đồng thời vẫn cung cấp đầy đủ ',
+                    { answer: 'dữ liệu chi tiết' },
+                    ' khi người xem nháy chuột mở rộng.'
+                ],
+                distractors: [
+                    { text: 'rời rạc', icon: ' scattered' },
+                    { text: 'mất kết nối', icon: '📵' }
+                ],
+                iconsMap: {
+                    'cô đọng': '🎯',
+                    'dữ liệu chi tiết': '📑',
+                    'rời rạc': '🧩',
+                    'mất kết nối': '📵'
+                },
+                explanation: 'SĐTD phát huy sức mạnh nhờ sự cô đọng, tổng quan trên 1 trang nhưng không thiếu thông tin nhờ các tệp dữ liệu chi tiết được đính kèm bên trong.'
+            },
+
+            // === DẠNG 3: NỐI CỘT A VỚI CỘT B BẰNG ĐƯỜNG NỐI TRỰC QUAN (Câu 11 - 13) ===
+            {
+                id: 'q11',
+                type: 'match',
+                badge: 'Dạng 3: Nối cột A với cột B bằng đường nối trực quan',
+                icon: '🔌',
+                question: 'Nối mỗi hình thức sử dụng SĐTD / bài trình chiếu ở Cột A với đặc điểm phù hợp ở Cột B:',
+                pairs: [
+                    { id: 'p1', left: '🎤 Trình bày trực tiếp', right: 'Thuyết trình tại chỗ, trao đổi và giải đáp thắc mắc ngay' },
+                    { id: 'p2', left: '👁️ Chia sẻ để xem độc lập', right: 'Gửi liên kết cho thành viên xem qua, không chỉnh sửa' },
+                    { id: 'p3', left: '🕒 Chia sẻ để cập nhật độc lập', right: 'Mỗi thành viên tự chỉnh sửa vào thời gian rảnh phù hợp' },
+                    { id: 'p4', left: '⚡ Cộng tác theo thời gian thực', right: 'Cùng sửa đồng thời trực tuyến và hội thoại trao đổi ngay' }
+                ],
+                explanation: 'Nắm vững 4 cách sử dụng SĐTD và bài trình chiếu giúp nhóm lựa chọn phương thức làm việc phù hợp với từng giai đoạn của dự án.'
+            },
+            {
+                id: 'q12',
+                type: 'match',
+                badge: 'Dạng 3: Nối cột A với cột B bằng đường nối trực quan',
+                icon: '📈',
+                question: 'Nối loại thông tin cần trình bày ở Cột A với công cụ trực quan hợp lý nhất ở Cột B:',
+                pairs: [
+                    { id: 'p1', left: '⏳ Các mốc phát minh máy tính qua các thế kỷ', right: 'Sơ đồ dòng thời gian (Timeline)' },
+                    { id: 'p2', left: '🥧 Tỉ lệ phần trăm chi phí các hạng mục dự án', right: 'Biểu đồ tròn (Pie chart)' },
+                    { id: 'p3', left: '📈 Xu hướng tăng tốc độ xử lý của CPU qua các năm', right: 'Biểu đồ đường (Line chart)' },
+                    { id: 'p4', left: '🧠 Tổng hợp ý tưởng chính & các nhánh phân loại', right: 'Sơ đồ tư duy (Mind map)' }
+                ],
+                explanation: 'Chọn đúng công cụ trực quan giúp người xem nắm bắt bản chất dữ liệu chỉ trong vài giây.'
+            },
+            {
+                id: 'q13',
+                type: 'match',
+                badge: 'Dạng 3: Nối cột A với cột B bằng đường nối trực quan',
+                icon: '📎',
+                question: 'Nối tên tệp đính kèm trên nhánh SĐTD ở Cột A với loại dữ liệu tương ứng ở Cột B:',
+                pairs: [
+                    { id: 'p1', left: '📄 BaoCao_LichSuMayTinh.pdf', right: 'Tệp văn bản thuyết minh chi tiết' },
+                    { id: 'p2', left: '🖼️ SoDo_KienTruc_VonNeumann.png', right: 'Tệp hình ảnh minh họa trực quan' },
+                    { id: 'p3', left: '🎬 GioiThieu_TriTueNhanTao.mp4', right: 'Tệp video tư liệu sinh động' },
+                    { id: 'p4', left: '📊 BangPhanCong_KinhPhi.xlsx', right: 'Tệp trang tính thống kê số liệu' }
+                ],
+                explanation: 'Nhận biết đuôi tệp (.pdf/.docx là văn bản; .png/.jpg là hình ảnh; .mp4 là video; .xlsx là trang tính) giúp quản lý và đính kèm dữ liệu chính xác.'
+            },
+
+            // === DẠNG 4: XỬ LÝ TÌNH HUỐNG THỰC TẾ (Câu 14 - 17) ===
+            {
+                id: 'q14',
+                type: 'situation',
+                badge: 'Dạng 4: Xử lý tình huống thực tế',
+                icon: '🕵️',
+                scenario: 'Tình huống: Bạn Hùng thiết kế sơ đồ tư duy trên Canva để chuẩn bị thuyết trình trước lớp. Hùng chép toàn bộ 3 trang văn bản Word dán vào các nhánh của sơ đồ và chọn cỡ chữ 10pt màu vàng nhạt trên nền trắng.',
+                question: 'Theo em, sản phẩm của bạn Hùng mắc những lỗi nghiêm trọng nào và cần khắc phục ra sao?',
+                options: [
+                    { text: 'Sơ đồ quá nhiều chữ, cỡ chữ nhỏ và độ tương phản kém. Cần rút gọn thành từ khóa, tăng cỡ chữ, đổi màu tương phản cao và đính kèm tệp Word vào nhánh.', correct: true },
+                    { text: 'Sơ đồ của Hùng đã rất hoàn hảo, chỉ cần thêm nhiều hiệu ứng nhấp nháy liên tục là được.', correct: false },
+                    { text: 'Hùng nên xóa hết các nhánh và chỉ để lại một trang trắng tinh cho đỡ rối mắt.', correct: false },
+                    { text: 'Hùng chỉ cần đổi tên tệp thành "BaiThuyetTrinhHayNhat.canva" thì chữ sẽ tự động dễ đọc.', correct: false }
+                ],
+                explanation: 'SĐTD không được nhồi nhét văn bản dài; phần nội dung chi tiết cần được đính kèm dưới dạng tệp văn bản (.docx), còn trên SĐTD chỉ để từ khóa to, rõ, màu tương phản cao.'
+            },
+            {
+                id: 'q15',
+                type: 'situation',
+                badge: 'Dạng 4: Xử lý tình huống thực tế',
+                icon: '⏰',
+                scenario: 'Tình huống: Nhóm 4 bạn (Lan, Mai, Tuấn, Dũng) ở 4 khu phố khác nhau cần hoàn thiện gấp Sơ đồ tư duy dự án trong tối nay để sáng mai nộp cho cô giáo. Cả 4 bạn đều đang ngồi trước máy tính có kết nối Internet.',
+                question: 'Hình thức hợp tác nào sau đây giúp nhóm hoàn thành nhanh chóng và thống nhất nội dung hiệu quả nhất?',
+                options: [
+                    { text: 'Chia sẻ để cộng tác theo thời gian thực trên nền tảng trực tuyến (Canva/MindOnMap) kết hợp mở cuộc gọi nhóm để trao đổi tức thì.', correct: true },
+                    { text: 'Lan làm xong lưu vào USB, sáng mai đi xe đạp mang sang nhà Mai, rồi Mai mang sang nhà Tuấn.', correct: false },
+                    { text: 'Chia sẻ để xem độc lập (chỉ cho phép xem, khóa quyền chỉnh sửa của 3 bạn còn lại).', correct: false },
+                    { text: 'Mỗi bạn tự làm một sơ đồ riêng biệt rồi nộp cả 4 bản khác nhau cho cô giáo tự chọn.', correct: false }
+                ],
+                explanation: 'Khi cần hoàn thiện gấp và tất cả đều trực tuyến, "Chia sẻ để cộng tác theo thời gian thực" kèm kênh hội thoại là giải pháp tối ưu nhất.'
+            },
+            {
+                id: 'q16',
+                type: 'situation',
+                badge: 'Dạng 4: Xử lý tình huống thực tế',
+                icon: '🎥',
+                scenario: 'Tình huống: Trong bài thuyết trình về "Sự phát triển của Robot và Trí tuệ nhân tạo", nhóm bạn Linh muốn cho cả lớp thấy cảnh một chú robot hình người đang giữ thăng bằng và bước đi thực tế.',
+                question: 'Cách trình bày nào trên sơ đồ tư duy giúp minh họa sinh động và thuyết phục nhất?',
+                options: [
+                    { text: 'Đính kèm trực tiếp tệp video hoặc đường liên kết video minh họa cảnh robot hoạt động vào nhánh tương ứng trên SĐTD.', correct: true },
+                    { text: 'Viết một đoạn văn dài 500 chữ mô tả từng bước chân của robot bằng lời.', correct: false },
+                    { text: 'Vẽ một hình tròn màu xám và yêu cầu cả lớp tự tưởng tượng ra chú robot.', correct: false },
+                    { text: 'Chèn một bảng tính Excel chứa danh sách số điện thoại của các thành viên trong nhóm.', correct: false }
+                ],
+                explanation: 'Với những chuyển động hoặc quy trình thực tế, đính kèm video minh họa vào nhánh SĐTD mang lại hiệu quả trực quan và thuyết phục cao nhất.'
+            },
+            {
+                id: 'q17',
+                type: 'situation',
+                badge: 'Dạng 4: Xử lý tình huống thực tế',
+                icon: '📢',
+                scenario: 'Tình huống: Trước buổi họp nhóm chiều thứ Bảy, nhóm trưởng Nam muốn gửi khung sơ đồ tư duy dự kiến để các thành viên xem trước nội dung và chuẩn bị ý kiến đóng góp tại buổi họp (chưa sửa trực tiếp vào bản gốc).',
+                question: 'Bạn Nam nên chọn chế độ chia sẻ nào là phù hợp nhất?',
+                options: [
+                    { text: 'Chia sẻ liên kết với quyền "Chỉ xem" (Chia sẻ để xem độc lập) kèm các tệp tài liệu đính kèm.', correct: true },
+                    { text: 'Xóa bỏ sơ đồ tư duy để giữ bí mật đến phút chót.', correct: false },
+                    { text: 'Cấp quyền xóa toàn bộ tài khoản cho tất cả mọi người trên mạng Internet.', correct: false },
+                    { text: 'Gửi một tệp âm thanh trống không có tiếng nói gì.', correct: false }
+                ],
+                explanation: 'Khi muốn thành viên xem trước để nắm thông tin mà không làm thay đổi bản gốc trước cuộc họp, "Chia sẻ để xem độc lập" là lựa chọn chuẩn xác.'
+            },
+
+            // === DẠNG 5: TRẮC NGHIỆM ĐÚNG – SAI (Câu 18 - 20) ===
+            {
+                id: 'q18',
+                type: 'tf',
+                badge: 'Dạng 5: Trắc nghiệm Đúng – Sai (4 ý)',
+                icon: '⚖️',
+                question: 'Xét các phát biểu sau về việc sử dụng sơ đồ tư duy (SĐTD) và bài trình chiếu trong trao đổi, hợp tác. Chọn ĐÚNG hoặc SAI cho từng ý:',
+                statements: [
+                    { text: 'a) Có 4 cách sử dụng SĐTD và bài trình chiếu trong hợp tác: trình bày trực tiếp, chia sẻ để xem độc lập, chia sẻ để cập nhật độc lập và chia sẻ để cộng tác theo thời gian thực.', answer: true },
+                    { text: 'b) Khi chia sẻ để xem độc lập, ta nên dàn trải nội dung thành 10 trang SĐTD khác nhau để người xem phải lật nhiều lần.', answer: false },
+                    { text: 'c) Các công cụ trực tuyến như Canva, MindOnMap, Google Slides cho phép nhiều thành viên cùng cập nhật hoặc cộng tác theo thời gian thực.', answer: true },
+                    { text: 'd) Trình bày trực tiếp giúp người thuyết trình và người nghe trao đổi, làm rõ chi tiết và giải đáp thắc mắc ngay tại chỗ.', answer: true }
+                ],
+                explanation: 'Ý (b) SAI vì khi chia sẻ để xem độc lập, sản phẩm cần được gói gọn trong 1 trang SĐTD kèm các tệp đính kèm để người xem dễ nắm bắt tổng thể. Các ý (a), (c), (d) đều ĐÚNG.'
+            },
+            {
+                id: 'q19',
+                type: 'tf',
+                badge: 'Dạng 5: Trắc nghiệm Đúng – Sai (4 ý)',
+                icon: '🎨',
+                question: 'Đánh giá tính ĐÚNG hoặc SAI của các nhận định sau về nguyên tắc sử dụng công cụ trực quan:',
+                statements: [
+                    { text: 'a) Công cụ trực quan càng phức tạp, càng nhiều chữ và nhiều hiệu ứng xoay vòng thì càng chuyên nghiệp và dễ hiểu.', answer: false },
+                    { text: 'b) Cần lựa chọn công cụ minh họa phù hợp với loại dữ liệu (ví dụ: biểu đồ tròn cho tỉ lệ phần trăm, dòng thời gian cho tiến trình lịch sử).', answer: true },
+                    { text: 'c) Hình ảnh sử dụng trong bài trình bày phải sắc nét, bố cục cân đối và cỡ chữ đủ lớn để người ở xa nhìn rõ.', answer: true },
+                    { text: 'd) Màu sắc giữa chữ và nền cần có độ tương phản cao để nội dung nổi bật và không gây mỏi mắt người xem.', answer: true }
+                ],
+                explanation: 'Ý (a) SAI vì nguyên tắc của công cụ trực quan là phải đơn giản, rõ ràng, tránh rườm rà gây phân tán sự chú ý. Các ý (b), (c), (d) đều ĐÚNG.'
+            },
+            {
+                id: 'q20',
+                type: 'tf',
+                badge: 'Dạng 5: Trắc nghiệm Đúng – Sai (4 ý)',
+                icon: '📎',
+                question: 'Khi tìm hiểu về khả năng đính kèm dữ liệu vào sơ đồ tư duy, bạn Minh đưa ra 4 nhận xét dưới đây. Hãy xác định mỗi ý ĐÚNG hay SAI:',
+                statements: [
+                    { text: 'a) Có thể đính kèm cả tệp văn bản, hình ảnh, video và trang tính vào các nhánh của sơ đồ tư duy.', answer: true },
+                    { text: 'b) Việc đính kèm tệp khiến sơ đồ tư duy trở nên lộn xộn và mất đi tính tổng quan.', answer: false },
+                    { text: 'c) Đính kèm tệp giúp SĐTD giữ được bố cục cô đọng trên 1 trang nhưng vẫn cung cấp đầy đủ dữ liệu chi tiết khi cần.', answer: true },
+                    { text: 'd) Bảng dự trù kinh phí hoặc số liệu thống kê của nhóm nên lưu trong tệp trang tính (.xlsx) rồi đính kèm vào nhánh liên quan.', answer: true }
+                ],
+                explanation: 'Ý (b) SAI vì ngược lại, đính kèm tệp giúp "giấu" bớt phần chi tiết cồng kềnh vào liên kết, giữ cho sơ đồ tư duy luôn gọn gàng, cô đọng và tổng quan. Các ý (a), (c), (d) đều ĐÚNG.'
+            }
+        ];
+
+        // -----------------------------------------------------------------
+        // 5. LOGIC TRỘN ĐỀ, ĐẢO ĐÁP ÁN, TƯƠNG TÁC & HIỂN THỊ KẾT QUẢ TỨC THÌ
+        // -----------------------------------------------------------------
+        let activeQuestions = [];
+        let userAnswers = {};
+        let singleViewMode = false;
+        let currentSingleIndex = 0;
+
+        let selectedWordBankItem = null;
+        let selectedMatchLeft = null;
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function initQuiz(shuffleQuestions = false) {
+            userAnswers = {};
+            selectedWordBankItem = null;
+            selectedMatchLeft = null;
+            currentSingleIndex = 0;
+
+            let qList = JSON.parse(JSON.stringify(RAW_QUESTIONS));
+            if (shuffleQuestions) {
+                qList = shuffleArray(qList);
+            }
+
+            // Tự động đảo đáp án bên trong từng câu để học sinh không đoán mẹo theo vị trí
+            activeQuestions = qList.map(q => {
+                if (q.type === 'mcq' || q.type === 'situation') {
+                    q.shuffledOptions = shuffleArray(q.options);
+                } else if (q.type === 'fill') {
+                    const correctWords = q.segments
+                        .filter(s => typeof s === 'object')
+                        .map(s => ({ text: s.answer, icon: (q.iconsMap && q.iconsMap[s.answer]) || '🏷️' }));
+                    const distractorObjs = q.distractors.map(d =>
+                        typeof d === 'string'
+                            ? { text: d, icon: (q.iconsMap && q.iconsMap[d]) || '🏷️' }
+                            : d
+                    );
+                    q.wordBank = shuffleArray([...correctWords, ...distractorObjs]);
+                    q.slotValues = new Array(correctWords.length).fill(null);
+                } else if (q.type === 'match') {
+                    q.leftItems = shuffleArray(q.pairs.map(p => ({ id: p.id, text: p.left })));
+                    q.rightItems = shuffleArray(q.pairs.map(p => ({ id: p.id, text: p.right })));
+                    q.connections = [];
+                } else if (q.type === 'tf') {
+                    q.tfAnswers = new Array(q.statements.length).fill(null);
+                }
+                return q;
+            });
+
+            renderQuiz();
+            updateScoreBoard();
+        }
+
+        function updateScoreBoard() {
+            let score = 0;
+            let answered = 0;
+            activeQuestions.forEach(q => {
+                const res = userAnswers[q.id];
+                if (res && res.completed) {
+                    answered++;
+                    if (res.isCorrect) score++;
+                }
+            });
+            document.getElementById('quiz-score').textContent = score;
+            document.getElementById('quiz-answered-count').textContent = answered;
+            renderQuestionPills();
+        }
+
+        function toggleQuizViewMode() {
+            singleViewMode = !singleViewMode;
+            const btn = document.getElementById('btn-quiz-view');
+            const nav = document.getElementById('single-question-nav');
+            if (singleViewMode) {
+                btn.textContent = '📋 Xem tất cả 20 câu';
+                nav.classList.remove('hidden');
+            } else {
+                btn.textContent = '📺 Xem từng câu lớn trên TV';
+                nav.classList.add('hidden');
+            }
+            renderQuiz();
+        }
+
+        function navigateSingleQuestion(delta) {
+            currentSingleIndex = (currentSingleIndex + delta + activeQuestions.length) % activeQuestions.length;
+            renderQuiz();
+        }
+
+        function jumpToQuestion(idx) {
+            currentSingleIndex = idx;
+            renderQuiz();
+        }
+
+        function renderQuestionPills() {
+            const container = document.getElementById('question-pills');
+            if (!container) return;
+            container.innerHTML = activeQuestions.map((q, idx) => {
+                const res = userAnswers[q.id];
+                let cls = 'bg-slate-700 text-white hover:bg-slate-600';
+                if (res && res.completed) {
+                    cls = res.isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+                }
+                const ring = idx === currentSingleIndex ? 'ring-4 ring-amber-400 scale-110' : '';
+                return `<button onclick="jumpToQuestion(${idx})" class="w-11 h-11 rounded-xl font-black text-base transition ${cls} ${ring}">${idx + 1}</button>`;
+            }).join('');
+            document.getElementById('single-q-indicator').textContent = `Câu ${currentSingleIndex + 1} / ${activeQuestions.length}`;
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            const listToRender = singleViewMode
+                ? [{ q: activeQuestions[currentSingleIndex], index: currentSingleIndex }]
+                : activeQuestions.map((q, index) => ({ q, index }));
+
+            listToRender.forEach(({ q, index }) => {
+                const card = document.createElement('div');
+                card.id = `card-${q.id}`;
+                card.className = 'bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-slate-200 transition-all';
+
+                const res = userAnswers[q.id];
+                if (res && res.completed) {
+                    card.classList.remove('border-slate-200');
+                    card.classList.add(res.isCorrect ? 'border-emerald-500' : 'border-rose-500');
+                }
+
+                let html = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span class="bg-indigo-800 text-white font-black px-4 py-1.5 rounded-xl text-lg sm:text-xl shadow">CÂU ${index + 1}</span>
+                            <span class="bg-indigo-50 text-indigo-900 border border-indigo-200 font-extrabold px-3.5 py-1 rounded-xl text-sm sm:text-base">${q.badge}</span>
+                        </div>
+                        <span class="text-3xl">${q.icon}</span>
+                    </div>
+                `;
+
+                if (q.type === 'situation') {
+                    html += `
+                        <div class="mb-5 p-5 rounded-2xl bg-amber-50 border-l-8 border-amber-500 text-amber-950 font-semibold shadow-sm">
+                            ${q.scenario}
+                        </div>
+                    `;
+                }
+
+                html += `<h3 class="font-extrabold text-xl sm:text-2xl text-slate-900 mb-5">${q.question}</h3>`;
+
+                if (q.type === 'mcq' || q.type === 'situation') {
+                    html += renderMCQBody(q, res);
+                } else if (q.type === 'fill') {
+                    html += renderFillBody(q, res);
+                } else if (q.type === 'match') {
+                    html += renderMatchBody(q, res);
+                } else if (q.type === 'tf') {
+                    html += renderTFBody(q, res);
+                }
+
+                if (res && res.completed) {
+                    html += renderFeedbackBox(q, res);
+                }
+
+                card.innerHTML = html;
+                container.appendChild(card);
+            });
+
+            renderQuestionPills();
+            setTimeout(redrawAllMatchLines, 35);
+        }
+
+        // --- DẠNG 1 & 4: TRẮC NGHIỆM 4 CHỌN 1 / TÌNH HUỐNG ---
+        function renderMCQBody(q, res) {
+            const labels = ['A', 'B', 'C', 'D'];
+            return `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    ${q.shuffledOptions.map((opt, idx) => {
+                        let btnStyle = 'bg-slate-50 hover:bg-blue-50 border-slate-300 text-slate-900';
+                        let badgeStyle = 'bg-blue-800 text-white';
+
+                        if (res && res.completed) {
+                            if (opt.correct) {
+                                btnStyle = 'bg-emerald-100 border-emerald-600 text-emerald-950 ring-2 ring-emerald-500';
+                                badgeStyle = 'bg-emerald-600 text-white';
+                            } else if (res.selectedIndex === idx && !opt.correct) {
+                                btnStyle = 'bg-rose-100 border-rose-600 text-rose-950 ring-2 ring-rose-500';
+                                badgeStyle = 'bg-rose-600 text-white';
+                            } else {
+                                btnStyle = 'bg-slate-50 border-slate-200 opacity-60';
+                            }
+                        }
+
+                        return `
+                            <button onclick="handleSelectMCQ('${q.id}', ${idx})" ${res && res.completed ? 'disabled' : ''}
+                                class="text-left p-5 rounded-2xl border-2 transition flex items-start gap-4 shadow-sm active:scale-[0.99] ${btnStyle}">
+                                <span class="w-11 h-11 rounded-xl font-black flex items-center justify-center shrink-0 text-xl ${badgeStyle}">
+                                    ${labels[idx]}
+                                </span>
+                                <span class="font-semibold pt-1">${opt.text}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function handleSelectMCQ(qId, optIndex) {
+            const q = activeQuestions.find(item => item.id === qId);
+            if (!q || (userAnswers[qId] && userAnswers[qId].completed)) return;
+
+            const chosen = q.shuffledOptions[optIndex];
+            const isCorrect = !!chosen.correct;
+
+            userAnswers[qId] = {
+                completed: true,
+                isCorrect: isCorrect,
+                selectedIndex: optIndex
+            };
+
+            isCorrect ? AudioFeedback.playCorrect() : AudioFeedback.playWrong();
+            renderQuiz();
+            updateScoreBoard();
+        }
+
+        // --- DẠNG 2: KÉO THẢ / BẤM CHỌN TỪ CÓ ICON VÀO Ô TRỐNG (TỰ ĐỘNG CHẤM KHI ĐỦ Ô) ---
+        function renderFillBody(q, res) {
+            const completed = res && res.completed;
+            let slotCounter = 0;
+
+            const sentenceHtml = q.segments.map(seg => {
+                if (typeof seg === 'string') return `<span>${seg}</span>`;
+                const sIdx = slotCounter++;
+                const val = q.slotValues[sIdx];
+                let slotClass = 'border-blue-500 bg-blue-50 text-blue-900';
+                if (completed) {
+                    const isSlotRight = val === seg.answer;
+                    slotClass = isSlotRight
+                        ? 'border-emerald-600 bg-emerald-100 text-emerald-950'
+                        : 'border-rose-600 bg-rose-100 text-rose-950 line-through';
+                } else if (val) {
+                    slotClass = 'border-amber-500 bg-amber-100 text-amber-950';
+                }
+
+                const iconForVal = val && q.iconsMap && q.iconsMap[val] ? q.iconsMap[val] + ' ' : '';
+                const displayVal = val ? `${iconForVal}${val}` : `(${sIdx + 1}) Kéo / Bấm từ vào đây`;
+                const correctHint = (completed && val !== seg.answer)
+                    ? `<span class="ml-1.5 px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white text-base font-extrabold no-underline">✓ ${seg.answer}</span>`
+                    : '';
+
+                return `
+                    <span class="inline-flex items-center flex-wrap align-middle my-1">
+                        <button type="button"
+                            ondragover="event.preventDefault()"
+                            ondrop="handleDropWord(event, '${q.id}', ${sIdx})"
+                            onclick="handleSlotClick('${q.id}', ${sIdx})"
+                            ${completed ? 'disabled' : ''}
+                            class="px-4 py-2 mx-1 rounded-xl border-2 border-dashed font-extrabold transition min-w-[190px] text-center ${slotClass}">
+                            ${displayVal}
+                        </button>
+                        ${correctHint}
+                    </span>
+                `;
+            }).join('');
+
+            const usedWords = [...q.slotValues];
+            const bankHtml = q.wordBank.map((item, wIdx) => {
+                const usedPos = usedWords.indexOf(item.text);
+                let isUsed = false;
+                if (usedPos !== -1) {
+                    isUsed = true;
+                    usedWords[usedPos] = null;
+                }
+
+                const isSelected = selectedWordBankItem && selectedWordBankItem.qId === q.id && selectedWordBankItem.wIdx === wIdx;
+                let chipClass = 'bg-indigo-700 hover:bg-indigo-600 text-white shadow-md cursor-grab';
+                if (isUsed) {
+                    chipClass = 'bg-slate-200 text-slate-400 border border-slate-300 cursor-not-allowed';
+                } else if (isSelected) {
+                    chipClass = 'bg-amber-400 text-slate-950 ring-4 ring-amber-300 scale-105 font-black';
+                }
+
+                return `
+                    <button type="button"
+                        draggable="${!isUsed && !completed}"
+                        ondragstart="handleDragWord(event, '${q.id}', ${wIdx}, '${item.text.replace(/'/g, "\\'")}')"
+                        onclick="handleWordBankClick('${q.id}', ${wIdx}, '${item.text.replace(/'/g, "\\'")}')"
+                        ${isUsed || completed ? 'disabled' : ''}
+                        class="px-5 py-3 rounded-2xl font-extrabold text-lg sm:text-xl transition flex items-center gap-2 ${chipClass}">
+                        <span class="text-2xl">${item.icon}</span>
+                        <span>${item.text}</span>
+                    </button>
+                `;
+            }).join('');
+
+            return `
+                <div class="space-y-5">
+                    <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border-2 border-slate-200 leading-loose text-xl sm:text-2xl font-medium">
+                        ${sentenceHtml}
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-indigo-50/80 border-2 border-indigo-200">
+                        <p class="text-sm sm:text-base font-extrabold text-indigo-950 mb-3">
+                            👉 Kéo thẻ từ có biểu tượng thả vào ô trống (hoặc bấm chọn thẻ từ bên dưới rồi bấm vào ô trống — điền đủ ô sẽ tự động báo kết quả ngay):
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            ${bankHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleDragWord(ev, qId, wIdx, word) {
+            ev.dataTransfer.setData('text/plain', JSON.stringify({ qId, wIdx, word }));
+        }
+
+        function handleDropWord(ev, qId, slotIdx) {
+            ev.preventDefault();
+            try {
+                const data = JSON.parse(ev.dataTransfer.getData('text/plain'));
+                if (data.qId !== qId) return;
+                const q = activeQuestions.find(item => item.id === qId);
+                q.slotValues[slotIdx] = data.word;
+                selectedWordBankItem = null;
+                evaluateFillIfComplete(q);
+                renderQuiz();
+            } catch (e) {}
+        }
+
+        function handleWordBankClick(qId, wIdx, word) {
+            if (selectedWordBankItem && selectedWordBankItem.qId === qId && selectedWordBankItem.wIdx === wIdx) {
+                selectedWordBankItem = null;
+            } else {
+                selectedWordBankItem = { qId, wIdx, word };
+            }
+            renderQuiz();
+        }
+
+        function handleSlotClick(qId, slotIdx) {
+            const q = activeQuestions.find(item => item.id === qId);
+            if (!q || (userAnswers[qId] && userAnswers[qId].completed)) return;
+
+            if (selectedWordBankItem && selectedWordBankItem.qId === qId) {
+                q.slotValues[slotIdx] = selectedWordBankItem.word;
+                selectedWordBankItem = null;
+                evaluateFillIfComplete(q);
+            } else if (q.slotValues[slotIdx] !== null) {
+                q.slotValues[slotIdx] = null;
+            }
+            renderQuiz();
+        }
+
+        function evaluateFillIfComplete(q) {
+            if (q.slotValues.every(v => v !== null)) {
+                const expected = q.segments.filter(s => typeof s === 'object').map(s => s.answer);
+                const isCorrect = expected.every((ans, i) => q.slotValues[i] === ans);
+                userAnswers[q.id] = {
+                    completed: true,
+                    isCorrect: isCorrect
+                };
+                isCorrect ? AudioFeedback.playCorrect() : AudioFeedback.playWrong();
+                updateScoreBoard();
+            }
+        }
+
+        // --- DẠNG 3: NỐI CỘT A VỚI CỘT B BẰNG ĐƯỜNG NỐI SVG (TỰ ĐỘNG CHẤM KHI NỐI ĐỦ) ---
+        function renderMatchBody(q, res) {
+            const completed = res && res.completed;
+            const connectedLeftIds = q.connections.map(c => c.leftId);
+
+            return `
+                <div class="space-y-4">
+                    <p class="text-base font-extrabold text-indigo-950 bg-indigo-50 px-4 py-2.5 rounded-xl border border-indigo-200">
+                        💡 Bấm chọn 1 thẻ ở <strong>Cột A (trái)</strong>, sau đó bấm chọn thẻ tương ứng ở <strong>Cột B (phải)</strong> để nối dây (nối đủ 4 cặp sẽ tự động chấm điểm và hiện kết quả ngay):
+                    </p>
+
+                    <div id="match-area-${q.id}" class="relative grid grid-cols-1 md:grid-cols-12 gap-4 items-center py-2">
+                        <!-- CỘT A -->
+                        <div class="md:col-span-5 space-y-3 z-10">
+                            <div class="text-center font-black text-blue-950 bg-blue-100 py-2 rounded-xl border border-blue-300">CỘT A</div>
+                            ${q.leftItems.map(item => {
+                                const isSel = selectedMatchLeft && selectedMatchLeft.qId === q.id && selectedMatchLeft.leftId === item.id;
+                                const isConn = connectedLeftIds.includes(item.id);
+                                let cls = 'bg-white border-slate-300 hover:border-blue-500';
+                                if (isSel) cls = 'bg-amber-200 border-amber-500 ring-4 ring-amber-300';
+                                else if (isConn) cls = 'bg-blue-50 border-blue-500';
+
+                                return `
+                                    <button type="button" id="match-left-${q.id}-${item.id}"
+                                        onclick="handleMatchLeftClick('${q.id}', '${item.id}')"
+                                        ${completed ? 'disabled' : ''}
+                                        class="w-full text-left p-4 sm:p-5 rounded-2xl border-2 font-extrabold transition shadow-sm flex items-center justify-between gap-2 ${cls}">
+                                        <span>${item.text}</span>
+                                        <span class="w-4 h-4 rounded-full bg-blue-600 shrink-0"></span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <!-- VÙNG VẼ ĐƯỜNG NỐI SVG GIỮA 2 CỘT -->
+                        <div class="hidden md:block md:col-span-2 h-full relative"></div>
+                        <svg id="svg-match-${q.id}" class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+
+                        <!-- CỘT B -->
+                        <div class="md:col-span-5 space-y-3 z-10">
+                            <div class="text-center font-black text-emerald-950 bg-emerald-100 py-2 rounded-xl border border-emerald-300">CỘT B</div>
+                            ${q.rightItems.map(item => {
+                                const conn = q.connections.find(c => c.rightId === item.id);
+                                let cls = 'bg-white border-slate-300 hover:border-emerald-500';
+                                let statusBadge = '';
+
+                                if (completed && conn) {
+                                    const ok = conn.leftId === item.id;
+                                    cls = ok ? 'bg-emerald-100 border-emerald-600 text-emerald-950' : 'bg-rose-100 border-rose-600 text-rose-950';
+                                    statusBadge = ok ? '<span class="text-emerald-700 font-black text-xl">✔</span>' : '<span class="text-rose-700 font-black text-xl">✘</span>';
+                                } else if (conn) {
+                                    cls = 'bg-indigo-50 border-indigo-500';
+                                }
+
+                                return `
+                                    <button type="button" id="match-right-${q.id}-${item.id}"
+                                        onclick="handleMatchRightClick('${q.id}', '${item.id}')"
+                                        ${completed ? 'disabled' : ''}
+                                        class="w-full text-left p-4 sm:p-5 rounded-2xl border-2 font-semibold transition shadow-sm flex items-center gap-3 ${cls}">
+                                        <span class="w-4 h-4 rounded-full bg-emerald-600 shrink-0"></span>
+                                        <span class="flex-1">${item.text}</span>
+                                        ${statusBadge}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Thẻ tóm tắt cặp đã nối -->
+                    <div class="flex flex-wrap gap-2">
+                        ${q.connections.map(c => {
+                            const lObj = q.leftItems.find(x => x.id === c.leftId);
+                            const rObj = q.rightItems.find(x => x.id === c.rightId);
+                            let tagCls = 'bg-indigo-100 text-indigo-950 border-indigo-300';
+                            if (completed) {
+                                tagCls = (c.leftId === c.rightId)
+                                    ? 'bg-emerald-100 text-emerald-950 border-emerald-500'
+                                    : 'bg-rose-100 text-rose-950 border-rose-500';
+                            }
+                            return `<span class="px-3 py-1.5 rounded-xl border text-sm sm:text-base font-bold ${tagCls}">${lObj.text} ➔ ${rObj.text}</span>`;
+                        }).join('')}
+                    </div>
+
+                    ${!completed && q.connections.length > 0 ? `
+                        <div>
+                            <button onclick="resetMatchConnections('${q.id}')" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 font-bold text-slate-800 text-base">
+                                ↺ Xóa đường nối làm lại
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function handleMatchLeftClick(qId, leftId) {
+            selectedMatchLeft = { qId, leftId };
+            renderQuiz();
+        }
+
+        function handleMatchRightClick(qId, rightId) {
+            if (!selectedMatchLeft || selectedMatchLeft.qId !== qId) return;
+            const q = activeQuestions.find(item => item.id === qId);
+            if (!q) return;
+
+            const leftId = selectedMatchLeft.leftId;
+            q.connections = q.connections.filter(c => c.leftId !== leftId && c.rightId !== rightId);
+            q.connections.push({ leftId, rightId });
+            selectedMatchLeft = null;
+
+            // Nối đủ số cặp thì tự động chấm điểm và hiện kết quả ngay lập tức
+            if (q.connections.length === q.pairs.length) {
+                const allRight = q.connections.every(c => c.leftId === c.rightId);
+                userAnswers[qId] = {
+                    completed: true,
+                    isCorrect: allRight
+                };
+                allRight ? AudioFeedback.playCorrect() : AudioFeedback.playWrong();
+                updateScoreBoard();
+            }
+            renderQuiz();
+        }
+
+        function resetMatchConnections(qId) {
+            const q = activeQuestions.find(item => item.id === qId);
+            if (!q) return;
+            q.connections = [];
+            selectedMatchLeft = null;
+            renderQuiz();
+        }
+
+        function redrawAllMatchLines() {
+            activeQuestions.forEach(q => {
+                if (q.type !== 'match') return;
+                const svg = document.getElementById(`svg-match-${q.id}`);
+                const area = document.getElementById(`match-area-${q.id}`);
+                if (!svg || !area || area.offsetParent === null) return;
+
+                const areaRect = area.getBoundingClientRect();
+                const completed = userAnswers[q.id] && userAnswers[q.id].completed;
+                const palette = ['#4f46e5', '#0284c7', '#d97706', '#7c3aed'];
+                let pathsHtml = '';
+
+                q.connections.forEach((conn, idx) => {
+                    const leftEl = document.getElementById(`match-left-${q.id}-${conn.leftId}`);
+                    const rightEl = document.getElementById(`match-right-${q.id}-${conn.rightId}`);
+                    if (!leftEl || !rightEl) return;
+
+                    const lRect = leftEl.getBoundingClientRect();
+                    const rRect = rightEl.getBoundingClientRect();
+
+                    const x1 = lRect.right - areaRect.left - 8;
+                    const y1 = lRect.top + lRect.height / 2 - areaRect.top;
+                    const x2 = rRect.left - areaRect.left + 8;
+                    const y2 = rRect.top + rRect.height / 2 - areaRect.top;
+
+                    const cx1 = x1 + (x2 - x1) * 0.45;
+                    const cx2 = x2 - (x2 - x1) * 0.45;
+
+                    let strokeColor = palette[idx % palette.length];
+                    if (completed) {
+                        strokeColor = (conn.leftId === conn.rightId) ? '#059669' : '#e11d48';
+                    }
+
+                    pathsHtml += `
+                        <path d="M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}"
+                              fill="none" stroke="${strokeColor}" stroke-width="6" stroke-linecap="round" />
+                        <circle cx="${x1}" cy="${y1}" r="7" fill="${strokeColor}" />
+                        <circle cx="${x2}" cy="${y2}" r="7" fill="${strokeColor}" />
+                    `;
+                });
+
+                svg.innerHTML = pathsHtml;
+            });
+        }
+
+        window.addEventListener('resize', redrawAllMatchLines);
+
+        // --- DẠNG 5: TRẮC NGHIỆM ĐÚNG - SAI (BẤM XONG Ý NÀO HIỆN NGAY KẾT QUẢ Ý ĐÓ) ---
+        function renderTFBody(q, res) {
+            return `
+                <div class="space-y-3.5">
+                    ${q.statements.map((st, idx) => {
+                        const chosen = q.tfAnswers[idx];
+                        const isAnswered = chosen !== null;
+                        const ok = chosen === st.answer;
+
+                        let rowBg = 'bg-slate-50 border-slate-200';
+                        let resultBadge = '';
+
+                        if (isAnswered) {
+                            rowBg = ok ? 'bg-emerald-50 border-emerald-500' : 'bg-rose-50 border-rose-500';
+                            resultBadge = ok
+                                ? `<span class="px-3.5 py-1 rounded-xl bg-emerald-600 text-white font-black text-sm sm:text-base">✔ ĐÚNG RỒI</span>`
+                                : `<span class="px-3.5 py-1 rounded-xl bg-rose-600 text-white font-black text-sm sm:text-base">✘ SAI (Đáp án: ${st.answer ? 'ĐÚNG' : 'SAI'})</span>`;
+                        }
+
+                        const trueBtnCls = chosen === true
+                            ? (st.answer === true ? 'bg-emerald-600 text-white ring-2 ring-emerald-400' : 'bg-rose-600 text-white ring-2 ring-rose-400')
+                            : 'bg-white text-slate-800 border-2 border-slate-300 hover:bg-blue-50';
+
+                        const falseBtnCls = chosen === false
+                            ? (st.answer === false ? 'bg-emerald-600 text-white ring-2 ring-emerald-400' : 'bg-rose-600 text-white ring-2 ring-rose-400')
+                            : 'bg-white text-slate-800 border-2 border-slate-300 hover:bg-amber-50';
+
+                        return `
+                            <div class="p-4 sm:p-5 rounded-2xl border-2 flex flex-col lg:flex-row lg:items-center justify-between gap-3 transition ${rowBg}">
+                                <div class="font-semibold text-slate-900 flex-1">${st.text}</div>
+                                <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
+                                    ${resultBadge}
+                                    <button type="button" onclick="handleTFSelect('${q.id}', ${idx}, true)" ${isAnswered ? 'disabled' : ''}
+                                        class="px-6 py-2.5 rounded-xl font-black text-base sm:text-lg transition ${trueBtnCls}">
+                                        ĐÚNG
+                                    </button>
+                                    <button type="button" onclick="handleTFSelect('${q.id}', ${idx}, false)" ${isAnswered ? 'disabled' : ''}
+                                        class="px-6 py-2.5 rounded-xl font-black text-base sm:text-lg transition ${falseBtnCls}">
+                                        SAI
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function handleTFSelect(qId, idx, val) {
+            const q = activeQuestions.find(item => item.id === qId);
+            if (!q || q.tfAnswers[idx] !== null) return;
+
+            q.tfAnswers[idx] = val;
+            const isItemCorrect = (val === q.statements[idx].answer);
+            isItemCorrect ? AudioFeedback.playCorrect() : AudioFeedback.playWrong();
+
+            // Khi chọn đủ cả 4 ý thì tổng kết điểm của câu
+            if (q.tfAnswers.every(v => v !== null)) {
+                const allCorrect = q.statements.every((st, i) => q.tfAnswers[i] === st.answer);
+                userAnswers[qId] = {
+                    completed: true,
+                    isCorrect: allCorrect
+                };
+                updateScoreBoard();
+            }
+            renderQuiz();
+        }
+
+        // --- KHUNG PHẢN HỒI ĐÚNG / SAI & GIẢI THÍCH TỨC THÌ ---
+        function renderFeedbackBox(q, res) {
+            if (res.isCorrect) {
+                return `
+                    <div class="mt-5 p-5 sm:p-6 rounded-2xl bg-emerald-600 text-white shadow-lg animate-pop">
+                        <div class="font-black text-xl sm:text-2xl flex items-center gap-2 mb-1">
+                            <span>🎉 CHÍNH XÁC! CHÚC MỪNG EM!</span>
+                        </div>
+                        <p class="text-emerald-50 font-medium"><strong>Giải thích:</strong> ${q.explanation}</p>
+                    </div>
+                `;
+            } else {
+                return `
+                    <div class="mt-5 p-5 sm:p-6 rounded-2xl bg-rose-600 text-white shadow-lg animate-pop">
+                        <div class="font-black text-xl sm:text-2xl flex items-center gap-2 mb-1">
+                            <span>❌ CHƯA CHÍNH XÁC! XEM GIẢI THÍCH BÊN DƯỚI NHÉ:</span>
+                        </div>
+                        <p class="text-rose-50 font-medium"><strong>Giải thích chi tiết:</strong> ${q.explanation}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Khởi chạy lần đầu
+        window.addEventListener('DOMContentLoaded', () => {
+            initQuiz(false);
+        });
+    </script>
+</body>
+</html>

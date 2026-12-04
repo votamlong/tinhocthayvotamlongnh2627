@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiết 14: Các phương pháp chọn vùng ảnh - 2 | Tin học 9 (Photoshop)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro for crisp Vietnamese typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        psDark: '#1e1e2e',
+                        psPanel: '#252538',
+                        psBlue: '#31a8ff',
+                        psBlueDark: '#001e36',
+                        boardGreen: '#0f2e22',
+                        boardBorder: '#8b5a2b'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Dynamic Font Scaling for TV Projection */
+        :root {
+            --base-scale: 1;
+        }
+
+        .scalable-content {
+            font-size: calc(1.05rem * var(--base-scale));
+            line-height: 1.7;
+        }
+        .scalable-content h2 {
+            font-size: calc(1.65rem * var(--base-scale));
+            line-height: 1.35;
+        }
+        .scalable-content h3 {
+            font-size: calc(1.3rem * var(--base-scale));
+            line-height: 1.4;
+        }
+        .scalable-content .sub-text {
+            font-size: calc(0.95rem * var(--base-scale));
+        }
+
+        /* TV Board Mode (Chế độ Bảng To Tivi) */
+        body.tv-board-mode {
+            background-color: #0b241b !important;
+            color: #ffffff !important;
+        }
+        body.tv-board-mode .non-board-detail {
+            display: none !important;
+        }
+        body.tv-board-mode .board-card {
+            background-color: #113327 !important;
+            border: 3px solid #34d399 !important;
+            color: #f8fafc !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+        }
+        body.tv-board-mode .board-highlight {
+            color: #fde047 !important; /* Chalk yellow */
+        }
+        body.tv-board-mode .board-accent {
+            color: #67e8f9 !important; /* Chalk cyan */
+        }
+        body.tv-board-mode .board-text {
+            color: #ffffff !important;
+        }
+        body.tv-board-mode .board-subbox {
+            background-color: #091d16 !important;
+            border-color: #2dd4bf !important;
+            color: #f1f5f9 !important;
+        }
+
+        /* Drag & Drop Styles */
+        .drag-chip {
+            user-select: none;
+            cursor: grab;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .drag-chip:active {
+            cursor: grabbing;
+            transform: scale(0.96);
+        }
+        .drag-chip.selected-chip {
+            ring: 4px;
+            box-shadow: 0 0 0 4px #f59e0b;
+            transform: translateY(-2px);
+        }
+        .drop-zone {
+            min-width: 170px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            transition: all 0.2s ease;
+        }
+        .drop-zone.drag-over {
+            background-color: #dbeafe !important;
+            border-color: #2563eb !important;
+            transform: scale(1.04);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-pop {
+            animation: popIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- TOP HEADER & NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 bg-psBlueDark text-white shadow-xl border-b-4 border-psBlue">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Lesson Title Badge -->
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-psBlue text-psBlueDark font-extrabold text-2xl flex items-center justify-center shadow-inner border-2 border-white/30 shrink-0">
+                    Ps
+                </div>
+                <div>
+                    <div class="text-xs sm:text-sm uppercase tracking-wider text-sky-300 font-semibold">
+                        Tin học Quốc tế 9 • Adobe Photoshop
+                    </div>
+                    <h1 class="text-lg sm:text-2xl font-extrabold leading-tight text-white">
+                        Tiết 14: Các phương pháp chọn vùng ảnh (Phần 2)
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Main 3 Tabs -->
+            <nav class="flex flex-wrap items-center gap-2 bg-slate-900/70 p-1.5 rounded-2xl border border-white/15">
+                <button onclick="switchTab('theory')" id="tab-btn-theory"
+                    class="tab-btn px-4 py-2.5 rounded-xl font-bold text-base sm:text-lg flex items-center gap-2 transition-all bg-psBlue text-psBlueDark shadow-md">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>1. Lý thuyết & Ghi bài</span>
+                </button>
+                <button onclick="switchTab('practice')" id="tab-btn-practice"
+                    class="tab-btn px-4 py-2.5 rounded-xl font-bold text-base sm:text-lg flex items-center gap-2 transition-all text-slate-200 hover:bg-white/10">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <span>2. Bài tập Thực hành</span>
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-btn-quiz"
+                    class="tab-btn px-4 py-2.5 rounded-xl font-bold text-base sm:text-lg flex items-center gap-2 transition-all text-slate-200 hover:bg-white/10">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>3. Trò chơi 20 Câu hỏi</span>
+                </button>
+            </nav>
+
+            <!-- TV Display & Font Controls -->
+            <div class="flex items-center gap-2">
+                <div class="flex items-center bg-slate-800 rounded-xl p-1 border border-slate-600" title="Thay đổi kích thước chữ trên Tivi">
+                    <button onclick="changeFontSize(-0.1)" class="px-3 py-1.5 hover:bg-slate-700 rounded-lg font-bold text-base sm:text-lg text-sky-300" aria-label="Giảm cỡ chữ">
+                        A-
+                    </button>
+                    <span id="font-scale-label" class="px-2 text-xs font-bold text-slate-300">100%</span>
+                    <button onclick="changeFontSize(0.1)" class="px-3 py-1.5 hover:bg-slate-700 rounded-lg font-bold text-base sm:text-lg text-sky-300" aria-label="Tăng cỡ chữ">
+                        A+
+                    </button>
+                </div>
+
+                <button onclick="toggleSound()" id="sound-toggle-btn"
+                    class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 transition" title="Bật/Tắt âm thanh hiệu ứng">
+                    <i class="fa-solid fa-volume-high text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 scalable-content">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: LÝ THUYẾT & GHI BÀI                                -->
+        <!-- ========================================================= -->
+        <section id="section-theory" class="space-y-6">
+            <!-- TV Board Mode Control Banner -->
+            <div class="board-card bg-white rounded-2xl p-4 sm:p-5 shadow-md border-2 border-sky-200 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl shadow">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </span>
+                    <div>
+                        <div class="font-bold text-slate-800 board-highlight">Chế độ Trình chiếu Bảng Viết (TV Board Mode)</div>
+                        <p class="sub-text text-slate-500 board-text">Phóng to chữ cực đại, chuyển nền bảng xanh chống lóa và lọc ý chính để học sinh cuối lớp dễ chép bài.</p>
+                    </div>
+                </div>
+                <button onclick="toggleBoardMode()" id="btn-board-mode"
+                    class="px-5 py-3 rounded-xl font-extrabold text-base sm:text-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg flex items-center gap-2.5 transition transform active:scale-95">
+                    <i class="fa-solid fa-tv"></i>
+                    <span id="board-mode-text">BẬT CHẾ ĐỘ BẢNG TO TIVI</span>
+                </button>
+            </div>
+
+            <!-- Lesson Objective -->
+            <div class="board-card bg-gradient-to-r from-sky-600 to-blue-700 text-white rounded-2xl p-5 sm:p-6 shadow-lg">
+                <div class="flex items-center gap-3 mb-2">
+                    <i class="fa-solid fa-bullseye text-2xl text-amber-300"></i>
+                    <h2 class="font-extrabold uppercase tracking-wide board-highlight">Mục tiêu bài học</h2>
+                </div>
+                <p class="font-medium text-sky-50 board-text">
+                    • Hiểu nguyên lý và sử dụng thành thạo nhóm công cụ chọn vùng ảnh theo màu sắc (<strong class="text-amber-300">Quick Selection Tool</strong>, <strong class="text-amber-300">Magic Wand Tool</strong>).<br>
+                    • Vận dụng linh hoạt 4 chế độ liên kết vùng chọn (<strong class="text-amber-300">New, Add, Subtract, Intersect</strong>) để tinh chỉnh vùng chọn phức tạp như tóc, quần áo.
+                </p>
+            </div>
+
+            <!-- PHẦN 1: CÁC CÔNG CỤ LỰA CHỌN THEO MÀU (PHÍM TẮT W) -->
+            <div class="board-card bg-white rounded-2xl p-5 sm:p-7 shadow-md border border-slate-200 space-y-6">
+                <div class="border-b-2 border-sky-100 pb-3 flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="font-extrabold text-blue-800 board-highlight flex items-center gap-3">
+                        <span class="px-3 py-1 bg-blue-600 text-white rounded-lg">1</span>
+                        Các công cụ lựa chọn theo màu (Phím tắt: <kbd class="px-2.5 py-0.5 bg-amber-100 text-amber-900 border border-amber-400 rounded-md font-mono">W</kbd>)
+                    </h2>
+                    <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-bold sub-text">
+                        Gồm 3 công cụ chung nhóm (Nhấn Shift + W để chuyển đổi)
+                    </span>
+                </div>
+
+                <!-- 3 Tools Overview Strip -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 non-board-detail">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-object-ungroup"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-800">Object Selection Tool</div>
+                            <div class="text-sm text-slate-500">Tự động nhận diện vật thể bằng AI khi khoanh vùng.</div>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-blue-50 border-2 border-blue-400 flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-paintbrush"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-blue-900">Quick Selection Tool ★</div>
+                            <div class="text-sm text-blue-700">Chọn nhanh bằng cách tô cọ theo độ tương phản màu.</div>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-purple-50 border-2 border-purple-400 flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-purple-600 text-white flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-purple-900">Magic Wand Tool ★</div>
+                            <div class="text-sm text-purple-700">Đũa thần chọn vùng đồng màu chỉ với 1 cú nhấp chuột.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.1 QUICK SELECTION TOOL -->
+                <div class="board-subbox bg-blue-50/70 rounded-2xl p-5 border-2 border-blue-200 space-y-4">
+                    <h3 class="font-extrabold text-blue-900 board-accent flex items-center gap-2.5">
+                        <i class="fa-solid fa-paintbrush text-blue-600"></i>
+                        1.1. Công cụ Quick Selection Tool (Chọn nhanh)
+                    </h3>
+                    <ul class="space-y-2.5 list-disc pl-6 board-text">
+                        <li>
+                            <strong class="text-blue-900 board-highlight">Nguyên lý hoạt động:</strong> Tạo vùng chọn bằng cách <strong>nhấn giữ và rê (tô) chuột</strong> lên đối tượng cần chọn với đầu cọ hình tròn. Photoshop sẽ tự động dò tìm và bám sát đường biên (cạnh) dựa trên sự tương phản màu sắc.
+                        </li>
+                        <li>
+                            <strong class="text-blue-900 board-highlight">Các tùy chọn quan trọng trên thanh Options:</strong>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-2">
+                                <div class="bg-white board-card p-3.5 rounded-xl border border-blue-200">
+                                    <div class="font-bold text-blue-800 board-accent">① Brush tip size (Cỡ đầu cọ)</div>
+                                    <p class="sub-text mt-1">Điều chỉnh kích thước nét cọ lớn/nhỏ phù hợp chi tiết. Phím tắt nhanh: <kbd class="px-1.5 py-0.5 bg-slate-200 text-slate-900 rounded font-mono">[</kbd> (nhỏ lại) và <kbd class="px-1.5 py-0.5 bg-slate-200 text-slate-900 rounded font-mono">]</kbd> (to lên).</p>
+                                </div>
+                                <div class="bg-white board-card p-3.5 rounded-xl border border-blue-200">
+                                    <div class="font-bold text-blue-800 board-accent">② Sample All Layers</div>
+                                    <p class="sub-text mt-1">Lấy mẫu tất cả các lớp: Cho phép công cụ nhận diện màu dựa trên <strong>tất cả các layer đang hiển thị</strong> thay vì chỉ tính riêng layer hiện tại.</p>
+                                </div>
+                                <div class="bg-white board-card p-3.5 rounded-xl border border-blue-200">
+                                    <div class="font-bold text-blue-800 board-accent">③ Enhance Edge</div>
+                                    <p class="sub-text mt-1">Cải thiện viền vùng chọn: Tự động làm mượt và tinh chỉnh đường biên ôm sát các chi tiết mảnh (như sợi tóc, lông thú).</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                    <!-- Real World Example -->
+                    <div class="non-board-detail bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl flex items-start gap-3">
+                        <i class="fa-solid fa-lightbulb text-amber-500 text-2xl mt-0.5"></i>
+                        <div>
+                            <span class="font-bold text-amber-900">Ví dụ thực tế:</span> Bạn có một bức ảnh chân dung bạn nữ mặc áo đỏ đứng trước tường trắng. Chỉ cần chọn <em>Quick Selection Tool</em>, chỉnh đầu cọ vừa phải rồi quét nhẹ lên chiếc áo đỏ hoặc mái tóc, vùng chọn sẽ lập tức ôm trọn toàn bộ chiếc áo mà không cần vẽ tay thủ công!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.2 MAGIC WAND TOOL -->
+                <div class="board-subbox bg-purple-50/70 rounded-2xl p-5 border-2 border-purple-200 space-y-4">
+                    <h3 class="font-extrabold text-purple-900 board-accent flex items-center gap-2.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-purple-600"></i>
+                        1.2. Công cụ Magic Wand Tool (Đũa thần)
+                    </h3>
+                    <ul class="space-y-2.5 list-disc pl-6 board-text">
+                        <li>
+                            <strong class="text-purple-900 board-highlight">Nguyên lý hoạt động:</strong> Chọn các điểm ảnh có màu sắc tương đồng nhau <strong>chỉ bằng một cú nhấp chuột (Click)</strong> mà không cần rê chuột theo đường viền. Rất hiệu quả với các vùng nền đồng nhất hoặc ít biến đổi sắc độ.
+                        </li>
+                        <li>
+                            <strong class="text-purple-900 board-highlight">Các tùy chọn quan trọng trên thanh Options:</strong>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
+                                <div class="bg-white board-card p-3.5 rounded-xl border border-purple-200">
+                                    <div class="font-bold text-purple-800 board-accent">① Tolerance (Dung sai màu: 0 – 255)</div>
+                                    <p class="sub-text mt-1">Quy định độ chênh lệch màu sắc được phép chọn. Giá trị <strong>càng nhỏ</strong> thì chỉ chọn các màu gần giống hệt điểm nhấp; giá trị <strong>càng lớn</strong> thì dải màu được mở rộng (Ví dụ: Tolerance = 10 chỉ chọn xanh nhạt; Tolerance = 65 chọn cả bầu trời xanh đậm và nhạt).</p>
+                                </div>
+                                <div class="bg-white board-card p-3.5 rounded-xl border border-purple-200">
+                                    <div class="font-bold text-purple-800 board-accent">② Contiguous (Liền kề)</div>
+                                    <p class="sub-text mt-1">• <strong>Tích chọn (Mặc định):</strong> Chỉ chọn các điểm ảnh cùng màu nằm <em>dính liền kề</em> với vị trí nhấp.<br>• <strong>Bỏ tích chọn:</strong> Chọn <em>TẤT CẢ</em> điểm ảnh cùng màu nằm rải rác trên toàn bộ bức ảnh.</p>
+                                </div>
+                                <div class="bg-white board-card p-3.5 rounded-xl border border-purple-200">
+                                    <div class="font-bold text-purple-800 board-accent">③ Anti-alias (Khử răng cưa)</div>
+                                    <p class="sub-text mt-1">Làm mềm đường biên vùng chọn, tránh hiện tượng viền bị gãy khúc bậc thang (răng cưa) ở các đường cong.</p>
+                                </div>
+                                <div class="bg-white board-card p-3.5 rounded-xl border border-purple-200">
+                                    <div class="font-bold text-purple-800 board-accent">④ Sample All Layers (Lấy mẫu tất cả lớp)</div>
+                                    <p class="sub-text mt-1">Nhận diện vùng đồng màu dựa trên dữ liệu hiển thị của tất cả các layer đang bật.</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                    <!-- Real World Example -->
+                    <div class="non-board-detail bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl flex items-start gap-3">
+                        <i class="fa-solid fa-lightbulb text-amber-500 text-2xl mt-0.5"></i>
+                        <div>
+                            <span class="font-bold text-amber-900">Ví dụ thực tế:</span><br>
+                            • Khi muốn tách nền trắng của một Logo thương hiệu: Dùng <em>Magic Wand Tool</em> nhấp 1 cái vào nền trắng rồi nhấn Delete.<br>
+                            • Khi muốn đổi màu toàn bộ 50 chấm bi màu vàng trên một chiếc váy: Chỉ cần <strong>bỏ tích Contiguous</strong> rồi nhấp chuột vào 1 chấm bi vàng bất kỳ, cả 50 chấm bi sẽ được chọn cùng lúc!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHẦN 2: MỐI LIÊN HỆ GIỮA CÁC VÙNG CHỌN -->
+            <div class="board-card bg-white rounded-2xl p-5 sm:p-7 shadow-md border border-slate-200 space-y-5">
+                <div class="border-b-2 border-sky-100 pb-3">
+                    <h2 class="font-extrabold text-blue-800 board-highlight flex items-center gap-3">
+                        <span class="px-3 py-1 bg-blue-600 text-white rounded-lg">2</span>
+                        Mối liên hệ giữa các vùng chọn (Selection Modes)
+                    </h2>
+                    <p class="sub-text text-slate-600 board-text mt-1">
+                        Khi chỉnh sửa ảnh thực tế, ít khi chỉ một thao tác là chọn chuẩn ngay. Trên thanh <strong>Options</strong> (hoặc dùng phím tắt), Photoshop cung cấp 4 chế độ kết hợp vùng chọn:
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Mode 1: New Selection -->
+                    <div class="board-subbox bg-slate-50 rounded-2xl p-4 border-2 border-slate-200 flex items-start gap-4">
+                        <div class="w-16 h-16 rounded-xl bg-white border-2 border-slate-300 flex items-center justify-center shrink-0 shadow-sm">
+                            <svg width="42" height="42" viewBox="0 0 42 42">
+                                <rect x="8" y="8" width="24" height="24" fill="#31a8ff" stroke="#0f172a" stroke-width="2.5"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-extrabold text-slate-900 board-accent">1. New selection (Tạo vùng chọn mới)</div>
+                            <div class="inline-block px-2 py-0.5 bg-slate-200 text-slate-800 rounded text-xs font-bold my-1">Mặc định (Không giữ phím)</div>
+                            <p class="sub-text text-slate-700 board-text">Tạo một vùng chọn hoàn toàn mới và <strong>hủy bỏ vùng chọn cũ</strong> trước đó.</p>
+                        </div>
+                    </div>
+
+                    <!-- Mode 2: Add to Selection -->
+                    <div class="board-subbox bg-emerald-50/70 rounded-2xl p-4 border-2 border-emerald-300 flex items-start gap-4">
+                        <div class="w-16 h-16 rounded-xl bg-white border-2 border-emerald-400 flex items-center justify-center shrink-0 shadow-sm">
+                            <svg width="42" height="42" viewBox="0 0 42 42">
+                                <rect x="6" y="6" width="20" height="20" fill="#10b981" stroke="#064e3b" stroke-width="2"/>
+                                <rect x="16" y="16" width="20" height="20" fill="#10b981" stroke="#064e3b" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-extrabold text-emerald-900 board-accent">2. Add to selection (Thêm vào vùng chọn)</div>
+                            <div class="inline-block px-2 py-0.5 bg-emerald-200 text-emerald-950 rounded text-xs font-bold my-1">Phím tắt: Giữ phím Shift</div>
+                            <p class="sub-text text-slate-700 board-text"><strong>Cộng thêm</strong> vùng chọn mới vào vùng chọn đang có. <em>(Ví dụ: Chọn thêm phần tóc mai hoặc cánh tay bị sót).</em></p>
+                        </div>
+                    </div>
+
+                    <!-- Mode 3: Subtract from Selection -->
+                    <div class="board-subbox bg-rose-50/70 rounded-2xl p-4 border-2 border-rose-300 flex items-start gap-4">
+                        <div class="w-16 h-16 rounded-xl bg-white border-2 border-rose-400 flex items-center justify-center shrink-0 shadow-sm">
+                            <svg width="42" height="42" viewBox="0 0 42 42">
+                                <rect x="6" y="6" width="20" height="20" fill="#f43f5e" stroke="#881337" stroke-width="2"/>
+                                <rect x="16" y="16" width="20" height="20" fill="#ffffff" stroke="#881337" stroke-width="2" stroke-dasharray="3,2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-extrabold text-rose-900 board-accent">3. Subtract from selection (Trừ bớt vùng chọn)</div>
+                            <div class="inline-block px-2 py-0.5 bg-rose-200 text-rose-950 rounded text-xs font-bold my-1">Phím tắt: Giữ phím Alt (Option)</div>
+                            <p class="sub-text text-slate-700 board-text"><strong>Loại bỏ</strong> phần diện tích mới quét ra khỏi vùng chọn hiện tại. <em>(Ví dụ: Khi chọn tóc bị lẹm vào trán thì dùng chế độ này để trừ phần trán ra).</em></p>
+                        </div>
+                    </div>
+
+                    <!-- Mode 4: Intersect with Selection -->
+                    <div class="board-subbox bg-amber-50/70 rounded-2xl p-4 border-2 border-amber-300 flex items-start gap-4">
+                        <div class="w-16 h-16 rounded-xl bg-white border-2 border-amber-400 flex items-center justify-center shrink-0 shadow-sm">
+                            <svg width="42" height="42" viewBox="0 0 42 42">
+                                <rect x="6" y="6" width="20" height="20" fill="none" stroke="#92400e" stroke-width="1.8" stroke-dasharray="3,2"/>
+                                <rect x="16" y="16" width="20" height="20" fill="none" stroke="#92400e" stroke-width="1.8" stroke-dasharray="3,2"/>
+                                <rect x="16" y="16" width="10" height="10" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-extrabold text-amber-900 board-accent">4. Intersect with selection (Lấy phần giao nhau)</div>
+                            <div class="inline-block px-2 py-0.5 bg-amber-200 text-amber-950 rounded text-xs font-bold my-1">Phím tắt: Giữ Shift + Alt</div>
+                            <p class="sub-text text-slate-700 board-text">Chỉ giữ lại <strong>phần diện tích trùng nhau</strong> giữa vùng chọn cũ và vùng chọn mới.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHẦN 3: KHUNG TÓM TẮT NỘI DUNG GHI VỞ -->
+            <div class="board-card bg-amber-50 rounded-2xl p-5 sm:p-7 border-4 border-amber-400 shadow-lg">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="px-3.5 py-1.5 bg-amber-500 text-white font-extrabold rounded-xl shadow">
+                        <i class="fa-solid fa-pen-to-square mr-1"></i> GHI VỞ
+                    </span>
+                    <h2 class="font-extrabold text-amber-950 board-highlight">Tóm tắt kiến thức trọng tâm Tiết 14</h2>
+                </div>
+                <div class="space-y-2.5 text-slate-900 board-text font-medium">
+                    <p><strong>1. Nhóm công cụ chọn vùng theo màu (Phím tắt W):</strong></p>
+                    <p class="pl-4">• <strong>Quick Selection Tool:</strong> Tô/rê cọ để chọn nhanh vùng ảnh dựa vào độ tương phản màu. Tùy chọn chính: <em>Brush size</em> (cỡ cọ <code>[</code> <code>]</code>), <em>Sample All Layers</em> (lấy mẫu tất cả lớp), <em>Enhance Edge</em> (làm mượt viền).</p>
+                    <p class="pl-4">• <strong>Magic Wand Tool (Đũa thần):</strong> Nhấp chuột chọn vùng đồng màu. Tùy chọn chính: <em>Tolerance</em> (dung sai màu 0–255), <em>Contiguous</em> (chọn các điểm ảnh liền kề), <em>Anti-alias</em> (khử răng cưa).</p>
+                    <p><strong>2. Mối liên hệ giữa các vùng chọn:</strong></p>
+                    <p class="pl-4">• <strong>New selection:</strong> Tạo vùng chọn mới (hủy vùng cũ).</p>
+                    <p class="pl-4">• <strong>Add to selection (Shift):</strong> Cộng thêm vùng chọn.</p>
+                    <p class="pl-4">• <strong>Subtract from selection (Alt):</strong> Trừ bớt vùng chọn.</p>
+                    <p class="pl-4">• <strong>Intersect with selection (Shift + Alt):</strong> Lấy phần giao nhau giữa hai vùng chọn.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: BÀI TẬP THỰC HÀNH                                  -->
+        <!-- ========================================================= -->
+        <section id="section-practice" class="hidden space-y-6">
+            <!-- Header Card -->
+            <div class="bg-gradient-to-r from-indigo-700 to-purple-800 text-white rounded-2xl p-6 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="px-3 py-1 bg-amber-400 text-slate-900 font-extrabold rounded-lg text-sm uppercase">
+                            Thực hành trên máy tính • Thời gian: 20 phút
+                        </span>
+                        <h2 class="font-extrabold mt-2">Bài tập thực hành: Đổi màu tóc và trang phục nhân vật</h2>
+                        <p class="text-indigo-100 mt-1">Tệp dữ liệu thực hành: <code class="px-2 py-0.5 bg-black/30 rounded text-amber-300 font-bold">Bai14_BT01.psd</code></p>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-sm p-4 rounded-xl border border-white/20 text-sm">
+                        <div class="font-bold text-amber-300 mb-1"><i class="fa-solid fa-keyboard mr-1"></i> Phím tắt cần nhớ:</div>
+                        <div>• <code>W</code>: Chọn công cụ Quick Selection / Magic Wand</div>
+                        <div>• <code>[</code> / <code>]</code>: Thu nhỏ / Phóng to đầu cọ</div>
+                        <div>• <code>Ctrl + U</code>: Mở bảng đổi màu Hue/Saturation</div>
+                        <div>• <code>Ctrl + D</code>: Bỏ vùng chọn (Deselect)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Step-by-Step Checklist -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 space-y-5">
+                <div class="flex items-center justify-between border-b pb-3">
+                    <h3 class="font-extrabold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-indigo-600"></i>
+                        Quy trình thực hiện từng bước (Nhấp vào từng bước để đánh dấu hoàn thành)
+                    </h3>
+                    <span id="practice-progress" class="px-3 py-1 bg-indigo-100 text-indigo-800 font-bold rounded-full sub-text">
+                        Đã xong: 0/5 bước
+                    </span>
+                </div>
+
+                <div class="space-y-4" id="practice-steps-list">
+                    <!-- Step 1 -->
+                    <div onclick="togglePracticeStep(this)" class="practice-step cursor-pointer p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 transition flex items-start gap-4">
+                        <div class="step-check w-8 h-8 rounded-full border-2 border-slate-400 flex items-center justify-center shrink-0 mt-1 text-white font-bold">
+                            <i class="fa-solid fa-check hidden"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-extrabold text-indigo-900">Bước 1: Mở tệp thực hành & Tạo bản sao Layer</div>
+                            <p class="sub-text text-slate-600 mt-1">
+                                Mở Adobe Photoshop → Chọn <strong>File → Open</strong> → Mở tệp <code>Bai14_BT01.psd</code>. Nhấn tổ hợp phím <code>Ctrl + J</code> để nhân đôi layer gốc (giúp bảo toàn ảnh gốc nếu thao tác nhầm).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div onclick="togglePracticeStep(this)" class="practice-step cursor-pointer p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 transition flex items-start gap-4">
+                        <div class="step-check w-8 h-8 rounded-full border-2 border-slate-400 flex items-center justify-center shrink-0 mt-1 text-white font-bold">
+                            <i class="fa-solid fa-check hidden"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-extrabold text-indigo-900">Bước 2: Chọn vùng tóc bằng Quick Selection Tool & Refine (Add / Subtract)</div>
+                            <p class="sub-text text-slate-600 mt-1">
+                                • Nhấn phím <code>W</code>, chọn <strong>Quick Selection Tool</strong>, tích chọn <strong>Enhance Edge</strong> trên thanh Options.<br>
+                                • Dùng phím <code>[</code> hoặc <code>]</code> chỉnh đầu cọ vừa với độ dày mái tóc, sau đó quét chọn toàn bộ phần tóc.<br>
+                                • <strong>Xử lý lỗi thường gặp:</strong> Nếu bị thiếu lọn tóc nhỏ → Giữ phím <code>Shift</code> (chế độ <em>Add</em>) và quét thêm. Nếu bị chọn lẹm vào trán, tai hoặc nền → Giữ phím <code>Alt</code> (chế độ <em>Subtract</em>) và quét bỏ phần dư.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div onclick="togglePracticeStep(this)" class="practice-step cursor-pointer p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 transition flex items-start gap-4">
+                        <div class="step-check w-8 h-8 rounded-full border-2 border-slate-400 flex items-center justify-center shrink-0 mt-1 text-white font-bold">
+                            <i class="fa-solid fa-check hidden"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-extrabold text-indigo-900">Bước 3: Thay đổi màu tóc tự nhiên</div>
+                            <p class="sub-text text-slate-600 mt-1">
+                                • Khi đang có vùng chọn tóc, nhấn tổ hợp phím <code>Ctrl + U</code> (hoặc <strong>Image → Adjustments → Hue/Saturation</strong>).<br>
+                                • Tích vào ô <strong>Colorize</strong> ở góc dưới bên phải hộp thoại, kéo thanh trượt <strong>Hue</strong> (chọn màu nâu hạt dẻ, ánh tím hoặc vàng khói), chỉnh <strong>Saturation</strong> (độ đậm nhạt) và <strong>Lightness</strong> (độ sáng tối) sao cho giữ nguyên độ bóng sợi tóc → Nhấn <strong>OK</strong>, sau đó nhấn <code>Ctrl + D</code> để tắt vùng chọn.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div onclick="togglePracticeStep(this)" class="practice-step cursor-pointer p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 transition flex items-start gap-4">
+                        <div class="step-check w-8 h-8 rounded-full border-2 border-slate-400 flex items-center justify-center shrink-0 mt-1 text-white font-bold">
+                            <i class="fa-solid fa-check hidden"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-extrabold text-indigo-900">Bước 4: Chọn và đổi màu trang phục (Kết hợp Magic Wand & Quick Selection)</div>
+                            <p class="sub-text text-slate-600 mt-1">
+                                • Với vùng áo đồng màu: Dùng <strong>Magic Wand Tool</strong> (chỉnh <em>Tolerance</em> khoảng <code>25–35</code>), nhấp chuột vào áo; giữ phím <code>Shift</code> nhấp thêm vào các nếp gấp áo tối màu.<br>
+                                • Với họa tiết hoặc viền cổ áo: Chuyển sang <strong>Quick Selection Tool</strong> kết hợp <code>Shift</code> / <code>Alt</code> để hoàn thiện vùng chọn áo.<br>
+                                • Nhấn <code>Ctrl + U</code> (hoặc tạo lớp <em>Solid Color</em> với chế độ hòa trộn <code>Color</code> / <code>Hue</code>) để đổi màu trang phục thật tự nhiên, giữ nguyên nếp vải.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div onclick="togglePracticeStep(this)" class="practice-step cursor-pointer p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 transition flex items-start gap-4">
+                        <div class="step-check w-8 h-8 rounded-full border-2 border-slate-400 flex items-center justify-center shrink-0 mt-1 text-white font-bold">
+                            <i class="fa-solid fa-check hidden"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-extrabold text-indigo-900">Bước 5: Lưu bài nộp</div>
+                            <p class="sub-text text-slate-600 mt-1">
+                                • Nhấn <code>Ctrl + S</code> để lưu tệp gốc dạng <code>.psd</code> (đặt tên: <code>Lop_HoTen_Bai14.psd</code>).<br>
+                                • Chọn <strong>File → Save As (hoặc Export As)</strong> để xuất thêm 1 ảnh <code>.jpg</code> nộp cho giáo viên chấm điểm.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grading Rubric -->
+            <div class="bg-emerald-50 rounded-2xl p-6 border-2 border-emerald-300">
+                <h3 class="font-extrabold text-emerald-900 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-award text-emerald-600"></i>
+                    Tiêu chí đánh giá sản phẩm thực hành (10 điểm)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sub-text">
+                    <div class="bg-white p-4 rounded-xl border border-emerald-200">
+                        <div class="font-bold text-emerald-800">1. Độ chính xác vùng chọn (4đ)</div>
+                        <p class="text-slate-600 mt-1">Vùng chọn tóc và áo ôm sát đường biên, không bị lem màu sang da mặt, cổ hoặc phông nền phía sau.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-emerald-200">
+                        <div class="font-bold text-emerald-800">2. Màu sắc tự nhiên (4đ)</div>
+                        <p class="text-slate-600 mt-1">Màu tóc và trang phục mới hài hòa, vẫn nhìn rõ sợi tóc và nếp gấp quần áo (không bị bệt màu).</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-emerald-200">
+                        <div class="font-bold text-emerald-800">3. Quản lý Layer & Lưu file (2đ)</div>
+                        <p class="text-slate-600 mt-1">Giữ nguyên layer gốc để đối chiếu, lưu đúng định dạng <code>.psd</code> và <code>.jpg</code> theo quy định.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: TRÒ CHƠI TRẮC NGHIỆM TƯƠNG TÁC 20 CÂU              -->
+        <!-- ========================================================= -->
+        <section id="section-quiz" class="hidden space-y-5">
+            <!-- Quiz Control & Score Header -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-md border-2 border-indigo-200 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center gap-2 shadow">
+                        <i class="fa-solid fa-star text-amber-300"></i>
+                        <span>Điểm số: <span id="quiz-score" class="text-amber-300 text-xl">0</span> / 20</span>
+                    </div>
+                    <div class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold border border-slate-300">
+                        Đã trả lời: <span id="quiz-answered-count" class="text-indigo-700">0</span> / 20 câu
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="toggleViewAllMode()" id="btn-view-all"
+                        class="px-4 py-2.5 rounded-xl font-bold bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 transition flex items-center gap-2">
+                        <i class="fa-solid fa-list-ol"></i>
+                        <span id="view-all-text">Xem tất cả 20 câu</span>
+                    </button>
+                    <button onclick="resetAndShuffleQuiz()"
+                        class="px-4 py-2.5 rounded-xl font-bold bg-amber-500 hover:bg-amber-600 text-white shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-shuffle"></i>
+                        <span>Làm lại & Đảo đáp án</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Navigator Grid (20 Pills) -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center justify-between">
+                    <span>Bản đồ 20 câu hỏi (Nhấp số câu để chuyển nhanh):</span>
+                    <span class="hidden sm:inline text-slate-400">
+                        <span class="inline-block w-3 h-3 rounded-full bg-emerald-500 mr-1"></span>Đúng
+                        <span class="inline-block w-3 h-3 rounded-full bg-rose-500 ml-3 mr-1"></span>Sai
+                        <span class="inline-block w-3 h-3 rounded-full bg-slate-200 ml-3 mr-1"></span>Chưa làm
+                    </span>
+                </div>
+                <div id="question-nav-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Active Quiz Workspace -->
+            <div id="quiz-workspace" class="space-y-6">
+                <!-- Questions rendered here -->
+            </div>
+
+            <!-- Bottom Prev / Next Bar (Single Question Mode) -->
+            <div id="single-nav-controls" class="flex items-center justify-between gap-4 pt-2">
+                <button onclick="navigateQuestion(-1)" id="btn-prev-q"
+                    class="px-6 py-3.5 rounded-2xl font-extrabold bg-white hover:bg-slate-100 text-slate-800 border-2 border-slate-300 shadow flex items-center gap-2 disabled:opacity-40 transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Câu trước</span>
+                </button>
+                <div class="font-extrabold text-slate-600">
+                    Câu <span id="current-q-indicator" class="text-indigo-700 text-xl">1</span> / 20
+                </div>
+                <button onclick="navigateQuestion(1)" id="btn-next-q"
+                    class="px-6 py-3.5 rounded-2xl font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg flex items-center gap-2 disabled:opacity-40 transition">
+                    <span>Câu tiếp theo</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-4 text-center text-sm mt-10">
+        Bài giảng điện tử Tin học Quốc tế lớp 9 (Adobe Photoshop) • Tiết 14: Các phương pháp chọn vùng ảnh - 2
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIC                                          -->
+    <!-- ========================================================= -->
+    <script>
+        // =========================================================
+        // 1. UI & TV PRESENTATION CONTROLS
+        // =========================================================
+        let currentFontScale = 1.0;
+        let isBoardMode = false;
+        let soundEnabled = true;
+
+        function switchTab(tabName) {
+            ['theory', 'practice', 'quiz'].forEach(t => {
+                const sec = document.getElementById(`section-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tabName) {
+                    sec.classList.remove('hidden');
+                    btn.classList.add('bg-psBlue', 'text-psBlueDark', 'shadow-md');
+                    btn.classList.remove('text-slate-200', 'hover:bg-white/10');
+                } else {
+                    sec.classList.add('hidden');
+                    btn.classList.remove('bg-psBlue', 'text-psBlueDark', 'shadow-md');
+                    btn.classList.add('text-slate-200', 'hover:bg-white/10');
+                }
+            });
+            // Turn off board mode automatically if leaving theory tab so quiz/practice stay clear
+            if (tabName !== 'theory' && isBoardMode) {
+                toggleBoardMode(false);
+            }
+            if (tabName === 'quiz') {
+                setTimeout(redrawAllMatchLines, 60);
+            }
+        }
+
+        function changeFontSize(delta) {
+            currentFontScale = Math.min(1.6, Math.max(0.85, +(currentFontScale + delta).toFixed(2)));
+            document.documentElement.style.setProperty('--base-scale', currentFontScale);
+            document.getElementById('font-scale-label').textContent = `${Math.round(currentFontScale * 100)}%`;
+            setTimeout(redrawAllMatchLines, 50);
+        }
+
+        function toggleBoardMode(forceState) {
+            isBoardMode = typeof forceState === 'boolean' ? forceState : !isBoardMode;
+            const btnText = document.getElementById('board-mode-text');
+            const btn = document.getElementById('btn-board-mode');
+
+            if (isBoardMode) {
+                document.body.classList.add('tv-board-mode');
+                btnText.textContent = 'TẮT CHẾ ĐỘ BẢNG TO';
+                btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+                btn.classList.add('bg-amber-500', 'hover:bg-amber-600', 'text-slate-950');
+                if (currentFontScale < 1.25) {
+                    currentFontScale = 1.25;
+                    document.documentElement.style.setProperty('--base-scale', currentFontScale);
+                    document.getElementById('font-scale-label').textContent = '125%';
+                }
+            } else {
+                document.body.classList.remove('tv-board-mode');
+                btnText.textContent = 'BẬT CHẾ ĐỘ BẢNG TO TIVI';
+                btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+                btn.classList.remove('bg-amber-500', 'hover:bg-amber-600', 'text-slate-950');
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.innerHTML = soundEnabled
+                ? '<i class="fa-solid fa-volume-high text-lg"></i>'
+                : '<i class="fa-solid fa-volume-xmark text-lg text-slate-400"></i>';
+        }
+
+        // Web Audio API Synthesizer for Instant Feedback (No external MP3 dependencies)
+        function playFeedbackSound(isCorrect) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (isCorrect) {
+                    // Cheerful rising two-tone chime
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.11); // E5
+                    osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.22); // G5
+                    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+                    osc.start(ctx.currentTime);
+                    osc.stop(ctx.currentTime + 0.45);
+                } else {
+                    // Gentle low double buzz
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, ctx.currentTime);
+                    osc.frequency.setValueAtTime(185, ctx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+                    osc.start(ctx.currentTime);
+                    osc.stop(ctx.currentTime + 0.35);
+                }
+            } catch (e) {
+                // Ignore audio context autoplay restrictions if any
+            }
+        }
+
+        // Practice Checklist Toggle
+        function togglePracticeStep(el) {
+            el.classList.toggle('bg-emerald-50');
+            el.classList.toggle('border-emerald-500');
+            const circle = el.querySelector('.step-check');
+            const icon = circle.querySelector('i');
+            if (el.classList.contains('bg-emerald-50')) {
+                circle.classList.add('bg-emerald-600', 'border-emerald-600');
+                circle.classList.remove('border-slate-400');
+                icon.classList.remove('hidden');
+            } else {
+                circle.classList.remove('bg-emerald-600', 'border-emerald-600');
+                circle.classList.add('border-slate-400');
+                icon.classList.add('hidden');
+            }
+            const total = document.querySelectorAll('.practice-step').length;
+            const done = document.querySelectorAll('.practice-step.bg-emerald-50').length;
+            document.getElementById('practice-progress').textContent = `Đã xong: ${done}/${total} bước`;
+        }
+
+        // =========================================================
+        // 2. 20 INTERACTIVE QUIZ QUESTIONS BANK (5 FORMATS)
+        // =========================================================
+        const RAW_QUESTIONS = [
+            // --- DẠNG 1: TRẮC NGHIỆM 4 ĐÁP ÁN CHỌN 1 (8 CÂU: 1 -> 8) ---
+            {
+                id: 1,
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 chọn 1',
+                question: 'Phím tắt mặc định trên bàn phím để kích hoạt nhóm công cụ lựa chọn theo màu (Quick Selection Tool, Magic Wand Tool) trong Adobe Photoshop là phím nào?',
+                options: [
+                    { text: 'Phím W', correct: true },
+                    { text: 'Phím M', correct: false },
+                    { text: 'Phím L', correct: false },
+                    { text: 'Phím V', correct: false }
+                ],
+                explanation: 'Phím W là phím tắt của nhóm công cụ chọn theo màu (Object Selection, Quick Selection, Magic Wand). Phím M là Marquee, L là Lasso, V là Move.'
+            },
+            {
+                id: 2,
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 chọn 1',
+                question: 'Công cụ nào cho phép tạo vùng chọn bằng cách nhấp và rê (tô) đầu cọ lên đối tượng để Photoshop tự động nhận diện đường biên dựa trên độ tương phản màu sắc?',
+                options: [
+                    { text: 'Quick Selection Tool', correct: true },
+                    { text: 'Magic Wand Tool', correct: false },
+                    { text: 'Rectangular Marquee Tool', correct: false },
+                    { text: 'Polygonal Lasso Tool', correct: false }
+                ],
+                explanation: 'Quick Selection Tool hoạt động giống như cây cọ tô lên vùng ảnh cần chọn và tự động dò tìm đường biên có độ tương phản màu.'
+            },
+            {
+                id: 3,
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 chọn 1',
+                question: 'Khi sử dụng công cụ Quick Selection Tool, cặp phím tắt nào giúp phóng to hoặc thu nhỏ kích thước đầu cọ (Brush tip size) nhanh chóng?',
+                options: [
+                    { text: 'Phím [ (thu nhỏ) và phím ] (phóng to)', correct: true },
+                    { text: 'Phím + (phóng to) và phím - (thu nhỏ)', correct: false },
+                    { text: 'Phím < (thu nhỏ) và phím > (phóng to)', correct: false },
+                    { text: 'Phím Page Up và Page Down', correct: false }
+                ],
+                explanation: 'Hai phím dấu ngoặc vuông [ và ] cho phép thay đổi nhanh kích thước đầu cọ (Brush size) trong Photoshop.'
+            },
+            {
+                id: 4,
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 chọn 1',
+                question: 'Tùy chọn "Enhance Edge" trên thanh Options của công cụ Quick Selection Tool có tác dụng gì?',
+                options: [
+                    { text: 'Làm mượt đường viền vùng chọn và tự động bám sát các chi tiết mảnh như sợi tóc', correct: true },
+                    { text: 'Xóa toàn bộ phần nền nằm bên ngoài vùng chọn ngay lập tức', correct: false },
+                    { text: 'Đảo ngược vùng chọn từ bên trong ra bên ngoài đối tượng', correct: false },
+                    { text: 'Tăng độ sáng của vùng ảnh đang được chọn lên gấp đôi', correct: false }
+                ],
+                explanation: 'Enhance Edge giúp cải thiện chất lượng đường biên vùng chọn, giảm răng cưa và ôm sát các chi tiết phức tạp như tóc, lông thú.'
+            },
+            {
+                id: 5,
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 chọn 1',
+                question: 'Thông số "Tolerance" (Dung sai) của công cụ Magic Wand Tool có giá trị nằm trong khoảng nào?',
+                options: [
+                    { text: 'Từ 0 đến 255', correct: true },
+                    { text: 'Từ 0 đến 100', correct: false },
+                    { text: 'Từ 1 đến 360', correct: false },
+                    { text: 'Từ -100 đến +100', correct: false }
+                ],
+                explanation: 'Tolerance có giá trị từ 0 đến 255 (tương ứng 256 mức sắc độ màu 8-bit). Giá trị càng lớn thì dải màu tương đồng được chọn càng rộng.'
+            },
+            {
+                id: 6,
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 chọn 1',
+                question: 'Để CỘNG THÊM (Add to selection) một vùng chọn mới vào vùng chọn đang có sẵn, em cần nhấn giữ phím nào trong khi thao tác chuột?',
+                options: [
+                    { text: 'Phím Shift', correct: true },
+                    { text: 'Phím Alt (hoặc Option)', correct: false },
+                    { text: 'Phím Ctrl (hoặc Command)', correct: false },
+                    { text: 'Phím Spacebar (Phím cách)', correct: false }
+                ],
+                explanation: 'Giữ phím Shift sẽ kích hoạt chế độ Add to selection (thêm vào vùng chọn). Giữ phím Alt là trừ bớt vùng chọn.'
+            },
+            {
+                id: 7,
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 chọn 1',
+                question: 'Để TRỪ BỚT (Subtract from selection) phần diện tích chọn thừa ra khỏi vùng chọn hiện tại, em cần nhấn giữ phím nào?',
+                options: [
+                    { text: 'Phím Alt (hoặc Option trên Mac)', correct: true },
+                    { text: 'Phím Shift', correct: false },
+                    { text: 'Phím Tab', correct: false },
+                    { text: 'Phím Caps Lock', correct: false }
+                ],
+                explanation: 'Giữ phím Alt sẽ chuyển con trỏ sang dấu trừ (-), giúp loại bỏ các phần chọn thừa hoặc chọn lẹm.'
+            },
+            {
+                id: 8,
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 chọn 1',
+                question: 'Chế độ "Intersect with selection" (tổ hợp phím Shift + Alt) thực hiện chức năng nào sau đây?',
+                options: [
+                    { text: 'Chỉ giữ lại phần diện tích giao nhau (trùng nhau) giữa vùng chọn cũ và vùng chọn mới', correct: true },
+                    { text: 'Hợp nhất cả hai vùng chọn cũ và mới thành một vùng lớn hơn', correct: false },
+                    { text: 'Hủy bỏ cả hai vùng chọn và tạo một vùng chọn hình chữ nhật', correct: false },
+                    { text: 'Sao chép vùng chọn sang một tệp Photoshop mới', correct: false }
+                ],
+                explanation: 'Intersect with selection (Shift + Alt) chỉ giữ lại phần phần diện tích chồng lấp (giao nhau) của hai vùng chọn.'
+            },
+
+            // --- DẠNG 2: KÉO THẢ TỪ / CỤM TỪ VÀO Ô TRỐNG (4 CÂU: 9 -> 12) ---
+            {
+                id: 9,
+                type: 'dragdrop',
+                badge: 'Dạng 2: Kéo thả từ/cụm từ vào ô trống',
+                instruction: 'Kéo thả (hoặc chạm thẻ từ rồi chạm vào ô trống) để hoàn thành nguyên lý hoạt động của hai công cụ chọn màu:',
+                segments: [
+                    'Công cụ ',
+                    { blankId: 'b1', answer: 'Magic Wand Tool' },
+                    ' chọn vùng ảnh đồng màu chỉ bằng một cú ',
+                    { blankId: 'b2', answer: 'nhấp chuột' },
+                    ', trong khi công cụ ',
+                    { blankId: 'b3', answer: 'Quick Selection Tool' },
+                    ' yêu cầu người dùng ',
+                    { blankId: 'b4', answer: 'tô đầu cọ' },
+                    ' lên đối tượng để tự động nhận diện đường biên.'
+                ],
+                bank: [
+                    { text: 'Magic Wand Tool', icon: 'fa-wand-magic-sparkles' },
+                    { text: 'Quick Selection Tool', icon: 'fa-paintbrush' },
+                    { text: 'nhấp chuột', icon: 'fa-computer-mouse' },
+                    { text: 'tô đầu cọ', icon: 'fa-brush' },
+                    { text: 'Crop Tool', icon: 'fa-crop-simple' }
+                ],
+                explanation: 'Magic Wand Tool (Đũa thần) chọn vùng đồng màu bằng 1 cú nhấp chuột; Quick Selection Tool hoạt động bằng cách rê/tô đầu cọ lên đối tượng.'
+            },
+            {
+                id: 10,
+                type: 'dragdrop',
+                badge: 'Dạng 2: Kéo thả từ/cụm từ vào ô trống',
+                instruction: 'Điền đúng tên các tùy chọn trên thanh Options của công cụ Magic Wand Tool vào chỗ trống:',
+                segments: [
+                    'Khi muốn mở rộng dải màu sắc tương đồng được chọn, ta tăng giá trị của ',
+                    { blankId: 'b1', answer: 'Tolerance' },
+                    '. Để đường viền vùng chọn mềm mại không bị bậc thang, ta bật chế độ ',
+                    { blankId: 'b2', answer: 'Anti-alias' },
+                    '. Nếu muốn chọn toàn bộ các chấm cùng màu nằm tách rời nhau trên ảnh, ta phải bỏ tích chọn ô ',
+                    { blankId: 'b3', answer: 'Contiguous' },
+                    '.'
+                ],
+                bank: [
+                    { text: 'Tolerance', icon: 'fa-sliders' },
+                    { text: 'Anti-alias', icon: 'fa-wave-square' },
+                    { text: 'Contiguous', icon: 'fa-border-none' },
+                    { text: 'Feather', icon: 'fa-feather' }
+                ],
+                explanation: 'Tolerance điều chỉnh dung sai màu; Anti-alias khử răng cưa; Contiguous giới hạn vùng chọn liền kề (bỏ tích sẽ chọn tất cả vùng cùng màu trên ảnh).'
+            },
+            {
+                id: 11,
+                type: 'dragdrop',
+                badge: 'Dạng 2: Kéo thả từ/cụm từ vào ô trống',
+                instruction: 'Kéo thả phím tắt phù hợp với từng chế độ liên kết vùng chọn:',
+                segments: [
+                    'Để thêm vùng chọn mới vào vùng chọn đang có (Add to selection), ta giữ phím ',
+                    { blankId: 'b1', answer: 'Shift' },
+                    '. Để trừ bớt phần diện tích chọn thừa (Subtract from selection), ta giữ phím ',
+                    { blankId: 'b2', answer: 'Alt' },
+                    '. Để chỉ giữ lại phần giao nhau (Intersect with selection), ta giữ tổ hợp phím ',
+                    { blankId: 'b3', answer: 'Shift + Alt' },
+                    '.'
+                ],
+                bank: [
+                    { text: 'Shift', icon: 'fa-plus-circle' },
+                    { text: 'Alt', icon: 'fa-minus-circle' },
+                    { text: 'Shift + Alt', icon: 'fa-object-intersect' },
+                    { text: 'Ctrl + D', icon: 'fa-xmark' }
+                ],
+                explanation: 'Shift = Cộng thêm vùng chọn; Alt = Trừ bớt vùng chọn; Shift + Alt = Lấy phần giao nhau.'
+            },
+            {
+                id: 12,
+                type: 'dragdrop',
+                badge: 'Dạng 2: Kéo thả từ/cụm từ vào ô trống',
+                instruction: 'Hoàn thành phát biểu về tùy chọn Sample All Layers và cỡ cọ:',
+                segments: [
+                    'Khi tệp thiết kế có nhiều lớp ảnh chồng lên nhau, muốn công cụ chọn màu nhận diện dữ liệu trên toàn bộ các lớp đang hiển thị, ta phải tích chọn ',
+                    { blankId: 'b1', answer: 'Sample All Layers' },
+                    '. Ngoài ra, để điều chỉnh độ lớn vùng quét của Quick Selection Tool, ta thay đổi thông số ',
+                    { blankId: 'b2', answer: 'Brush tip size' },
+                    ' hoặc nhấn phím ',
+                    { blankId: 'b3', answer: '[ và ]' },
+                    '.'
+                ],
+                bank: [
+                    { text: 'Sample All Layers', icon: 'fa-layer-group' },
+                    { text: 'Brush tip size', icon: 'fa-circle-dot' },
+                    { text: '[ và ]', icon: 'fa-keyboard' },
+                    { text: 'Opacity', icon: 'fa-eye' }
+                ],
+                explanation: 'Sample All Layers cho phép lấy mẫu màu từ tất cả các layer đang bật; Brush tip size (phím [ và ]) chỉnh độ lớn đầu cọ.'
+            },
+
+            // --- DẠNG 3: NỐI CỘT A VỚI CỘT B BẰNG ĐƯỜNG NỐI TRỰC QUAN (3 CÂU: 13 -> 15) ---
+            {
+                id: 13,
+                type: 'matching',
+                badge: 'Dạng 3: Nối cột A với cột B bằng đường nối trực quan',
+                instruction: 'Nhấp chọn một mục ở Cột A (Chế độ vùng chọn) rồi nhấp vào ý nghĩa tương ứng ở Cột B để vẽ đường nối:',
+                leftItems: [
+                    { id: 'L1', text: '1. New selection', icon: 'fa-square' },
+                    { id: 'L2', text: '2. Add to selection (Shift)', icon: 'fa-clone' },
+                    { id: 'L3', text: '3. Subtract from selection (Alt)', icon: 'fa-square-minus' },
+                    { id: 'L4', text: '4. Intersect with selection (Shift+Alt)', icon: 'fa-vector-square' }
+                ],
+                rightItems: [
+                    { id: 'R1', matchTo: 'L1', text: 'Tạo vùng chọn mới và hủy bỏ vùng chọn cũ' },
+                    { id: 'R2', matchTo: 'L2', text: 'Cộng thêm vùng chọn mới vào vùng chọn đang có' },
+                    { id: 'R3', matchTo: 'L3', text: 'Loại bỏ phần chọn thừa khỏi vùng chọn hiện tại' },
+                    { id: 'R4', matchTo: 'L4', text: 'Chỉ giữ lại phần diện tích trùng nhau của hai vùng chọn' }
+                ],
+                explanation: '4 chế độ tương ứng: New (tạo mới), Add (cộng thêm - Shift), Subtract (trừ bớt - Alt), Intersect (lấy phần giao - Shift+Alt).'
+            },
+            {
+                id: 14,
+                type: 'matching',
+                badge: 'Dạng 3: Nối cột A với cột B bằng đường nối trực quan',
+                instruction: 'Nối tên tùy chọn trên thanh Options (Cột A) với chức năng chính xác của nó (Cột B):',
+                leftItems: [
+                    { id: 'L1', text: '1. Tolerance (0 – 255)', icon: 'fa-sliders' },
+                    { id: 'L2', text: '2. Contiguous', icon: 'fa-link' },
+                    { id: 'L3', text: '3. Enhance Edge', icon: 'fa-wand-sparkles' },
+                    { id: 'L4', text: '4. Sample All Layers', icon: 'fa-layer-group' }
+                ],
+                rightItems: [
+                    { id: 'R1', matchTo: 'L1', text: 'Quy định độ chênh lệch màu sắc được phép chọn' },
+                    { id: 'R2', matchTo: 'L2', text: 'Chỉ chọn các điểm ảnh cùng màu nằm dính liền kề nhau' },
+                    { id: 'R3', matchTo: 'L3', text: 'Tự động làm mượt và bám sát đường biên chi tiết mảnh' },
+                    { id: 'R4', matchTo: 'L4', text: 'Nhận diện màu dựa trên toàn bộ các lớp ảnh đang hiển thị' }
+                ],
+                explanation: 'Tolerance = dung sai màu; Contiguous = vùng màu liền kề; Enhance Edge = cải thiện viền vùng chọn; Sample All Layers = lấy mẫu tất cả các lớp.'
+            },
+            {
+                id: 15,
+                type: 'matching',
+                badge: 'Dạng 3: Nối cột A với cột B bằng đường nối trực quan',
+                instruction: 'Nối phím tắt (Cột A) với thao tác thực hiện trong Adobe Photoshop (Cột B):',
+                leftItems: [
+                    { id: 'L1', text: '1. Phím W', icon: 'fa-keyboard' },
+                    { id: 'L2', text: '2. Phím [ hoặc ]', icon: 'fa-up-right-and-down-left-from-center' },
+                    { id: 'L3', text: '3. Tổ hợp Ctrl + D', icon: 'fa-ban' },
+                    { id: 'L4', text: '4. Tổ hợp Ctrl + U', icon: 'fa-palette' }
+                ],
+                rightItems: [
+                    { id: 'R1', matchTo: 'L1', text: 'Chọn nhóm công cụ Quick Selection / Magic Wand' },
+                    { id: 'R2', matchTo: 'L2', text: 'Thu nhỏ hoặc phóng to kích thước đầu cọ chọn nhanh' },
+                    { id: 'R3', matchTo: 'L3', text: 'Hủy bỏ (tắt) vùng chọn đang hiển thị trên ảnh' },
+                    { id: 'R4', matchTo: 'L4', text: 'Mở hộp thoại Hue/Saturation để đổi màu vùng chọn' }
+                ],
+                explanation: 'W = nhóm chọn theo màu; [ / ] = chỉnh cỡ cọ; Ctrl + D = Deselect (bỏ vùng chọn); Ctrl + U = Hue/Saturation.'
+            },
+
+            // --- DẠNG 4: XỬ LÝ TÌNH HUỐNG THỰC TẾ (3 CÂU: 16 -> 18) ---
+            {
+                id: 16,
+                type: 'mcq',
+                badge: 'Dạng 4: Xử lý tình huống thực tế',
+                question: 'TÌNH HUỐNG 1: Trong bài thực hành Bai14_BT01.psd, bạn Minh dùng Quick Selection Tool để chọn mái tóc nhân vật nhưng đầu cọ vô tình quét lẹm sang cả phần trán và tai. Cách xử lý nhanh và chính xác nhất mà không phải làm lại từ đầu là gì?',
+                options: [
+                    { text: 'Giữ phím Alt (chế độ Subtract from selection) và quét nhẹ vào vùng trán, tai bị lẹm để trừ bớt', correct: true },
+                    { text: 'Giữ phím Shift và quét đè thêm nhiều lần lên vùng trán bị lẹm', correct: false },
+                    { text: 'Nhấn Delete để xóa luôn phần trán và tai của nhân vật', correct: false },
+                    { text: 'Tăng Tolerance của Magic Wand lên 255 rồi nhấp vào khuôn mặt', correct: false }
+                ],
+                explanation: 'Khi vùng chọn bị quét lẹm vào chi tiết không mong muốn, giữ phím Alt sẽ kích hoạt chế độ Subtract from selection (trừ bớt vùng chọn) để loại bỏ chính xác phần thừa.'
+            },
+            {
+                id: 17,
+                type: 'mcq',
+                badge: 'Dạng 4: Xử lý tình huống thực tế',
+                question: 'TÌNH HUỐNG 2: Bạn Lan có một bức ảnh nền trời đêm có khoảng 40 ngôi sao màu vàng tươi rải rác tách biệt nhau. Lan muốn dùng Magic Wand Tool nhấp chuột 1 lần duy nhất để chọn được TẤT CẢ 40 ngôi sao vàng đó. Lan cần thiết lập tùy chọn nào trên thanh Options?',
+                options: [
+                    { text: 'Bỏ dấu tích ở ô Contiguous (Liền kề) rồi nhấp chuột vào 1 ngôi sao vàng', correct: true },
+                    { text: 'Tích chọn ô Contiguous và giảm Tolerance xuống bằng 0', correct: false },
+                    { text: 'Tắt tùy chọn Anti-alias và nhấn giữ phím Alt khi nhấp chuột', correct: false },
+                    { text: 'Bật Enhance Edge và kéo chuột khoanh tròn cả bức ảnh', correct: false }
+                ],
+                explanation: 'Mặc định Contiguous được tích nên Magic Wand chỉ chọn các điểm ảnh dính liền nhau. Khi bỏ tích Contiguous, công cụ sẽ chọn tất cả các điểm ảnh cùng màu nằm rải rác trên toàn ảnh.'
+            },
+            {
+                id: 18,
+                type: 'mcq',
+                badge: 'Dạng 4: Xử lý tình huống thực tế',
+                question: 'TÌNH HUỐNG 3: Khi dùng Magic Wand Tool nhấp vào nền bầu trời xanh chuyển sắc để tách nền, bạn Hùng thấy công cụ chỉ chọn được một khoảnh nhỏ màu xanh nhạt quanh điểm nhấp, còn phần xanh đậm hơn phía trên bị bỏ sót. Hùng nên điều chỉnh thông số nào?',
+                options: [
+                    { text: 'Tăng giá trị Tolerance lên cao hơn (ví dụ từ 20 lên 50–65) để mở rộng dải màu được chọn', correct: true },
+                    { text: 'Giảm giá trị Tolerance xuống còn 1 để công cụ chọn rộng hơn', correct: false },
+                    { text: 'Chuyển sang chế độ Intersect with selection (Shift + Alt)', correct: false },
+                    { text: 'Thu nhỏ đầu cọ bằng phím [ rồi nhấp lại vào đúng điểm cũ', correct: false }
+                ],
+                explanation: 'Tolerance quy định biên độ chênh lệch màu sắc. Khi vùng màu có độ chuyển sắc (xanh nhạt sang xanh đậm), tăng Tolerance sẽ giúp Magic Wand bao phủ toàn bộ dải màu đó.'
+            },
+
+            // --- DẠNG 5: TRẮC NGHIỆM ĐÚNG – SAI (2 CÂU LỚN, MỖI CÂU 4 MỆNH ĐỀ a, b, c, d: 19 -> 20) ---
+            {
+                id: 19,
+                type: 'truefalse',
+                badge: 'Dạng 5: Trắc nghiệm Đúng – Sai (4 ý)',
+                question: 'Cho các nhận định sau về hai công cụ Quick Selection Tool và Magic Wand Tool trong Adobe Photoshop. Hãy xác định mỗi nhận định dưới đây là ĐÚNG hay SAI:',
+                statements: [
+                    {
+                        id: 's1',
+                        text: 'a) Cả hai công cụ Quick Selection Tool và Magic Wand Tool đều nằm chung một nhóm và sử dụng phím tắt W.',
+                        isTrue: true
+                    },
+                    {
+                        id: 's2',
+                        text: 'b) Công cụ Magic Wand Tool chỉ hoạt động tốt khi người dùng giữ chuột và tô vẽ dọc theo đường viền đối tượng.',
+                        isTrue: false
+                    },
+                    {
+                        id: 's3',
+                        text: 'c) Thông số Tolerance càng nhỏ thì Magic Wand Tool càng khắt khe, chỉ chọn các điểm ảnh có màu sắc gần giống hệt vị trí nhấp chuột.',
+                        isTrue: true
+                    },
+                    {
+                        id: 's4',
+                        text: 'd) Nếu bỏ tích chọn Sample All Layers, công cụ Quick Selection Tool chỉ nhận diện màu sắc dựa trên layer đang được chọn hiện tại.',
+                        isTrue: true
+                    }
+                ],
+                explanation: 'Ý (a) Đúng; Ý (b) Sai vì Magic Wand chọn bằng 1 cú nhấp chuột (tô theo viền là Quick Selection); Ý (c) Đúng; Ý (d) Đúng.'
+            },
+            {
+                id: 20,
+                type: 'truefalse',
+                badge: 'Dạng 5: Trắc nghiệm Đúng – Sai (4 ý)',
+                question: 'Khi thực hành điều chỉnh vùng chọn và thay đổi màu sắc đối tượng trong Photoshop (Bài tập Bai14_BT01.psd), hãy xác định các phát biểu sau là ĐÚNG hay SAI:',
+                statements: [
+                    {
+                        id: 's1',
+                        text: 'a) Khi đang chọn vùng áo, nếu bị thiếu một góc tay áo, ta giữ phím Shift và quét thêm để nối liền phần bị thiếu vào vùng chọn.',
+                        isTrue: true
+                    },
+                    {
+                        id: 's2',
+                        text: 'b) Chế độ Subtract from selection (giữ phím Alt) dùng để cộng gộp thêm vùng chọn mới vào vùng chọn ban đầu.',
+                        isTrue: false
+                    },
+                    {
+                        id: 's3',
+                        text: 'c) Tùy chọn Anti-alias giúp làm mềm đường biên vùng chọn, hạn chế hiện tượng gãy khúc bậc thang ở các đường cong.',
+                        isTrue: true
+                    },
+                    {
+                        id: 's4',
+                        text: 'd) Sau khi chọn xong vùng tóc hoặc áo, ta có thể dùng hộp thoại Hue/Saturation (Ctrl + U) để đổi màu mà vẫn giữ được độ tự nhiên của sợi tóc và nếp vải.',
+                        isTrue: true
+                    }
+                ],
+                explanation: 'Ý (a) Đúng; Ý (b) Sai vì Alt (Subtract) dùng để TRỪ BỚT vùng chọn, không phải cộng gộp; Ý (c) Đúng; Ý (d) Đúng.'
+            }
+        ];
+
+        // =========================================================
+        // 3. QUIZ STATE, SHUFFLING & INTERACTION ENGINE
+        // =========================================================
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let viewAllMode = false;
+        let userState = {}; // Stores answers, graded status, score per question id
+        let selectedDragChip = null; // For click-to-place accessibility on TV
+        let activeMatchLeft = null; // For visual line matching
+
+        const MATCH_COLORS = ['#2563eb', '#059669', '#d97706', '#9333ea'];
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function initQuizData() {
+            questions = RAW_QUESTIONS.map(q => {
+                const cloned = JSON.parse(JSON.stringify(q));
+                if (cloned.type === 'mcq') {
+                    cloned.options = shuffleArray(cloned.options);
+                } else if (cloned.type === 'dragdrop') {
+                    cloned.bank = shuffleArray(cloned.bank);
+                } else if (cloned.type === 'matching') {
+                    cloned.rightItems = shuffleArray(cloned.rightItems);
+                }
+                return cloned;
+            });
+
+            userState = {};
+            questions.forEach(q => {
+                userState[q.id] = {
+                    answered: false,
+                    isCorrect: false,
+                    selectedOptionIdx: null,
+                    blanks: {}, // blankId -> word
+                    matches: {}, // leftId -> rightId
+                    tfAnswers: {} // statementId -> true/false
+                };
+            });
+
+            selectedDragChip = null;
+            activeMatchLeft = null;
+            updateScoreHeader();
+            renderNavGrid();
+            renderQuizWorkspace();
+        }
+
+        function resetAndShuffleQuiz() {
+            initQuizData();
+            currentQuestionIndex = 0;
+            renderNavGrid();
+            renderQuizWorkspace();
+        }
+
+        function toggleViewAllMode() {
+            viewAllMode = !viewAllMode;
+            const btnText = document.getElementById('view-all-text');
+            const singleNav = document.getElementById('single-nav-controls');
+            if (viewAllMode) {
+                btnText.textContent = 'Xem từng câu (Màn hình lớn)';
+                singleNav.classList.add('hidden');
+            } else {
+                btnText.textContent = 'Xem tất cả 20 câu';
+                singleNav.classList.remove('hidden');
+            }
+            renderQuizWorkspace();
+        }
+
+        function goToQuestion(idx) {
+            currentQuestionIndex = idx;
+            if (viewAllMode) {
+                const card = document.getElementById(`q-card-${questions[idx].id}`);
+                if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                renderQuizWorkspace();
+            }
+            renderNavGrid();
+        }
+
+        function navigateQuestion(delta) {
+            const next = currentQuestionIndex + delta;
+            if (next >= 0 && next < questions.length) {
+                currentQuestionIndex = next;
+                renderNavGrid();
+                renderQuizWorkspace();
+            }
+        }
+
+        function updateScoreHeader() {
+            let score = 0;
+            let answeredCount = 0;
+            Object.values(userState).forEach(st => {
+                if (st.answered) {
+                    answeredCount++;
+                    if (st.isCorrect) score++;
+                }
+            });
+            document.getElementById('quiz-score').textContent = score;
+            document.getElementById('quiz-answered-count').textContent = answeredCount;
+        }
+
+        function renderNavGrid() {
+            const grid = document.getElementById('question-nav-grid');
+            grid.innerHTML = questions.map((q, idx) => {
+                const st = userState[q.id];
+                let btnClass = 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
+                if (st.answered) {
+                    btnClass = st.isCorrect
+                        ? 'bg-emerald-500 text-white border-emerald-600'
+                        : 'bg-rose-500 text-white border-rose-600';
+                }
+                if (!viewAllMode && idx === currentQuestionIndex) {
+                    btnClass += ' ring-4 ring-indigo-400 scale-105';
+                }
+                return `
+                    <button onclick="goToQuestion(${idx})"
+                        class="py-2 rounded-xl font-extrabold text-sm sm:text-base border-2 transition ${btnClass}">
+                        ${q.id}
+                    </button>
+                `;
+            }).join('');
+
+            const prevBtn = document.getElementById('btn-prev-q');
+            const nextBtn = document.getElementById('btn-next-q');
+            const indicator = document.getElementById('current-q-indicator');
+            if (prevBtn && nextBtn && indicator) {
+                prevBtn.disabled = currentQuestionIndex === 0;
+                nextBtn.disabled = currentQuestionIndex === questions.length - 1;
+                indicator.textContent = currentQuestionIndex + 1;
+            }
+        }
+
+        function renderQuizWorkspace() {
+            const container = document.getElementById('quiz-workspace');
+            const toRender = viewAllMode ? questions : [questions[currentQuestionIndex]];
+            container.innerHTML = toRender.map(q => buildQuestionHTML(q)).join('');
+            setTimeout(redrawAllMatchLines, 30);
+        }
+
+        function buildQuestionHTML(q) {
+            const st = userState[q.id];
+            let bodyHTML = '';
+
+            if (q.type === 'mcq') {
+                bodyHTML = buildMCQBody(q, st);
+            } else if (q.type === 'dragdrop') {
+                bodyHTML = buildDragDropBody(q, st);
+            } else if (q.type === 'matching') {
+                bodyHTML = buildMatchingBody(q, st);
+            } else if (q.type === 'truefalse') {
+                bodyHTML = buildTrueFalseBody(q, st);
+            }
+
+            // Instant Feedback Box
+            let feedbackHTML = '';
+            if (st.answered) {
+                const bannerBg = st.isCorrect
+                    ? 'bg-emerald-50 border-emerald-500 text-emerald-950'
+                    : 'bg-rose-50 border-rose-500 text-rose-950';
+                const iconHTML = st.isCorrect
+                    ? '<i class="fa-solid fa-circle-check text-3xl text-emerald-600"></i>'
+                    : '<i class="fa-solid fa-circle-xmark text-3xl text-rose-600"></i>';
+                const titleText = st.isCorrect
+                    ? 'CHÍNH XÁC! Chúc mừng em đã trả lời đúng!'
+                    : 'CHƯA CHÍNH XÁC! Hãy xem giải thích chi tiết bên dưới nhé:';
+
+                feedbackHTML = `
+                    <div class="animate-pop mt-5 p-4 sm:p-5 rounded-2xl border-l-8 ${bannerBg} shadow-sm flex items-start gap-4">
+                        <div class="shrink-0 mt-0.5">${iconHTML}</div>
+                        <div>
+                            <div class="font-extrabold text-lg">${titleText}</div>
+                            <p class="mt-1 font-medium leading-relaxed">
+                                <strong class="underline">Giải thích:</strong> ${q.explanation}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <article id="q-card-${q.id}" class="bg-white rounded-3xl p-5 sm:p-7 shadow-lg border-2 border-slate-200 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="px-4 py-1.5 rounded-xl bg-indigo-600 text-white font-extrabold shadow-sm">
+                                Câu ${q.id}
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold sub-text">
+                                ${q.badge}
+                            </span>
+                        </div>
+                        ${st.answered ? (st.isCorrect
+                            ? '<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold sub-text"><i class="fa-solid fa-check mr-1"></i>Đúng (+1 điểm)</span>'
+                            : '<span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-extrabold sub-text"><i class="fa-solid fa-xmark mr-1"></i>Sai (0 điểm)</span>')
+                            : '<span class="sub-text text-slate-400 font-semibold">Chọn đáp án để xem kết quả ngay</span>'}
+                    </div>
+
+                    <h3 class="font-extrabold text-slate-900 leading-snug">
+                        ${q.question || q.instruction}
+                    </h3>
+
+                    <div>${bodyHTML}</div>
+
+                    ${feedbackHTML}
+                </article>
+            `;
+        }
+
+        // ---------------------------------------------------------
+        // DẠNG 1 & 4: MULTIPLE CHOICE (4 OPTIONS)
+        // ---------------------------------------------------------
+        function buildMCQBody(q, st) {
+            const labels = ['A', 'B', 'C', 'D'];
+            return `
+                <div class="grid grid-cols-1 gap-3.5">
+                    ${q.options.map((opt, idx) => {
+                        let cardStyle = 'bg-slate-50 hover:bg-indigo-50 border-slate-300 hover:border-indigo-400 text-slate-800';
+                        let badgeStyle = 'bg-white border-2 border-slate-300 text-slate-700';
+                        let statusIcon = '';
+
+                        if (st.answered) {
+                            if (opt.correct) {
+                                cardStyle = 'bg-emerald-100 border-emerald-500 text-emerald-950 font-bold ring-2 ring-emerald-400';
+                                badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+                                statusIcon = '<i class="fa-solid fa-circle-check text-2xl text-emerald-600 ml-auto shrink-0"></i>';
+                            } else if (st.selectedOptionIdx === idx && !opt.correct) {
+                                cardStyle = 'bg-rose-100 border-rose-500 text-rose-950 font-bold';
+                                badgeStyle = 'bg-rose-600 text-white border-rose-600';
+                                statusIcon = '<i class="fa-solid fa-circle-xmark text-2xl text-rose-600 ml-auto shrink-0"></i>';
+                            } else {
+                                cardStyle = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+                            }
+                        }
+
+                        return `
+                            <button onclick="handleMCQSelect(${q.id}, ${idx})" ${st.answered ? 'disabled' : ''}
+                                class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-4 ${cardStyle}">
+                                <span class="w-11 h-11 rounded-xl flex items-center justify-center font-extrabold text-lg shrink-0 ${badgeStyle}">
+                                    ${labels[idx]}
+                                </span>
+                                <span class="flex-1 leading-snug">${opt.text}</span>
+                                ${statusIcon}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function handleMCQSelect(qId, optIdx) {
+            const q = questions.find(item => item.id === qId);
+            const st = userState[qId];
+            if (st.answered) return;
+
+            st.answered = true;
+            st.selectedOptionIdx = optIdx;
+            st.isCorrect = q.options[optIdx].correct;
+
+            playFeedbackSound(st.isCorrect);
+            updateScoreHeader();
+            renderNavGrid();
+            renderQuizWorkspace();
+        }
+
+        // ---------------------------------------------------------
+        // DẠNG 2: DRAG & DROP / TAP-TO-PLACE INTO BLANKS
+        // ---------------------------------------------------------
+        function buildDragDropBody(q, st) {
+            const usedWords = Object.values(st.blanks);
+
+            // Word Bank Chips
+            const bankHTML = `
+                <div class="bg-indigo-50/80 p-4 rounded-2xl border-2 border-dashed border-indigo-300 mb-5">
+                    <div class="sub-text font-bold text-indigo-900 mb-2.5 flex items-center gap-2">
+                        <i class="fa-solid fa-hand-pointer text-indigo-600"></i>
+                        <span>Kho thẻ từ khóa (Kéo thẻ thả vào ô trống, hoặc chạm chọn thẻ rồi chạm ô trống):</span>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        ${q.bank.map(item => {
+                            const isUsed = usedWords.includes(item.text);
+                            const isSelected = selectedDragChip && selectedDragChip.qId === q.id && selectedDragChip.word === item.text;
+                            let chipStyle = 'bg-white border-indigo-400 text-indigo-950 shadow-sm hover:bg-indigo-100';
+                            if (isUsed) {
+                                chipStyle = 'bg-slate-200 border-slate-300 text-slate-400 opacity-50 pointer-events-none';
+                            } else if (isSelected) {
+                                chipStyle = 'bg-amber-300 border-amber-600 text-slate-950 ring-4 ring-amber-400';
+                            }
+                            return `
+                                <div draggable="${!st.answered && !isUsed}"
+                                    ondragstart="onDragStartWord(event, ${q.id}, '${item.text.replace(/'/g, "\\'")}')"
+                                    onclick="onClickWordChip(${q.id}, '${item.text.replace(/'/g, "\\'")}')"
+                                    class="drag-chip px-4 py-2.5 rounded-xl border-2 font-bold flex items-center gap-2 ${chipStyle}">
+                                    <i class="fa-solid ${item.icon} text-indigo-600"></i>
+                                    <span>${item.text}</span>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+
+            // Sentence with Drop Zones
+            const sentenceHTML = q.segments.map(seg => {
+                if (typeof seg === 'string') {
+                    return `<span>${seg}</span>`;
+                }
+                const filledWord = st.blanks[seg.blankId];
+                let zoneStyle = 'bg-slate-100 border-2 border-dashed border-slate-400 text-slate-400 hover:border-indigo-500 cursor-pointer';
+                let content = '<span class="text-sm font-semibold px-2">[Thả từ vào đây]</span>';
+
+                if (filledWord) {
+                    zoneStyle = 'bg-indigo-100 border-2 border-indigo-500 text-indigo-950 font-extrabold cursor-pointer shadow-sm';
+                    content = `<span class="px-3 py-1">${filledWord}</span>`;
+                }
+
+                if (st.answered) {
+                    const isBlankRight = filledWord === seg.answer;
+                    if (isBlankRight) {
+                        zoneStyle = 'bg-emerald-100 border-2 border-emerald-600 text-emerald-950 font-extrabold';
+                        content = `<span class="px-3 py-1"><i class="fa-solid fa-check text-emerald-600 mr-1"></i>${filledWord}</span>`;
+                    } else {
+                        zoneStyle = 'bg-rose-100 border-2 border-rose-600 text-rose-950 font-extrabold';
+                        content = `<span class="px-3 py-1"><i class="fa-solid fa-xmark text-rose-600 mr-1"></i>${filledWord || 'Trống'} <span class="text-xs text-emerald-700 font-bold">(Đúng: ${seg.answer})</span></span>`;
+                    }
+                }
+
+                return `
+                    <span ondragover="onDragOverZone(event)"
+                        ondragleave="onDragLeaveZone(event)"
+                        ondrop="onDropOnZone(event, ${q.id}, '${seg.blankId}')"
+                        onclick="onClickBlankZone(${q.id}, '${seg.blankId}')"
+                        class="drop-zone rounded-xl mx-1 my-1 px-2 ${zoneStyle}">
+                        ${content}
+                    </span>
+                `;
+            }).join('');
+
+            const actionHTML = !st.answered ? `
+                <div class="mt-5 flex flex-wrap items-center gap-3">
+                    <button onclick="checkDragDropAnswer(${q.id})"
+                        class="px-6 py-3 rounded-xl font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md flex items-center gap-2 transition">
+                        <i class="fa-solid fa-check-double"></i>
+                        <span>Kiểm tra đáp án</span>
+                    </button>
+                    <button onclick="clearDragDrop(${q.id})"
+                        class="px-4 py-3 rounded-xl font-bold bg-slate-200 hover:bg-slate-300 text-slate-700 transition">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Xóa làm lại
+                    </button>
+                </div>
+            ` : '';
+
+            return `
+                ${bankHTML}
+                <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 leading-loose font-medium text-slate-800">
+                    ${sentenceHTML}
+                </div>
+                ${actionHTML}
+            `;
+        }
+
+        function onDragStartWord(ev, qId, word) {
+            ev.dataTransfer.setData('text/plain', JSON.stringify({ qId, word }));
+            selectedDragChip = { qId, word };
+        }
+
+        function onDragOverZone(ev) {
+            ev.preventDefault();
+            ev.currentTarget.classList.add('drag-over');
+        }
+
+        function onDragLeaveZone(ev) {
+            ev.currentTarget.classList.remove('drag-over');
+        }
+
+        function onDropOnZone(ev, qId, blankId) {
+            ev.preventDefault();
+            ev.currentTarget.classList.remove('drag-over');
+            if (userState[qId].answered) return;
+            try {
+                const payload = JSON.parse(ev.dataTransfer.getData('text/plain'));
+                if (payload.qId === qId) {
+                    userState[qId].blanks[blankId] = payload.word;
+                    selectedDragChip = null;
+                    renderQuizWorkspace();
+                }
+            } catch (e) {}
+        }
+
+        function onClickWordChip(qId, word) {
+            if (userState[qId].answered) return;
+            if (selectedDragChip && selectedDragChip.qId === qId && selectedDragChip.word === word) {
+                selectedDragChip = null;
+            } else {
+                selectedDragChip = { qId, word };
+            }
+            renderQuizWorkspace();
+        }
+
+        function onClickBlankZone(qId, blankId) {
+            const st = userState[qId];
+            if (st.answered) return;
+            if (selectedDragChip && selectedDragChip.qId === qId) {
+                st.blanks[blankId] = selectedDragChip.word;
+                selectedDragChip = null;
+            } else if (st.blanks[blankId]) {
+                // Tap filled blank to remove word back to bank
+                delete st.blanks[blankId];
+            }
+            renderQuizWorkspace();
+        }
+
+        function clearDragDrop(qId) {
+            if (userState[qId].answered) return;
+            userState[qId].blanks = {};
+            selectedDragChip = null;
+            renderQuizWorkspace();
+        }
+
+        function checkDragDropAnswer(qId) {
+            const q = questions.find(item => item.id === qId);
+            const st = userState[qId];
+            const blankSegments = q.segments.filter(s => typeof s === 'object');
+
+            // Ensure all blanks filled
+            const allFilled = blankSegments.every(s => Boolean(st.blanks[s.blankId]));
+            if (!allFilled) {
+                showInlineToast(qId, 'Em hãy điền đầy đủ tất cả các ô trống trước khi bấm kiểm tra nhé!');
+                return;
+            }
+
+            const allCorrect = blankSegments.every(s => st.blanks[s.blankId] === s.answer);
+            st.answered = true;
+            st.isCorrect = allCorrect;
+
+            playFeedbackSound(st.isCorrect);
+            updateScoreHeader();
+            renderNavGrid();
+            renderQuizWorkspace();
+        }
+
+        // ---------------------------------------------------------
+        // DẠNG 3: VISUAL LINE MATCHING (NỐI CỘT A VỚI CỘT B)
+        // ---------------------------------------------------------
+        function buildMatchingBody(q, st) {
+            const leftIds = q.leftItems.map(i => i.id);
+
+            return `
+                <div class="relative select-none" id="match-wrapper-${q.id}">
+                    <!-- SVG Overlay for Visual Connecting Lines -->
+                    <svg id="match-svg-${q.id}" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch relative z-20">
+                        <!-- Column A -->
+                        <div class="md:col-span-5 space-y-3">
+                            <div class="text-center font-extrabold text-indigo-900 bg-indigo-100 py-2 rounded-xl border border-indigo-200">
+                                CỘT A
+                            </div>
+                            ${q.leftItems.map((item, idx) => {
+                                const color = MATCH_COLORS[idx % MATCH_COLORS.length];
+                                const isActive = activeMatchLeft && activeMatchLeft.qId === q.id && activeMatchLeft.leftId === item.id;
+                                const isMatched = Boolean(st.matches[item.id]);
+                                let borderStyle = 'border-slate-300 bg-slate-50 hover:border-indigo-500';
+                                if (isActive) {
+                                    borderStyle = 'border-amber-500 bg-amber-100 ring-4 ring-amber-300';
+                                } else if (isMatched) {
+                                    borderStyle = 'border-indigo-500 bg-indigo-50';
+                                }
+                                return `
+                                    <div id="match-node-${q.id}-${item.id}"
+                                        onclick="onClickMatchLeft(${q.id}, '${item.id}')"
+                                        class="p-3.5 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between gap-3 ${borderStyle}">
+                                        <div class="flex items-center gap-2.5 font-bold text-slate-800">
+                                            <i class="fa-solid ${item.icon}" style="color:${color}"></i>
+                                            <span>${item.text}</span>
+                                        </div>
+                                        <span class="w-5 h-5 rounded-full border-2 border-white shadow shrink-0" style="background:${color}"></span>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <!-- Middle Spacer for Lines -->
+                        <div class="hidden md:flex md:col-span-2 items-center justify-center text-slate-300">
+                            <i class="fa-solid fa-arrows-left-right text-2xl"></i>
+                        </div>
+
+                        <!-- Column B -->
+                        <div class="md:col-span-5 space-y-3">
+                            <div class="text-center font-extrabold text-purple-900 bg-purple-100 py-2 rounded-xl border border-purple-200">
+                                CỘT B
+                            </div>
+                            ${q.rightItems.map(item => {
+                                // Find if any leftItem is matched to this rightItem
+                                const matchedLeftId = Object.keys(st.matches).find(lId => st.matches[lId] === item.id);
+                                const leftIdx = matchedLeftId ? leftIds.indexOf(matchedLeftId) : -1;
+                                const color = leftIdx >= 0 ? MATCH_COLORS[leftIdx % MATCH_COLORS.length] : '#cbd5e1';
+
+                                let boxStyle = 'border-slate-300 bg-white hover:border-purple-500';
+                                let statusBadge = '';
+
+                                if (st.answered && matchedLeftId) {
+                                    const isPairRight = item.matchTo === matchedLeftId;
+                                    boxStyle = isPairRight
+                                        ? 'border-emerald-500 bg-emerald-50 text-emerald-950'
+                                        : 'border-rose-500 bg-rose-50 text-rose-950';
+                                    statusBadge = isPairRight
+                                        ? '<i class="fa-solid fa-circle-check text-emerald-600 text-xl shrink-0"></i>'
+                                        : '<i class="fa-solid fa-circle-xmark text-rose-600 text-xl shrink-0"></i>';
+                                } else if (matchedLeftId) {
+                                    boxStyle = 'border-purple-500 bg-purple-50';
+                                }
+
+                                return `
+                                    <div id="match-node-${q.id}-${item.id}"
+                                        onclick="onClickMatchRight(${q.id}, '${item.id}')"
+                                        class="p-3.5 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between gap-3 ${boxStyle}">
+                                        <span class="w-5 h-5 rounded-full border-2 border-white shadow shrink-0" style="background:${color}"></span>
+                                        <span class="flex-1 font-medium text-slate-800 leading-snug">${item.text}</span>
+                                        ${statusBadge}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                ${!st.answered ? `
+                    <div class="mt-5 flex flex-wrap items-center gap-3">
+                        <button onclick="checkMatchingAnswer(${q.id})"
+                            class="px-6 py-3 rounded-xl font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md flex items-center gap-2 transition">
+                            <i class="fa-solid fa-check-double"></i>
+                            <span>Kiểm tra đường nối</span>
+                        </button>
+                        <button onclick="resetMatching(${q.id})"
+                            class="px-4 py-3 rounded-xl font-bold bg-slate-200 hover:bg-slate-300 text-slate-700 transition">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Nối lại từ đầu
+                        </button>
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function onClickMatchLeft(qId, leftId) {
+            if (userState[qId].answered) return;
+            if (activeMatchLeft && activeMatchLeft.qId === qId && activeMatchLeft.leftId === leftId) {
+                activeMatchLeft = null;
+            } else {
+                activeMatchLeft = { qId, leftId };
+            }
+            renderQuizWorkspace();
+        }
+
+        function onClickMatchRight(qId, rightId) {
+            const st = userState[qId];
+            if (st.answered) return;
+            if (activeMatchLeft && activeMatchLeft.qId === qId) {
+                // Remove any existing match pointing to this rightId
+                Object.keys(st.matches).forEach(lKey => {
+                    if (st.matches[lKey] === rightId) delete st.matches[lKey];
+                });
+                st.matches[activeMatchLeft.leftId] = rightId;
+                activeMatchLeft = null;
+                renderQuizWorkspace();
+            } else {
+                showInlineToast(qId, 'Em hãy nhấp chọn một mục ở Cột A trước, sau đó nhấp vào mục tương ứng ở Cột B để nối!');
+            }
+        }
+
+        function resetMatching(qId) {
+            if (userState[qId].answered) return;
+            userState[qId].matches = {};
+            activeMatchLeft = null;
+            renderQuizWorkspace();
+        }
+
+        function checkMatchingAnswer(qId) {
+            const q = questions.find(item => item.id === qId);
+            const st = userState[qId];
+            if (Object.keys(st.matches).length < q.leftItems.length) {
+                showInlineToast(qId, 'Em hãy nối đủ cả 4 cặp giữa Cột A và Cột B trước khi kiểm tra nhé!');
+                return;
+            }
+
+            let allCorrect = true;
+            q.rightItems.forEach(rItem => {
+                if (st.matches[rItem.matchTo] !== rItem.id) {
+                    allCorrect = false;
+                }
+            });
+
+            st.answered = true;
+            st.isCorrect = allCorrect;
+            playFeedbackSound(st.isCorrect);
+            updateScoreHeader();
+            renderNavGrid();
+            renderQuizWorkspace();
+        }
+
+        function redrawAllMatchLines() {
+            questions.forEach(q => {
+                if (q.type !== 'matching') return;
+                const svg = document.getElementById(`match-svg-${q.id}`);
+                const wrapper = document.getElementById(`match-wrapper-${q.id}`);
+                if (!svg || !wrapper) return;
+
+                const wrapRect = wrapper.getBoundingClientRect();
+                const st = userState[q.id];
+                let pathsHTML = '';
+
+                q.leftItems.forEach((lItem, idx) => {
+                    const rId = st.matches[lItem.id];
+                    if (!rId) return;
+                    const lEl = document.getElementById(`match-node-${q.id}-${lItem.id}`);
+                    const rEl = document.getElementById(`match-node-${q.id}-${rId}`);
+                    if (!lEl || !rEl) return;
+
+                    const lRect = lEl.getBoundingClientRect();
+                    const rRect = rEl.getBoundingClientRect();
+
+                    const x1 = lRect.right - wrapRect.left - 8;
+                    const y1 = lRect.top + lRect.height / 2 - wrapRect.top;
+                    const x2 = rRect.left - wrapRect.left + 8;
+                    const y2 = rRect.top + rRect.height / 2 - wrapRect.top;
+
+                    let strokeColor = MATCH_COLORS[idx % MATCH_COLORS.length];
+                    if (st.answered) {
+                        const rObj = q.rightItems.find(r => r.id === rId);
+                        strokeColor = (rObj && rObj.matchTo === lItem.id) ? '#10b981' : '#f43f5e';
+                    }
+
+                    const cx1 = x1 + (x2 - x1) * 0.45;
+                    const cx2 = x2 - (x2 - x1) * 0.45;
+                    pathsHTML += `<path d="M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}" stroke="${strokeColor}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+                });
+
+                svg.innerHTML = pathsHTML;
+            });
+        }
+
+        window.addEventListener('resize', redrawAllMatchLines);
+
+        // ---------------------------------------------------------
+        // DẠNG 5: TRUE / FALSE (4 STATEMENTS PER QUESTION)
+        // ---------------------------------------------------------
+        function buildTrueFalseBody(q, st) {
+            return `
+                <div class="space-y-3">
+                    ${q.statements.map(stmt => {
+                        const chosen = st.tfAnswers[stmt.id]; // true, false, or undefined
+                        let rowBg = 'bg-slate-50 border-slate-200';
+                        let resultBadge = '';
+
+                        if (st.answered) {
+                            const isStmtRight = chosen === stmt.isTrue;
+                            rowBg = isStmtRight ? 'bg-emerald-50 border-emerald-400' : 'bg-rose-50 border-rose-400';
+                            resultBadge = isStmtRight
+                                ? `<span class="text-xs font-extrabold text-emerald-700 bg-emerald-200 px-2.5 py-1 rounded-lg">Đúng ý này</span>`
+                                : `<span class="text-xs font-extrabold text-rose-700 bg-rose-200 px-2.5 py-1 rounded-lg">Đáp án: ${stmt.isTrue ? 'ĐÚNG' : 'SAI'}</span>`;
+                        }
+
+                        const trueBtnClass = chosen === true
+                            ? 'bg-emerald-600 text-white border-emerald-700 shadow'
+                            : 'bg-white text-slate-700 border-slate-300 hover:bg-emerald-50';
+                        const falseBtnClass = chosen === false
+                            ? 'bg-rose-600 text-white border-rose-700 shadow'
+                            : 'bg-white text-slate-700 border-slate-300 hover:bg-rose-50';
+
+                        return `
+                            <div class="p-4 rounded-2xl border-2 flex flex-wrap items-center justify-between gap-4 ${rowBg}">
+                                <div class="flex-1 font-medium text-slate-800 leading-snug">
+                                    ${stmt.text}
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    ${resultBadge}
+                                    <button onclick="selectTFStatement(${q.id}, '${stmt.id}', true)" ${st.answered ? 'disabled' : ''}
+                                        class="px-5 py-2.5 rounded-xl font-extrabold border-2 transition ${trueBtnClass}">
+                                        ĐÚNG
+                                    </button>
+                                    <button onclick="selectTFStatement(${q.id}, '${stmt.id}', false)" ${st.answered ? 'disabled' : ''}
+                                        class="px-5 py-2.5 rounded-xl font-extrabold border-2 transition ${falseBtnClass}">
+                                        SAI
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+
+                ${!st.answered ? `
+                    <div class="mt-5">
+                        <button onclick="checkTrueFalseAnswer(${q.id})"
+                            class="px-6 py-3 rounded-xl font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md flex items-center gap-2 transition">
+                            <i class="fa-solid fa-check-double"></i>
+                            <span>Kiểm tra đáp án Đúng – Sai</span>
+                        </button>
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function selectTFStatement(qId, stmtId, val) {
+            if (userState[qId].answered) return;
+            userState[qId].tfAnswers[stmtId] = val;
+            renderQuizWorkspace();
+        }
+
+        function checkTrueFalseAnswer(qId) {
+            const q = questions.find(item => item.id === qId);
+            const st = userState[qId];
+            const allPicked = q.statements.every(s => typeof st.tfAnswers[s.id] === 'boolean');
+            if (!allPicked) {
+                showInlineToast(qId, 'Em hãy chọn ĐÚNG hoặc SAI cho cả 4 mệnh đề a, b, c, d trước khi kiểm tra nhé!');
+                return;
+            }
+
+            const allCorrect = q.statements.every(s => st.tfAnswers[s.id] === s.isTrue);
+            st.answered = true;
+            st.isCorrect = allCorrect;
+
+            playFeedbackSound(st.isCorrect);
+            updateScoreHeader();
+            renderNavGrid();
+            renderQuizWorkspace();
+        }
+
+        // Custom Non-Blocking Inline Warning Message (Never uses alert())
+        function showInlineToast(qId, message) {
+            const card = document.getElementById(`q-card-${qId}`);
+            if (!card) return;
+            let toast = card.querySelector('.inline-warning-toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.className = 'inline-warning-toast animate-pop mt-3 p-3.5 rounded-xl bg-amber-100 border-2 border-amber-400 text-amber-950 font-bold flex items-center gap-2';
+                card.appendChild(toast);
+            }
+            toast.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-600 text-xl"></i><span>${message}</span>`;
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => {
+                if (toast && toast.parentNode) toast.remove();
+            }, 3500);
+        }
+
+        // Initialize Quiz on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            initQuizData();
+        });
+    </script>
+</body>
+</html>

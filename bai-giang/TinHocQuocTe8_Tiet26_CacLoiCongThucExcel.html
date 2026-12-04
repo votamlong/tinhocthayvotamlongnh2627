@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tin học Quốc tế 8 - Tiết 26: Các Lỗi Công Thức Trong Excel (Hàm 4)</title>
+<style>
+  :root {
+    --primary: #7f1d1d;
+    --primary-mid: #b91c1c;
+    --primary-light: #fee2e2;
+    --excel-green: #14532d;
+    --excel-light: #dcfce7;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --success: #059669;
+    --danger: #dc2626;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --font-scale: 1;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: calc(19px * var(--font-scale));
+    padding-bottom: 80px;
+  }
+
+  /* Thanh điều khiển trên cùng tối ưu cho Tivi lớp học */
+  .tv-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #450a0a, #991b1b);
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+
+  .tv-title {
+    font-weight: 800;
+    font-size: 1.12rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tv-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-tv {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.35);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-tv:hover, .btn-tv.active {
+    background: #fbbf24;
+    border-color: #fbbf24;
+    color: #450a0a;
+    transform: translateY(-1px);
+  }
+
+  .btn-board {
+    background: #15803d;
+    border-color: #4ade80;
+    color: #fff;
+  }
+  .btn-board:hover {
+    background: #166534;
+    color: #fff;
+  }
+
+  /* Tabs điều hướng chính */
+  .nav-tabs {
+    max-width: 1380px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 260px;
+    padding: 18px 24px;
+    font-size: calc(1.15rem * var(--font-scale));
+    font-weight: 800;
+    border: 3px solid var(--border);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--primary);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(127, 29, 29, 0.3);
+  }
+
+  .container {
+    max-width: 1380px;
+    margin: 24px auto;
+    padding: 0 20px;
+  }
+
+  .section-panel {
+    display: none;
+  }
+  .section-panel.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Thẻ nội dung lý thuyết */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 2px solid #cbd5e1;
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+    color: white;
+    border-radius: 22px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 25px rgba(127, 29, 29, 0.25);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: #fbbf24;
+    color: #450a0a;
+    font-weight: 800;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.9em;
+    margin-bottom: 12px;
+  }
+
+  .hero-banner h1 {
+    font-size: calc(2rem * var(--font-scale));
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .section-heading {
+    font-size: calc(1.55rem * var(--font-scale));
+    color: var(--primary);
+    border-left: 8px solid var(--accent);
+    padding-left: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn-zoom-section {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 2px solid #fca5a5;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-zoom-section:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* Khung ghi bài chuẩn cho học sinh chép */
+  .copy-notebook {
+    background: #fffbeb;
+    border: 3px dashed #f59e0b;
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+
+  .copy-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #d97706;
+    color: #fff;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    margin-bottom: 14px;
+  }
+
+  .copy-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .copy-list li {
+    position: relative;
+    padding-left: 34px;
+    margin-bottom: 14px;
+    font-size: calc(1.1rem * var(--font-scale));
+  }
+
+  .copy-list li::before {
+    content: "✍️";
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .err-chip {
+    display: inline-block;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 2px solid #f87171;
+    font-family: Consolas, monospace;
+    font-weight: 900;
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-size: 0.95em;
+  }
+
+  .kbd-tag {
+    display: inline-block;
+    background: #1e293b;
+    color: #f8fafc;
+    font-family: Consolas, monospace;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 6px;
+    border-bottom: 3px solid #64748b;
+    font-size: 0.92em;
+  }
+
+  .formula-compare {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .box-wrong {
+    background: #fef2f2;
+    border: 2px solid #ef4444;
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .box-wrong h4 {
+    color: #b91c1c;
+    margin-bottom: 6px;
+  }
+
+  .box-right {
+    background: #f0fdf4;
+    border: 2px solid #10b981;
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .box-right h4 {
+    color: #047857;
+    margin-bottom: 6px;
+  }
+
+  .code-pill {
+    font-family: Consolas, monospace;
+    font-weight: 800;
+    font-size: calc(1.15rem * var(--font-scale));
+    background: #0f172a;
+    color: #fde047;
+    padding: 8px 14px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 6px;
+  }
+
+  /* Khung ví dụ thực tế */
+  .example-box {
+    background: #f0fdf4;
+    border-left: 6px solid #10b981;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 16px;
+  }
+
+  .example-title {
+    font-weight: 800;
+    color: #065f46;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: calc(1.12rem * var(--font-scale));
+  }
+
+  /* Bảng Excel mô phỏng trực quan trên Tivi */
+  .excel-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: calc(1.02rem * var(--font-scale));
+    background: #fff;
+  }
+  .excel-table th.col-header {
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 800;
+    text-align: center;
+    border: 2px solid #94a3b8;
+    padding: 8px 10px;
+  }
+  .excel-table td.row-header {
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 800;
+    text-align: center;
+    border: 2px solid #94a3b8;
+    width: 46px;
+  }
+  .excel-table th.tbl-title {
+    background: #15803d;
+    color: #fff;
+    font-weight: 800;
+    padding: 12px 14px;
+    border: 2px solid #94a3b8;
+    text-align: center;
+  }
+  .excel-table td {
+    border: 1px solid #94a3b8;
+    padding: 11px 12px;
+    text-align: center;
+  }
+  .excel-table td.left {
+    text-align: left;
+  }
+
+  /* Bảng lý thuyết chuẩn */
+  .tv-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: calc(1.05rem * var(--font-scale));
+  }
+  .tv-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 16px;
+    text-align: left;
+  }
+  .tv-table td {
+    border: 2px solid #cbd5e1;
+    padding: 14px 16px;
+    background: #fff;
+    vertical-align: top;
+  }
+
+  /* CHẾ ĐỘ BẢNG TO TO CHIẾU TIVI (FULLSCREEN CHALKBOARD MODE) */
+  .board-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #0b291e;
+    color: #f8fafc;
+    padding: 34px 48px;
+    overflow-y: auto;
+    flex-direction: column;
+  }
+  .board-modal.open {
+    display: flex;
+  }
+  .board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid rgba(255,255,255,0.25);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .board-header h2 {
+    color: #fde047;
+    font-size: 2.05rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .board-nav {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .btn-chalk {
+    background: #fde047;
+    color: #0b291e;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-chalk-close {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .board-content {
+    flex: 1;
+    font-size: 2.05rem;
+    line-height: 1.72;
+    max-width: 1460px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .board-content h3 {
+    color: #7dd3fc;
+    font-size: 2.3rem;
+    margin-bottom: 20px;
+    border-left: 10px solid #fde047;
+    padding-left: 20px;
+  }
+  .board-content ul {
+    list-style: none;
+  }
+  .board-content li {
+    margin-bottom: 18px;
+    padding-left: 44px;
+    position: relative;
+  }
+  .board-content li::before {
+    content: "✦";
+    color: #fde047;
+    position: absolute;
+    left: 0;
+  }
+  .board-highlight {
+    color: #fde047;
+    font-weight: 800;
+  }
+
+  /* PHẦN THỰC HÀNH */
+  .practice-card {
+    border: 3px solid #fca5a5;
+    background: #fef2f2;
+    border-radius: 18px;
+    padding: 26px;
+    margin-bottom: 24px;
+  }
+  .practice-badge {
+    background: #b91c1c;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 800;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .toggle-sample-btn {
+    background: #15803d;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 14px;
+  }
+  .sample-answer {
+    display: none;
+    background: #fff;
+    border: 2px solid #16a34a;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 14px;
+  }
+  .sample-answer.show {
+    display: block;
+  }
+
+  /* PHẦN TRẮC NGHIỆM 20 CÂU TƯƠNG TÁC */
+  .quiz-header-bar {
+    background: #fff;
+    border: 3px solid var(--primary);
+    border-radius: 18px;
+    padding: 20px 28px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .score-pill {
+    background: var(--primary);
+    color: #fff;
+    font-size: calc(1.25rem * var(--font-scale));
+    font-weight: 800;
+    padding: 12px 24px;
+    border-radius: 14px;
+  }
+
+  .quiz-item {
+    background: #fff;
+    border: 3px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 26px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    transition: border-color 0.3s;
+  }
+
+  .quiz-item.answered-correct {
+    border-color: var(--success);
+    background: #f0fdf4;
+  }
+  .quiz-item.answered-wrong {
+    border-color: var(--danger);
+    background: #fef2f2;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .q-num {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    padding: 6px 16px;
+    border-radius: 10px;
+    font-size: calc(1.05rem * var(--font-scale));
+  }
+
+  .q-type {
+    background: var(--accent-light);
+    color: #92400e;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+
+  .q-text {
+    font-size: calc(1.25rem * var(--font-scale));
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #0f172a;
+  }
+
+  /* Nút chọn trắc nghiệm to rõ cho màn hình cảm ứng / tivi */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .opt-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px 22px;
+    font-size: calc(1.15rem * var(--font-scale));
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: #fee2e2;
+    border-color: #dc2626;
+    transform: translateX(4px);
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 800;
+  }
+
+  .opt-btn.correct {
+    background: #d1fae5 !important;
+    border-color: #059669 !important;
+    color: #064e3b !important;
+  }
+  .opt-btn.correct .opt-letter {
+    background: #059669;
+    color: #fff;
+  }
+
+  .opt-btn.wrong {
+    background: #fee2e2 !important;
+    border-color: #dc2626 !important;
+    color: #7f1d1d !important;
+  }
+  .opt-btn.wrong .opt-letter {
+    background: #dc2626;
+    color: #fff;
+  }
+
+  /* Kéo thả & Chạm thả trên Tivi */
+  .drag-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 14px;
+    border: 2px dashed #94a3b8;
+    margin-bottom: 18px;
+    min-height: 68px;
+  }
+
+  .drag-chip {
+    background: #fff;
+    border: 3px solid #b91c1c;
+    color: #7f1d1d;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: calc(1.1rem * var(--font-scale));
+    cursor: grab;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+    transition: all 0.15s;
+  }
+
+  .drag-chip.selected-chip {
+    background: #fef08a;
+    border-color: #d97706;
+    transform: scale(1.05);
+  }
+
+  .drag-chip.used {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .blank-sentence {
+    font-size: calc(1.2rem * var(--font-scale));
+    line-height: 2.3;
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 14px;
+    border: 2px solid #e2e8f0;
+  }
+
+  .drop-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 195px;
+    min-height: 46px;
+    padding: 4px 14px;
+    margin: 0 6px;
+    border-bottom: 4px solid #b91c1c;
+    background: #fee2e2;
+    border-radius: 8px;
+    font-weight: 800;
+    color: #7f1d1d;
+    cursor: pointer;
+    vertical-align: middle;
+  }
+
+  .drop-slot.filled {
+    background: #fecaca;
+    border-color: #991b1b;
+  }
+  .drop-slot.slot-correct {
+    background: #d1fae5;
+    border-color: #059669;
+    color: #065f46;
+  }
+  .drop-slot.slot-wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #991b1b;
+  }
+
+  /* Nối cột A - B trực quan bằng SVG */
+  .match-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 16px 0;
+  }
+  .match-col {
+    width: 44%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 2;
+  }
+  .match-node {
+    background: #f8fafc;
+    border: 3px solid #94a3b8;
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: calc(1.1rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: all 0.2s;
+  }
+  .match-node.active-node {
+    background: #fef08a;
+    border-color: #d97706;
+    transform: scale(1.02);
+  }
+  .match-node.matched-node {
+    background: #fee2e2;
+    border-color: #dc2626;
+  }
+  .match-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Đúng Sai nhiều mệnh đề */
+  .tf-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+  }
+  .tf-table th, .tf-table td {
+    border: 2px solid #cbd5e1;
+    padding: 14px 16px;
+    font-size: calc(1.1rem * var(--font-scale));
+  }
+  .tf-table th {
+    background: #f1f5f9;
+  }
+  .tf-btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 2px solid #94a3b8;
+    background: #fff;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 0 4px;
+  }
+  .tf-btn.selected {
+    background: #b91c1c;
+    color: #fff;
+    border-color: #b91c1c;
+  }
+  .tf-btn.tf-ok {
+    background: #059669 !important;
+    color: #fff !important;
+    border-color: #059669 !important;
+  }
+  .tf-btn.tf-bad {
+    background: #dc2626 !important;
+    color: #fff !important;
+    border-color: #dc2626 !important;
+  }
+
+  .btn-check-q {
+    margin-top: 18px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: calc(1.1rem * var(--font-scale));
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-check-q:hover {
+    background: #991b1b;
+  }
+
+  /* Hộp hiển thị kết quả & giải thích ngay lập tức */
+  .feedback-banner {
+    display: none;
+    margin-top: 18px;
+    padding: 18px 22px;
+    border-radius: 14px;
+    font-size: calc(1.1rem * var(--font-scale));
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  .feedback-banner.show {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+  .feedback-banner.ok {
+    background: #d1fae5;
+    border: 2px solid #059669;
+    color: #064e3b;
+  }
+  .feedback-banner.bad {
+    background: #fee2e2;
+    border: 2px solid #dc2626;
+    color: #7f1d1d;
+  }
+
+  @media (max-width: 768px) {
+    .match-wrapper {
+      flex-direction: column;
+      gap: 20px;
+    }
+    .match-col {
+      width: 100%;
+    }
+    .match-svg {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Thanh công cụ Tivi lớp học -->
+<div class="tv-toolbar">
+  <div class="tv-title">
+    <span>📺</span>
+    <span>TIN HỌC QUỐC TẾ 8 – TIẾT 26: CÁC LỖI CÔNG THỨC TRONG EXCEL (HÀM 4)</span>
+  </div>
+  <div class="tv-controls">
+    <button class="btn-tv" onclick="changeFontSize(-0.1)" title="Thu nhỏ chữ">🔉 Chữ nhỏ</button>
+    <button class="btn-tv" onclick="changeFontSize(0.1)" title="Phóng to chữ cho Tivi">🔊 Chữ to Tivi</button>
+    <button class="btn-tv btn-board" onclick="openBoardModal(0)">🟩 CHẾ ĐỘ BẢNG TO CHÉP BÀI</button>
+  </div>
+</div>
+
+<!-- Tabs chuyển phần học -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('tab-theory', this)">📖 1. Lý thuyết & Ví dụ thực tế</button>
+  <button class="tab-btn" onclick="switchTab('tab-practice', this)">🛠️ 2. Bài thực hành sửa lỗi Excel</button>
+  <button class="tab-btn" onclick="switchTab('tab-quiz', this)">🎯 3. 20 Câu trắc nghiệm tương tác</button>
+</div>
+
+<div class="container">
+
+  <!-- ==================== PHẦN 1: LÝ THUYẾT ==================== -->
+  <div id="tab-theory" class="section-panel active">
+    <div class="hero-banner">
+      <div class="hero-badge">TIN HỌC QUỐC TẾ LỚP 8 • MICROSOFT EXCEL • TIẾT 26 (HÀM 4)</div>
+      <h1>CÁC LỖI CÔNG THỨC TRONG EXCEL: #NAME? #DIV/0! #REF! #VALUE!</h1>
+      <p><strong>Mục tiêu bài học:</strong> Nhận diện chính xác 4 mã lỗi công thức phổ biến trong Excel (<code>#NAME?</code>, <code>#DIV/0!</code>, <code>#REF!</code>, <code>#VALUE!</code>); xác định đúng nguyên nhân phát sinh và biết cách khắc phục triệt để khi xử lý bảng tính.</p>
+    </div>
+
+    <!-- LỖI 1: #NAME? -->
+    <div class="card">
+      <div class="section-heading">
+        <span>1. Lỗi <span class="err-chip">#NAME?</span> – Sai tên hàm hoặc thiếu dấu ngoặc / nháy kép</span>
+        <button class="btn-zoom-section" onclick="openBoardModal(0)">🟩 Chiếu bảng to mục 1</button>
+      </div>
+
+      <div class="copy-notebook">
+        <div class="copy-tag">✍️ NỘI DUNG GHI VỞ (HỌC SINH CHÉP BÀI)</div>
+        <ul class="copy-list">
+          <li><strong>Biểu hiện:</strong> Ô tính hiển thị mã lỗi <span class="err-chip">#NAME?</span> khi Excel không nhận diện được tên hàm, tên vùng dữ liệu hoặc chuỗi văn bản trong công thức.</li>
+          <li><strong>Nguyên nhân thường gặp:</strong>
+            <br>– Gõ sai chính tả tên hàm (ví dụ gõ <code>=SU(A1:A5)</code> thay vì <code>=SUM(A1:A5)</code>, hoặc <code>=AVARAGE(...)</code> thay vì <code>=AVERAGE(...)</code>).
+            <br>– Nhập chuỗi văn bản trong công thức nhưng quên đặt trong cặp dấu nháy kép <code>"..."</code> (ví dụ <code>=IF(D2&gt;=5, Đạt, Hỏng)</code>).
+            <br>– Sai cú pháp tên vùng tham chiếu (ví dụ thiếu dấu hai chấm <code>:</code> giữa hai ô đầu và cuối vùng như <code>=SUM(A1 A5)</code>).
+          </li>
+          <li><strong>Cách khắc phục:</strong> Kiểm tra lại chính tả tên hàm trên thanh công thức, bổ sung dấu ngoặc đơn hoặc cặp dấu nháy kép <code>"..."</code> cho chuỗi văn bản.</li>
+        </ul>
+
+        <div class="formula-compare">
+          <div class="box-wrong">
+            <h4>❌ Công thức bị lỗi #NAME?</h4>
+            <div class="code-pill">=SU(A1:A5)</div>
+            <p style="margin-top:8px;">Thiếu chữ <strong>M</strong> trong tên hàm <code>SUM</code>.</p>
+          </div>
+          <div class="box-right">
+            <h4>✅ Cách sửa đúng</h4>
+            <div class="code-pill">=SUM(A1:A5)</div>
+            <p style="margin-top:8px;">Sửa lại đúng tên hàm chuẩn của Excel.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">🌟 VÍ DỤ THỰC TẾ TRONG LỚP HỌC:</div>
+        <p>Khi lập bảng tổng kết tiền quỹ lớp, bạn Minh gõ nhanh công thức <code>=SUM(C2:C10)</code> nhưng gõ nhầm thành <code>=SUN(C2:C10)</code>. Excel lập tức báo <span class="err-chip">#NAME?</span> vì trong thư viện hàm của Excel không có hàm nào tên là <code>SUN</code>.</p>
+      </div>
+    </div>
+
+    <!-- LỖI 2: #DIV/0! -->
+    <div class="card">
+      <div class="section-heading">
+        <span>2. Lỗi <span class="err-chip">#DIV/0!</span> – Phép chia cho số 0 hoặc ô trống</span>
+        <button class="btn-zoom-section" onclick="openBoardModal(1)">🟩 Chiếu bảng to mục 2</button>
+      </div>
+
+      <div class="copy-notebook">
+        <div class="copy-tag">✍️ NỘI DUNG GHI VỞ (HỌC SINH CHÉP BÀI)</div>
+        <ul class="copy-list">
+          <li><strong>Biểu hiện:</strong> Ô tính hiển thị mã lỗi <span class="err-chip">#DIV/0!</span> (viết tắt của cụm từ tiếng Anh <em>Divide by zero</em> – chia cho 0).</li>
+          <li><strong>Nguyên nhân thường gặp:</strong>
+            <br>– Trong công thức có phép chia trực tiếp cho số <code>0</code> (ví dụ <code>=100/0</code>).
+            <br>– Công thức chia cho một địa chỉ ô mà giá trị của ô đó đang bằng <code>0</code> hoặc đang là <strong>ô trống</strong> (Excel mặc định coi ô trống có giá trị bằng 0 trong phép tính).
+            <br>– Dùng hàm <code>AVERAGE</code> trên một vùng toàn các ô trống hoặc toàn văn bản.
+          </li>
+          <li><strong>Cách khắc phục:</strong> Đổi số chia thành giá trị khác 0, nhập đầy đủ dữ liệu vào ô làm số chia, hoặc dùng hàm <code>IF</code> để kiểm tra số chia trước khi thực hiện phép chia (ví dụ: <code>=IF(D2=0, 0, E2/D2)</code>).</li>
+        </ul>
+
+        <div class="formula-compare">
+          <div class="box-wrong">
+            <h4>❌ Công thức bị lỗi #DIV/0!</h4>
+            <div class="code-pill">=100 / 0</div>
+            <p style="margin-top:8px;">Phép chia có số chia bằng 0 (vô nghĩa trong toán học).</p>
+          </div>
+          <div class="box-right">
+            <h4>✅ Cách sửa đúng</h4>
+            <div class="code-pill">=100 / 5</div>
+            <p style="margin-top:8px;">Đổi số chia thành số khác 0 (ví dụ số 5) cho kết quả <strong>20</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">🌟 VÍ DỤ THỰC TẾ KHI QUẢN LÝ BÁN HÀNG:</div>
+        <p>Trong bảng bán văn phòng phẩm, mặt hàng <em>Thước kẻ</em> có <strong>Thành tiền = 0</strong> và <strong>Số lượng bán = 0</strong>. Khi tính <em>Đơn giá trung bình = Thành tiền / Số lượng</em> (<code>=E4/D4</code>), ô kết quả báo <span class="err-chip">#DIV/0!</span> vì số lượng ở ô <code>D4</code> đang bằng <code>0</code>.</p>
+      </div>
+    </div>
+
+    <!-- LỖI 3: #REF! -->
+    <div class="card">
+      <div class="section-heading">
+        <span>3. Lỗi <span class="err-chip">#REF!</span> – Ô tham chiếu bị xóa hoặc sai vùng tham chiếu</span>
+        <button class="btn-zoom-section" onclick="openBoardModal(2)">🟩 Chiếu bảng to mục 3</button>
+      </div>
+
+      <div class="copy-notebook">
+        <div class="copy-tag">✍️ NỘI DUNG GHI VỞ (HỌC SINH CHÉP BÀI)</div>
+        <ul class="copy-list">
+          <li><strong>Biểu hiện:</strong> Ô tính hiển thị mã lỗi <span class="err-chip">#REF!</span> (viết tắt của <em>Reference</em> – tham chiếu không hợp lệ).</li>
+          <li><strong>Nguyên nhân thường gặp:</strong>
+            <br>– Người dùng <strong>xóa nhầm hàng (Row) hoặc cột (Column)</strong> chứa ô dữ liệu đang được công thức sử dụng làm tham chiếu.
+            <br>– Sao chép hoặc di chuyển công thức sang vị trí mới làm địa chỉ tương đối vượt ra ngoài phạm vi trang tính.
+          </li>
+          <li><strong>Cách khắc phục:</strong>
+            <br>– Nếu vừa mới xóa nhầm hàng/cột: nhấn ngay tổ hợp phím hoàn tác <span class="kbd-tag">Ctrl</span> + <span class="kbd-tag">Z</span> để khôi phục dữ liệu.
+            <br>– Nếu không thể hoàn tác: nhấp vào ô bị lỗi, xóa phần chữ <code>#REF!</code> trên thanh công thức và chọn lại đúng địa chỉ ô tham chiếu mới.
+          </li>
+        </ul>
+
+        <div class="formula-compare">
+          <div class="box-wrong">
+            <h4>❌ Công thức sau khi xóa nhầm cột B</h4>
+            <div class="code-pill">=A1 + #REF!</div>
+            <p style="margin-top:8px;">Công thức gốc là <code>=A1 + B1</code> nhưng cột B đã bị xóa mất.</p>
+          </div>
+          <div class="box-right">
+            <h4>✅ Cách sửa đúng</h4>
+            <div class="code-pill">Nhấn Ctrl + Z</div>
+            <p style="margin-top:8px;">Hoàn tác thao tác xóa cột hoặc cập nhật lại địa chỉ ô hợp lệ.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">🌟 VÍ DỤ THỰC TẾ KHI CHỈNH SỬA BẢNG TÍNH:</div>
+        <p>Bạn Lan tính <code>Tổng điểm = Toán + Văn + Anh</code> (<code>=C2+D2+E2</code>). Sau đó Lan thấy cột Văn (cột D) không cần thiết nên chuột phải chọn <em>Delete</em> cả cột D. Ngay lập tức cột Tổng điểm biến thành <span class="err-chip">#REF!</span> vì địa chỉ <code>D2</code> trong công thức không còn tồn tại nữa.</p>
+      </div>
+    </div>
+
+    <!-- LỖI 4: #VALUE! -->
+    <div class="card">
+      <div class="section-heading">
+        <span>4. Lỗi <span class="err-chip">#VALUE!</span> – Sai kiểu dữ liệu trong phép tính</span>
+        <button class="btn-zoom-section" onclick="openBoardModal(3)">🟩 Chiếu bảng to mục 4</button>
+      </div>
+
+      <div class="copy-notebook">
+        <div class="copy-tag">✍️ NỘI DUNG GHI VỞ (HỌC SINH CHÉP BÀI)</div>
+        <ul class="copy-list">
+          <li><strong>Biểu hiện:</strong> Ô tính hiển thị mã lỗi <span class="err-chip">#VALUE!</span> khi kiểu dữ liệu đưa vào phép toán không phù hợp.</li>
+          <li><strong>Nguyên nhân thường gặp:</strong>
+            <br>– Thực hiện các phép tính số học (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>) giữa <strong>dữ liệu kiểu chữ (văn bản)</strong> và <strong>dữ liệu kiểu số</strong> (ví dụ: <code>="An" + 10</code> hoặc nhân Đơn giá với ô Số lượng đang ghi chữ <code>"Hết hàng"</code>).
+            <br>– Ô số có lẫn khoảng trắng (dấu cách) hoặc ký tự đặc biệt khiến Excel hiểu nhầm là văn bản.
+          </li>
+          <li><strong>Cách khắc phục:</strong> Kiểm tra các ô tham gia phép tính, thay thế nội dung văn bản bằng giá trị số hợp lệ (ví dụ đổi chữ <code>"Hết hàng"</code> thành số <code>0</code>) hoặc dùng hàm <code>SUM</code>/<code>PRODUCT</code> để bỏ qua ô văn bản.</li>
+        </ul>
+
+        <div class="formula-compare">
+          <div class="box-wrong">
+            <h4>❌ Công thức bị lỗi #VALUE!</h4>
+            <div class="code-pill">="An" + 10</div>
+            <p style="margin-top:8px;">Không thể thực hiện phép cộng toán học giữa chuỗi chữ <code>"An"</code> và số <code>10</code>.</p>
+          </div>
+          <div class="box-right">
+            <h4>✅ Cách sửa đúng</h4>
+            <div class="code-pill">=20 + 10</div>
+            <p style="margin-top:8px;">Đổi dữ liệu sang đúng dạng số hợp lệ để cho kết quả <strong>30</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">🌟 VÍ DỤ THỰC TẾ TRONG BẢNG BÁN HÀNG:</div>
+        <p>Ở dòng <em>Gôm tẩy</em> có <strong>Đơn giá = 4000</strong> nhưng cột <strong>Số lượng</strong> lại nhập chữ <code>"Hết hàng"</code> thay vì số <code>0</code>. Khi lập công thức <code>=Đơn giá * Số lượng</code> (<code>=C5*D5</code>), Excel báo ngay lỗi <span class="err-chip">#VALUE!</span>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PHẦN 2: BÀI THỰC HÀNH ==================== -->
+  <div id="tab-practice" class="section-panel">
+    <div class="hero-banner" style="background: linear-gradient(135deg, #14532d, #15803d);">
+      <div class="hero-badge">THỰC HÀNH NHẬN DIỆN & SỬA LỖI • BẢNG DỮ LIỆU VĂN PHÒNG PHẨM</div>
+      <h1>BÀI THỰC HÀNH SÁT VỚI DỮ LIỆU TRONG BÀI GIẢNG</h1>
+      <p>Quan sát bảng dữ liệu bán hàng từ bài giảng dưới đây và thực hiện 3 nhiệm vụ chẩn đoán – sửa lỗi công thức. Bấm nút <strong>"👁️ Xem đáp án & cách sửa chuẩn"</strong> để chiếu lên Tivi.</p>
+    </div>
+
+    <!-- Bảng dữ liệu gốc từ Slide -->
+    <div class="card">
+      <div class="section-heading">
+        <span>📋 Bảng dữ liệu thực hành chuẩn (Danh mục Văn phòng phẩm)</span>
+      </div>
+      <div style="overflow-x: auto;">
+        <table class="excel-table">
+          <thead>
+            <tr>
+              <th class="col-header"></th>
+              <th class="col-header">A</th>
+              <th class="col-header">B</th>
+              <th class="col-header">C</th>
+              <th class="col-header">D</th>
+              <th class="col-header">E</th>
+              <th class="col-header">F</th>
+              <th class="col-header">G</th>
+            </tr>
+            <tr>
+              <td class="row-header">1</td>
+              <th class="tbl-title">STT</th>
+              <th class="tbl-title">Tên mặt hàng</th>
+              <th class="tbl-title">Đơn giá</th>
+              <th class="tbl-title">Số lượng</th>
+              <th class="tbl-title">Thành tiền</th>
+              <th class="tbl-title">Đơn giá trung bình</th>
+              <th class="tbl-title">Ghi chú lỗi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-header">2</td>
+              <td>1</td><td class="left">Bút bi xanh</td><td>5000</td><td>10</td>
+              <td><code>=C2*D2</code></td><td><code>=E2/D2</code></td><td>Bình thường</td>
+            </tr>
+            <tr>
+              <td class="row-header">3</td>
+              <td>2</td><td class="left">Tập học sinh</td><td>12000</td><td>5</td>
+              <td><code>=C3*D3</code></td><td><code>=E3/D3</code></td><td>Bình thường</td>
+            </tr>
+            <tr>
+              <td class="row-header">4</td>
+              <td>3</td><td class="left">Thước kẻ</td><td>6000</td><td><strong>0</strong></td>
+              <td><code>=C4*D4</code></td><td><code>=E4/D4</code></td><td><span class="err-chip">? (Lỗi 1)</span></td>
+            </tr>
+            <tr>
+              <td class="row-header">5</td>
+              <td>4</td><td class="left">Gôm tẩy</td><td>4000</td><td><strong>Hết hàng</strong></td>
+              <td><code>=C5*D5</code></td><td><code>=E5/D5</code></td><td><span class="err-chip">? (Lỗi 2)</span></td>
+            </tr>
+            <tr>
+              <td class="row-header">6</td>
+              <td>5</td><td class="left">Hộp bút</td><td>35000</td><td>2</td>
+              <td><code>=C6*D6</code></td><td><code>=E6/D6</code></td><td>Bình thường</td>
+            </tr>
+            <tr>
+              <td class="row-header">7</td>
+              <td colspan="4" style="font-weight:800; background:#f8fafc;">Tổng cộng</td>
+              <td><code>=SU(E2:E6)</code></td>
+              <td>—</td>
+              <td><span class="err-chip">? (Lỗi 3)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Nhiệm vụ 1 -->
+    <div class="practice-card">
+      <div class="practice-badge">NHIỆM VỤ 1: CHẨN ĐOÁN 3 MÃ LỖI TRÊN BẢNG DỮ LIỆU TRÊN</div>
+      <p><strong>Yêu cầu:</strong> Dựa vào bảng tính trên, em hãy xác định mã lỗi hiển thị tại 3 vị trí <strong>(Lỗi 1)</strong>, <strong>(Lỗi 2)</strong>, <strong>(Lỗi 3)</strong>, giải thích nguyên nhân và đề xuất cách sửa đúng cho từng trường hợp:</p>
+      <ul style="margin-left: 24px; margin-top: 10px; line-height: 1.9;">
+        <li><strong>Vị trí 1 (Ô F4 – Đơn giá trung bình của Thước kẻ):</strong> Công thức <code>=E4/D4</code> với <code>D4 = 0</code>.</li>
+        <li><strong>Vị trí 2 (Ô E5 – Thành tiền của Gôm tẩy):</strong> Công thức <code>=C5*D5</code> với <code>D5 = "Hết hàng"</code>.</li>
+        <li><strong>Vị trí 3 (Ô E7 – Tổng cộng Thành tiền):</strong> Công thức <code>=SU(E2:E6)</code>.</li>
+      </ul>
+      <button class="toggle-sample-btn" onclick="toggleSample('err-prac-1')">👁️ Xem đáp án & cách sửa chuẩn Nhiệm vụ 1</button>
+      <div id="err-prac-1" class="sample-answer">
+        <p><strong>1. Vị trí 1 (Ô F4):</strong> Hiển thị mã lỗi <span class="err-chip">#DIV/0!</span>.<br>
+        – <em>Nguyên nhân:</em> Chia cho ô <code>D4</code> có giá trị bằng <code>0</code>.<br>
+        – <em>Cách sửa:</em> Dùng hàm IF kiểm tra số lượng trước khi chia: <code>=IF(D4=0, 0, E4/D4)</code>.</p>
+        <p style="margin-top: 10px;"><strong>2. Vị trí 2 (Ô E5):</strong> Hiển thị mã lỗi <span class="err-chip">#VALUE!</span>.<br>
+        – <em>Nguyên nhân:</em> Nhân số <code>4000</code> (ô C5) với chuỗi văn bản <code>"Hết hàng"</code> (ô D5).<br>
+        – <em>Cách sửa:</em> Sửa nội dung ô <code>D5</code> từ chữ <code>"Hết hàng"</code> thành số <code>0</code>.</p>
+        <p style="margin-top: 10px;"><strong>3. Vị trí 3 (Ô E7):</strong> Hiển thị mã lỗi <span class="err-chip">#NAME?</span>.<br>
+        – <em>Nguyên nhân:</em> Viết sai tên hàm <code>SUM</code> thành <code>SU</code>.<br>
+        – <em>Cách sửa:</em> Sửa lại công thức đúng là <code>=SUM(E2:E6)</code>.</p>
+      </div>
+    </div>
+
+    <!-- Nhiệm vụ 2 -->
+    <div class="practice-card">
+      <div class="practice-badge">NHIỆM VỤ 2: XỬ LÝ TÌNH HUỐNG XÓA NHẦM CỘT DỮ LIỆU</div>
+      <p><strong>Tình huống:</strong> Sau khi sửa xong cả 3 lỗi trên, một bạn học sinh vô tình nhấp chuột phải vào tiêu đề <strong>cột C (Đơn giá)</strong> và chọn <strong>Delete</strong>. Ngay lập tức toàn bộ cột <em>Thành tiền</em> và <em>Đơn giá trung bình</em> xuất hiện ký hiệu <code>=#REF!*D2</code> và báo lỗi <span class="err-chip">#REF!</span>.</p>
+      <p><strong>Câu hỏi:</strong> Em hãy nêu 2 cách xử lý để đưa bảng tính trở lại hoạt động bình thường.</p>
+      <button class="toggle-sample-btn" onclick="toggleSample('err-prac-2')">👁️ Xem hướng dẫn xử lý Nhiệm vụ 2</button>
+      <div id="err-prac-2" class="sample-answer">
+        <p><strong>• Cách 1 (Nhanh nhất khi vừa thao tác xong):</strong> Nhấn ngay tổ hợp phím <span class="kbd-tag">Ctrl</span> + <span class="kbd-tag">Z</span> (hoặc bấm nút <strong>Undo</strong> trên thanh công cụ) để khôi phục lại cột Đơn giá đã xóa.</p>
+        <p><strong>• Cách 2 (Khi đã lưu tệp và không thể Undo):</strong> Chèn lại cột Đơn giá, nhập lại dữ liệu đơn giá các mặt hàng, sau đó nhấp vào ô bị lỗi <code>#REF!</code> và gõ lại công thức tham chiếu đúng đến cột Đơn giá mới.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PHẦN 3: 20 CÂU TRẮC NGHIỆM TƯƠNG TÁC ==================== -->
+  <div id="tab-quiz" class="section-panel">
+    <div class="quiz-header-bar">
+      <div>
+        <h2 style="color: var(--primary); margin-bottom: 4px;">🎯 BÀI KIỂM TRA TƯƠNG TÁC 20 CÂU HỎI</h2>
+        <p style="color: var(--muted);">Tự động đảo vị trí đáp án. Bấm chọn / kéo thả trực tiếp trên Tivi để xem ngay kết quả & giải thích!</p>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <div class="score-pill" id="score-display">Điểm số: 0 / 20 câu</div>
+        <button class="btn-tv" style="background: #d97706; border-color: #d97706;" onclick="resetAllQuiz()">🔄 Làm lại & Đảo đáp án</button>
+      </div>
+    </div>
+
+    <div id="quiz-container"></div>
+  </div>
+
+</div>
+
+<!-- ==================== MODAL BẢNG TO TO CHIẾU TIVI ==================== -->
+<div id="board-modal" class="board-modal">
+  <div class="board-header">
+    <h2><span>🟩</span> <span id="board-slide-title">BẢNG GHI BÀI TIN HỌC QUỐC TẾ 8</span></h2>
+    <div class="board-nav">
+      <button class="btn-chalk" onclick="prevBoardSlide()">⬅️ Mục trước</button>
+      <span id="board-counter" style="font-size: 1.3rem; font-weight: 800; color: #fde047;">1 / 4</span>
+      <button class="btn-chalk" onclick="nextBoardSlide()">Mục tiếp ➡️</button>
+      <button class="btn-chalk-close" onclick="closeBoardModal()">✖ Đóng bảng</button>
+    </div>
+  </div>
+  <div id="board-slide-body" class="board-content"></div>
+</div>
+
+<script>
+// ==================== DỮ LIỆU BẢNG TO CHIẾU TIVI ====================
+const boardSlides = [
+  {
+    title: "TIẾT 26 (HÀM 4): CÁC LỖI CÔNG THỨC TRONG EXCEL",
+    html: `
+      <h3>1. Lỗi #NAME? (Sai tên hàm hoặc thiếu dấu ngoặc / nháy kép)</h3>
+      <ul>
+        <li><span class="board-highlight">Nguyên nhân:</span> Gõ sai chính tả tên hàm (ví dụ <code>=SU(A1:A5)</code>), viết chuỗi văn bản thiếu dấu nháy kép <code>"..."</code> hoặc sai cú pháp tên vùng.</li>
+        <li><span class="board-highlight">Ví dụ lỗi:</span> <code>=SU(A1:A5)</code> ➔ Báo lỗi <strong>#NAME?</strong></li>
+        <li><span class="board-highlight">Cách sửa đúng:</span> Kiểm tra lại chính tả tên hàm và sửa thành <code>=SUM(A1:A5)</code>.</li>
+      </ul>
+    `
+  },
+  {
+    title: "TIẾT 26 (HÀM 4): CÁC LỖI CÔNG THỨC TRONG EXCEL",
+    html: `
+      <h3>2. Lỗi #DIV/0! (Phép chia cho số 0 hoặc ô trống)</h3>
+      <ul>
+        <li><span class="board-highlight">Nguyên nhân:</span> Thực hiện phép chia trực tiếp cho số <code>0</code> hoặc chia cho một địa chỉ ô đang chứa giá trị <code>0</code> hoặc đang để trống.</li>
+        <li><span class="board-highlight">Ví dụ lỗi:</span> <code>=100 / 0</code> ➔ Báo lỗi <strong>#DIV/0!</strong></li>
+        <li><span class="board-highlight">Cách sửa đúng:</span> Đổi số chia thành giá trị khác 0 (ví dụ <code>=100 / 5</code>) hoặc dùng hàm <code>IF</code> kiểm tra số chia khác 0 trước khi chia.</li>
+      </ul>
+    `
+  },
+  {
+    title: "TIẾT 26 (HÀM 4): CÁC LỖI CÔNG THỨC TRONG EXCEL",
+    html: `
+      <h3>3. Lỗi #REF! (Ô tham chiếu bị xóa hoặc sai vùng)</h3>
+      <ul>
+        <li><span class="board-highlight">Nguyên nhân:</span> Xóa nhầm hàng (Row) hoặc cột (Column) chứa ô dữ liệu đang được công thức tham chiếu tới.</li>
+        <li><span class="board-highlight">Ví dụ lỗi:</span> Xóa nhầm cột B khiến <code>=A1 + B1</code> biến thành <code>=A1 + #REF!</code></li>
+        <li><span class="board-highlight">Cách sửa đúng:</span> Nhấn ngay tổ hợp phím hoàn tác <strong>Ctrl + Z</strong> hoặc cập nhật lại địa chỉ ô tham chiếu hợp lệ.</li>
+      </ul>
+    `
+  },
+  {
+    title: "TIẾT 26 (HÀM 4): CÁC LỖI CÔNG THỨC TRONG EXCEL",
+    html: `
+      <h3>4. Lỗi #VALUE! (Sai kiểu dữ liệu trong phép tính)</h3>
+      <ul>
+        <li><span class="board-highlight">Nguyên nhân:</span> Thực hiện phép tính số học (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>) giữa dữ liệu kiểu chữ (văn bản) và kiểu số.</li>
+        <li><span class="board-highlight">Ví dụ lỗi:</span> <code>="An" + 10</code> ➔ Báo lỗi <strong>#VALUE!</strong></li>
+        <li><span class="board-highlight">Cách sửa đúng:</span> Chuyển đổi dữ liệu tham gia phép tính sang đúng dạng số hợp lệ (ví dụ <code>=20 + 10</code>).</li>
+      </ul>
+    `
+  }
+];
+
+let currentBoardIdx = 0;
+
+function openBoardModal(idx) {
+  currentBoardIdx = idx;
+  renderBoardSlide();
+  document.getElementById('board-modal').classList.add('open');
+}
+function closeBoardModal() {
+  document.getElementById('board-modal').classList.remove('open');
+}
+function prevBoardSlide() {
+  currentBoardIdx = (currentBoardIdx - 1 + boardSlides.length) % boardSlides.length;
+  renderBoardSlide();
+}
+function nextBoardSlide() {
+  currentBoardIdx = (currentBoardIdx + 1) % boardSlides.length;
+  renderBoardSlide();
+}
+function renderBoardSlide() {
+  const s = boardSlides[currentBoardIdx];
+  document.getElementById('board-slide-title').textContent = s.title;
+  document.getElementById('board-slide-body').innerHTML = s.html;
+  document.getElementById('board-counter').textContent = `${currentBoardIdx + 1} / ${boardSlides.length}`;
+}
+
+// Phóng to/thu nhỏ chữ toàn trang
+let fontScale = 1;
+function changeFontSize(delta) {
+  fontScale = Math.min(1.45, Math.max(0.85, +(fontScale + delta).toFixed(2)));
+  document.documentElement.style.setProperty('--font-scale', fontScale);
+}
+
+// Chuyển Tab
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleSample(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+// ==================== DỮ LIỆU 20 CÂU HỎI ĐA DẠNG ====================
+const rawQuestions = [
+  // 1-8: Trắc nghiệm 4 đáp án chọn 1
+  {
+    id: 1,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Khi người dùng gõ công thức =SU(A1:A5) thay vì =SUM(A1:A5), Excel sẽ hiển thị mã lỗi nào sau đây?',
+    options: [
+      { text: '#NAME?', correct: true },
+      { text: '#DIV/0!', correct: false },
+      { text: '#REF!', correct: false },
+      { text: '#VALUE!', correct: false }
+    ],
+    explanation: 'Gõ sai chính tả tên hàm (SU thay vì SUM) khiến Excel không nhận diện được tên hàm và báo lỗi #NAME?.'
+  },
+  {
+    id: 2,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Nguyên nhân nào sau đây gây ra lỗi #DIV/0! trong trang tính Microsoft Excel?',
+    options: [
+      { text: 'Công thức thực hiện phép chia cho số 0 hoặc chia cho một ô trống.', correct: true },
+      { text: 'Người dùng xóa nhầm cột dữ liệu đang được công thức tham chiếu.', correct: false },
+      { text: 'Gõ sai tên hàm AVERAGE thành AVARAGE.', correct: false },
+      { text: 'Cộng một chuỗi văn bản với một số nguyên.', correct: false }
+    ],
+    explanation: 'Lỗi #DIV/0! (Divide by zero) xảy ra khi mẫu số của phép chia bằng 0 hoặc tham chiếu tới một ô đang trống.'
+  },
+  {
+    id: 3,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Mã lỗi #REF! xuất hiện trong ô công thức Excel khi nào?',
+    options: [
+      { text: 'Khi ô tham chiếu bị xóa mất (xóa hàng/cột) hoặc vùng tham chiếu không hợp lệ.', correct: true },
+      { text: 'Khi số chia trong phép tính chia bằng 0.', correct: false },
+      { text: 'Khi thiếu dấu nháy kép bao quanh chuỗi văn bản.', correct: false },
+      { text: 'Khi nhân một số với một ô chứa chữ cái.', correct: false }
+    ],
+    explanation: '#REF! là viết tắt của Reference (tham chiếu), xuất hiện khi vùng hoặc ô mà công thức trỏ tới đã bị xóa bỏ.'
+  },
+  {
+    id: 4,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Khi nhập công thức ="An" + 10 vào một ô tính Excel và nhấn Enter, kết quả nhận được là gì?',
+    options: [
+      { text: '#VALUE!', correct: true },
+      { text: '#DIV/0!', correct: false },
+      { text: '#REF!', correct: false },
+      { text: 'An10', correct: false }
+    ],
+    explanation: 'Phép cộng (+) yêu cầu dữ liệu kiểu số. Cộng chuỗi chữ "An" với số 10 là sai kiểu dữ liệu nên báo lỗi #VALUE!.'
+  },
+  {
+    id: 5,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Tổ hợp phím tắt nào giúp hoàn tác ngay lập tức thao tác xóa nhầm cột để khắc phục lỗi #REF!?',
+    options: [
+      { text: 'Ctrl + Z', correct: true },
+      { text: 'Ctrl + C', correct: false },
+      { text: 'Ctrl + S', correct: false },
+      { text: 'Ctrl + P', correct: false }
+    ],
+    explanation: 'Ctrl + Z là phím tắt Undo (Hoàn tác), giúp khôi phục ngay cột/hàng vừa xóa nhầm và sửa lỗi #REF!.'
+  },
+  {
+    id: 6,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Trong bảng danh mục văn phòng phẩm thực hành, dòng "Gôm tẩy" có Đơn giá = 4000 (ô C5) và Số lượng = "Hết hàng" (ô D5). Công thức =C5*D5 sẽ báo lỗi gì?',
+    options: [
+      { text: '#VALUE!', correct: true },
+      { text: '#NAME?', correct: false },
+      { text: '#DIV/0!', correct: false },
+      { text: '#REF!', correct: false }
+    ],
+    explanation: 'Vì ô D5 đang chứa chuỗi văn bản "Hết hàng", phép nhân số 4000 với chữ sẽ gây ra lỗi sai kiểu dữ liệu #VALUE!.'
+  },
+  {
+    id: 7,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Trong cùng bảng thực hành trên, dòng "Thước kẻ" có Số lượng = 0 (ô D4) và Thành tiền = 0 (ô E4). Khi tính Đơn giá trung bình bằng công thức =E4/D4, kết quả là gì?',
+    options: [
+      { text: '#DIV/0!', correct: true },
+      { text: '#VALUE!', correct: false },
+      { text: '#NAME?', correct: false },
+      { text: '6000', correct: false }
+    ],
+    explanation: 'Do số chia D4 có giá trị bằng 0 nên phép chia =E4/D4 trả về mã lỗi #DIV/0!.'
+  },
+  {
+    id: 8,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Cách nào sau đây giúp sửa lỗi #VALUE! trong công thức ="An" + 10?',
+    options: [
+      { text: 'Đổi dữ liệu kiểu chữ sang đúng dạng số hợp lệ (ví dụ: =20 + 10).', correct: true },
+      { text: 'Nhấn tổ hợp phím Ctrl + Z liên tục 5 lần.', correct: false },
+      { text: 'Đổi dấu cộng (+) thành dấu chia (/).', correct: false },
+      { text: 'Xóa bỏ dấu bằng (=) ở đầu công thức.', correct: false }
+    ],
+    explanation: 'Để phép tính số học hoạt động đúng, tất cả các toán hạng tham gia phải là dữ liệu kiểu số (ví dụ =20 + 10 cho kết quả 30).'
+  },
+
+  // 9-11: Kéo thả / Chạm thả từ vào ô trống
+  {
+    id: 9,
+    type: 'drag',
+    badge: '🧩 Kéo thả / Chạm từ vào ô trống',
+    question: 'Kéo thả (hoặc chạm chọn từ rồi chạm vào ô trống) để hoàn thành nguyên nhân của 4 mã lỗi Excel:',
+    bank: ['số 0', 'tên hàm', 'kiểu dữ liệu', 'bị xóa'],
+    template: 'Lỗi #NAME? xảy ra khi viết sai {0}; lỗi #DIV/0! xảy ra khi chia cho {1} hoặc ô trống; lỗi #REF! xảy ra khi ô tham chiếu {2}; còn lỗi #VALUE! xảy ra do sai {3} trong phép tính.',
+    answers: ['tên hàm', 'số 0', 'bị xóa', 'kiểu dữ liệu'],
+    explanation: 'Ghi nhớ từ khóa cốt lõi giúp nhận diện nhanh 4 mã lỗi: #NAME? (tên hàm), #DIV/0! (chia 0), #REF! (xóa tham chiếu), #VALUE! (sai kiểu dữ liệu).'
+  },
+  {
+    id: 10,
+    type: 'drag',
+    badge: '🧩 Kéo thả / Chạm từ vào ô trống',
+    question: 'Hoàn thành hướng dẫn sửa lỗi #NAME? và #DIV/0! trong bài giảng:',
+    bank: ['=SUM(A1:A5)', '=100 / 5', 'khác 0', 'chính tả'],
+    template: 'Để sửa lỗi #NAME? ở công thức =SU(A1:A5), ta kiểm tra lại {0} tên hàm và sửa thành {1}. Để sửa lỗi #DIV/0! ở công thức =100 / 0, ta đổi số chia {2} ví dụ như {3}.',
+    answers: ['chính tả', '=SUM(A1:A5)', 'khác 0', '=100 / 5'],
+    explanation: 'Kiểm tra đúng chính tả tên hàm và đảm bảo mẫu số khác 0 là hai thao tác cơ bản để xử lý #NAME? và #DIV/0!.'
+  },
+  {
+    id: 11,
+    type: 'drag',
+    badge: '🧩 Kéo thả / Chạm từ vào ô trống',
+    question: 'Hoàn thành hướng dẫn sửa lỗi #REF! và #VALUE! trong bài giảng:',
+    bank: ['dạng số', 'Ctrl + Z', 'cộng chữ với số', 'xóa nhầm cột'],
+    template: 'Khi vô tình {0} làm công thức biến thành =A1 + #REF!, ta nhấn ngay tổ hợp phím {1} để hoàn tác. Khi gặp lỗi #VALUE! do {2} (="An" + 10), ta cần đổi dữ liệu sang {3}.',
+    answers: ['xóa nhầm cột', 'Ctrl + Z', 'cộng chữ với số', 'dạng số'],
+    explanation: 'Phím tắt Ctrl + Z khôi phục vùng tham chiếu bị xóa, còn chuyển dữ liệu về dạng số giúp khắc phục lỗi #VALUE!.'
+  },
+
+  // 12-14: Nối cột A với cột B bằng đường nối trực quan
+  {
+    id: 12,
+    type: 'match',
+    badge: '🔗 Nối cột A với cột B (Chạm vế trái rồi chạm vế phải)',
+    question: 'Nối mã lỗi Excel ở cột A với nguyên nhân gây lỗi tương ứng ở cột B:',
+    leftItems: [
+      { id: 'L1', text: '1. #NAME?' },
+      { id: 'L2', text: '2. #DIV/0!' },
+      { id: 'L3', text: '3. #REF!' },
+      { id: 'L4', text: '4. #VALUE!' }
+    ],
+    rightItems: [
+      { id: 'R1', text: 'Sai tên hàm hoặc thiếu dấu ngoặc / nháy kép', match: 'L1' },
+      { id: 'R2', text: 'Phép chia cho số 0 hoặc ô trống', match: 'L2' },
+      { id: 'R3', text: 'Ô tham chiếu bị xóa hoặc sai vùng', match: 'L3' },
+      { id: 'R4', text: 'Sai kiểu dữ liệu trong phép tính', match: 'L4' }
+    ],
+    explanation: 'Đây là 4 định nghĩa chuẩn về nguyên nhân của 4 mã lỗi phổ biến trong Excel.'
+  },
+  {
+    id: 13,
+    type: 'match',
+    badge: '🔗 Nối cột A với cột B (Chạm vế trái rồi chạm vế phải)',
+    question: 'Nối công thức bị lỗi ở cột A với mã lỗi Excel tương ứng ở cột B:',
+    leftItems: [
+      { id: 'L1', text: '1. =SU(A1:A5)' },
+      { id: 'L2', text: '2. =100 / 0' },
+      { id: 'L3', text: '3. =A1 + #REF!' },
+      { id: 'L4', text: '4. ="An" + 10' }
+    ],
+    rightItems: [
+      { id: 'R1', text: 'Lỗi #NAME?', match: 'L1' },
+      { id: 'R2', text: 'Lỗi #DIV/0!', match: 'L2' },
+      { id: 'R3', text: 'Lỗi #REF!', match: 'L3' },
+      { id: 'R4', text: 'Lỗi #VALUE!', match: 'L4' }
+    ],
+    explanation: 'Mỗi ví dụ công thức sai minh họa trực tiếp cho một mã lỗi đặc trưng trong bài học.'
+  },
+  {
+    id: 14,
+    type: 'match',
+    badge: '🔗 Nối cột A với cột B (Chạm vế trái rồi chạm vế phải)',
+    question: 'Nối tình huống lỗi ở cột A với cách khắc phục phù hợp nhất ở cột B:',
+    leftItems: [
+      { id: 'L1', text: '1. Gõ sai tên hàm =AVARAGE(B2:B10)' },
+      { id: 'L2', text: '2. Vừa xóa nhầm cột chứa dữ liệu gốc' },
+      { id: 'L3', text: '3. Chia Thành tiền cho ô Số lượng bằng 0' },
+      { id: 'L4', text: '4. Nhân Đơn giá với ô chứa chữ "Hết hàng"' }
+    ],
+    rightItems: [
+      { id: 'R1', text: 'Sửa lại đúng chính tả tên hàm thành =AVERAGE(B2:B10)', match: 'L1' },
+      { id: 'R2', text: 'Nhấn ngay tổ hợp phím hoàn tác Ctrl + Z', match: 'L2' },
+      { id: 'R3', text: 'Đổi số chia khác 0 hoặc dùng hàm IF kiểm tra trước khi chia', match: 'L3' },
+      { id: 'R4', text: 'Đổi nội dung chữ "Hết hàng" thành dữ liệu số 0', match: 'L4' }
+    ],
+    explanation: 'Xác định đúng nguyên nhân sẽ giúp lựa chọn biện pháp khắc phục nhanh gọn và chính xác.'
+  },
+
+  // 15-17: Xử lý tình huống
+  {
+    id: 15,
+    type: 'situation',
+    badge: '🎭 Xử lý tình huống thực hành Excel',
+    question: 'Tình huống 1: Bạn Hùng nhập công thức =IF(E2>=5, Đạt, Không đạt) để xét điểm Tin học thì ô kết quả báo lỗi #NAME?. Bạn Hùng cần sửa công thức như thế nào để hết lỗi?',
+    options: [
+      { text: 'Đặt hai chuỗi chữ Đạt và Không đạt trong cặp dấu nháy kép: =IF(E2>=5, "Đạt", "Không đạt").', correct: true },
+      { text: 'Đổi tên hàm IF thành hàm SUM.', correct: false },
+      { text: 'Thay dấu lớn hơn hoặc bằng (>=) thành dấu chia (/).', correct: false },
+      { text: 'Xóa bỏ toàn bộ cột điểm Tin học E2.', correct: false }
+    ],
+    explanation: 'Khi viết văn bản trong hàm mà quên đặt trong dấu nháy kép "...", Excel tưởng đó là tên biến/tên hàm chưa định nghĩa nên báo #NAME?.'
+  },
+  {
+    id: 16,
+    type: 'situation',
+    badge: '🎭 Xử lý tình huống thực hành Excel',
+    question: 'Tình huống 2: Trong bảng báo cáo doanh thu cuối tháng, ô C10 tính trung bình giá bán bằng công thức =B10/A10. Hiện tại đầu tháng chưa có khách mua nên ô A10 đang để trống, khiến ô C10 hiện lỗi #DIV/0!. Cách nào sau đây giúp bảng tính đẹp và không báo lỗi kể cả khi A10 trống?',
+    options: [
+      { text: 'Dùng hàm IF bọc phép chia: =IF(A10=0, 0, B10/A10).', correct: true },
+      { text: 'Gõ chữ "Chưa bán" vào ô A10.', correct: false },
+      { text: 'Xóa bỏ cột A khỏi trang tính.', correct: false },
+      { text: 'Đổi công thức thành =A10/0.', correct: false }
+    ],
+    explanation: 'Dùng =IF(A10=0, 0, B10/A10) giúp kiểm tra nếu A10 bằng 0 (hoặc trống) thì trả về 0, tránh hiển thị lỗi #DIV/0! khó nhìn.'
+  },
+  {
+    id: 17,
+    type: 'situation',
+    badge: '🎭 Xử lý tình huống thực hành Excel',
+    question: 'Tình huống 3: Bạn Mai đang dọn dẹp bảng điểm lớp học nên đã chuột phải chọn Delete cột "Điểm cộng" (cột F). Ngay sau đó, cột "Điểm tổng kết" ở bên phải đồng loạt chuyển thành #REF!. Bạn Mai nên làm gì đầu tiên?',
+    options: [
+      { text: 'Nhấn ngay tổ hợp phím Ctrl + Z để khôi phục cột Điểm cộng vừa xóa.', correct: true },
+      { text: 'Nhấn Ctrl + S để lưu đè tệp tin lại ngay lập tức.', correct: false },
+      { text: 'Tắt phần mềm Excel mà không cần kiểm tra lại.', correct: false },
+      { text: 'Gõ chữ "Hết hàng" vào tất cả các ô bị lỗi.', correct: false }
+    ],
+    explanation: 'Nhấn Ctrl + Z ngay lập tức là cách nhanh nhất để hoàn tác lệnh xóa cột và phục hồi toàn bộ tham chiếu.'
+  },
+
+  // 18-20: Trắc nghiệm Đúng - Sai (mỗi câu 4 mệnh đề)
+  {
+    id: 18,
+    type: 'tf',
+    badge: '⚖️ Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng ý)',
+    question: 'Đánh giá tính Đúng / Sai của các nhận định sau về lỗi #NAME? và #DIV/0!:',
+    statements: [
+      { text: 'a) Lỗi #NAME? xuất hiện khi người dùng gõ sai chính tả tên hàm trong Excel.', answer: true },
+      { text: 'b) Công thức =SUM(A1:A5) sẽ gây ra lỗi #NAME? vì có dấu hai chấm (:).', answer: false },
+      { text: 'c) Phép chia cho một ô đang để trống cũng gây ra lỗi #DIV/0! giống như chia cho số 0.', answer: true },
+      { text: 'd) Sửa công thức =100/0 thành =100/5 sẽ khắc phục được lỗi #DIV/0!.', answer: true }
+    ],
+    explanation: 'Các ý (a), (c), (d) Đúng. Ý (b) Sai vì =SUM(A1:A5) là cú pháp chuẩn xác của Excel.'
+  },
+  {
+    id: 19,
+    type: 'tf',
+    badge: '⚖️ Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng ý)',
+    question: 'Đánh giá tính Đúng / Sai của các nhận định sau về lỗi #REF! và #VALUE!:',
+    statements: [
+      { text: 'a) Lỗi #REF! xảy ra khi ô hoặc vùng dữ liệu được công thức tham chiếu tới đã bị xóa.', answer: true },
+      { text: 'b) Khi gặp lỗi #REF! do vừa xóa nhầm hàng, nhấn Ctrl + Z có thể hoàn tác và sửa lỗi.', answer: true },
+      { text: 'c) Công thức ="An" + 10 cho kết quả là "An10" chứ không bao giờ báo lỗi.', answer: false },
+      { text: 'd) Lỗi #VALUE! thường phát sinh khi dùng dữ liệu kiểu văn bản trong các phép toán số học (+, -, *, /).', answer: true }
+    ],
+    explanation: 'Các ý (a), (b), (d) Đúng. Ý (c) Sai vì ="An" + 10 gây ra lỗi sai kiểu dữ liệu #VALUE!.'
+  },
+  {
+    id: 20,
+    type: 'tf',
+    badge: '⚖️ Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng ý)',
+    question: 'Dựa vào bảng dữ liệu 5 mặt hàng văn phòng phẩm trong bài học, xác định tính Đúng / Sai của các nhận định sau:',
+    statements: [
+      { text: 'a) Mặt hàng "Bút bi xanh" (Đơn giá 5000, Số lượng 10) tính Thành tiền =C2*D2 cho kết quả 50000.', answer: true },
+      { text: 'b) Mặt hàng "Thước kẻ" (Số lượng 0) khi tính Đơn giá trung bình =E4/D4 sẽ gặp lỗi #DIV/0!.', answer: true },
+      { text: 'c) Mặt hàng "Gôm tẩy" (Số lượng ghi chữ "Hết hàng") khi tính Thành tiền =C5*D5 sẽ gặp lỗi #NAME?.', answer: false },
+      { text: 'd) Dòng "Tổng cộng" dùng công thức =SU(E2:E6) bị lỗi #NAME? và cần sửa thành =SUM(E2:E6).', answer: true }
+    ],
+    explanation: 'Các ý (a), (b), (d) Đúng. Ý (c) Sai vì nhân số với chữ "Hết hàng" gây lỗi #VALUE! chứ không phải #NAME?.'
+  }
+];
+
+// Hàm đảo mảng (Fisher-Yates Shuffle) để đảo đáp án không cho HS đoán
+function shuffleArray(arr) {
+  const copy = arr.map(item => ({ ...item }));
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+let quizState = {};
+let solvedCount = 0;
+
+function updateScore() {
+  solvedCount = Object.values(quizState).filter(s => s.isCorrect === true).length;
+  document.getElementById('score-display').textContent = `Điểm số: ${solvedCount} / ${rawQuestions.length} câu`;
+}
+
+function renderQuiz() {
+  quizState = {};
+  updateScore();
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  rawQuestions.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-item';
+    card.id = `q-card-${q.id}`;
+
+    let bodyHtml = `
+      <div class="q-meta">
+        <span class="q-num">Câu ${idx + 1} / 20</span>
+        <span class="q-type">${q.badge}</span>
+      </div>
+      <div class="q-text">${q.question}</div>
+    `;
+
+    // Dạng 1 & 4: Trắc nghiệm 4 chọn 1 & Tình huống (Đảo ngẫu nhiên vị trí A, B, C, D)
+    if (q.type === 'mcq' || q.type === 'situation') {
+      const shuffledOpts = shuffleArray(q.options);
+      quizState[q.id] = { answered: false, isCorrect: false, opts: shuffledOpts };
+
+      bodyHtml += `<div class="options-grid" id="opts-${q.id}">`;
+      shuffledOpts.forEach((opt, oIdx) => {
+        bodyHtml += `
+          <button class="opt-btn" id="opt-${q.id}-${oIdx}" onclick="selectMcq(${q.id}, ${oIdx})">
+            <span class="opt-letter">${letters[oIdx]}</span>
+            <span>${opt.text}</span>
+          </button>
+        `;
+      });
+      bodyHtml += `</div>`;
+    }
+
+    // Dạng 2: Kéo thả / Chạm thả vào ô trống (Đảo thứ tự ngân hàng từ)
+    else if (q.type === 'drag') {
+      const shuffledBank = shuffleArray(q.bank.map(w => ({ word: w })));
+      const slotsCount = q.answers.length;
+      quizState[q.id] = {
+        answered: false,
+        isCorrect: false,
+        selectedChipIdx: null,
+        slots: Array(slotsCount).fill(null),
+        bank: shuffledBank
+      };
+
+      bodyHtml += `<div style="font-size:0.95rem; color:#475569; margin-bottom:8px;">💡 <em>Mẹo trên Tivi: Kéo thả từ bên dưới vào ô trống, hoặc chạm chọn từ rồi chạm vào ô trống cần điền (chạm lại ô trống để xóa).</em></div>`;
+      bodyHtml += `<div class="drag-bank" id="bank-${q.id}">`;
+      shuffledBank.forEach((b, bIdx) => {
+        bodyHtml += `
+          <div class="drag-chip" draggable="true" id="chip-${q.id}-${bIdx}"
+               ondragstart="onDragStart(event, ${q.id}, ${bIdx})"
+               onclick="onChipClick(${q.id}, ${bIdx})">
+            🏷️ ${b.word}
+          </div>
+        `;
+      });
+      bodyHtml += `</div>`;
+
+      let sentenceHtml = q.template;
+      for (let s = 0; s < slotsCount; s++) {
+        sentenceHtml = sentenceHtml.replace(
+          `{${s}}`,
+          `<span class="drop-slot" id="slot-${q.id}-${s}"
+                 ondragover="event.preventDefault()"
+                 ondrop="onDropSlot(event, ${q.id}, ${s})"
+                 onclick="onSlotClick(${q.id}, ${s})">[ Ô trống ${s + 1} ]</span>`
+        );
+      }
+      bodyHtml += `<div class="blank-sentence">${sentenceHtml}</div>`;
+      bodyHtml += `<button class="btn-check-q" id="check-btn-${q.id}" onclick="checkDragQuestion(${q.id})">✅ Kiểm tra kết quả Câu ${idx + 1}</button>`;
+    }
+
+    // Dạng 3: Nối cột A - B trực quan SVG (Đảo thứ tự cột B)
+    else if (q.type === 'match') {
+      const shuffledRight = shuffleArray(q.rightItems);
+      quizState[q.id] = {
+        answered: false,
+        isCorrect: false,
+        selectedLeft: null,
+        connections: {},
+        rightItems: shuffledRight
+      };
+
+      bodyHtml += `<div style="font-size:0.95rem; color:#475569; margin-bottom:8px;">💡 <em>Cách nối: Chạm vào 1 mục bên Cột A, sau đó chạm vào mục tương ứng bên Cột B để vẽ đường nối.</em></div>`;
+      bodyHtml += `<div class="match-wrapper" id="match-wrap-${q.id}">
+        <svg class="match-svg" id="svg-${q.id}"></svg>
+        <div class="match-col">`;
+      q.leftItems.forEach(item => {
+        bodyHtml += `<div class="match-node" id="mnode-${q.id}-${item.id}" onclick="clickLeftNode(${q.id}, '${item.id}')">
+          <span>${item.text}</span><span>🔵</span>
+        </div>`;
+      });
+      bodyHtml += `</div><div class="match-col">`;
+      shuffledRight.forEach(item => {
+        bodyHtml += `<div class="match-node" id="mnode-${q.id}-${item.id}" onclick="clickRightNode(${q.id}, '${item.id}')">
+          <span>🟠</span><span>${item.text}</span>
+        </div>`;
+      });
+      bodyHtml += `</div></div>`;
+      bodyHtml += `<div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn-check-q" id="check-btn-${q.id}" onclick="checkMatchQuestion(${q.id})">✅ Kiểm tra đường nối Câu ${idx + 1}</button>
+        <button class="btn-check-q" style="background:#64748b;" onclick="clearMatch(${q.id})">↩️ Xóa nối lại</button>
+      </div>`;
+    }
+
+    // Dạng 5: Trắc nghiệm Đúng - Sai
+    else if (q.type === 'tf') {
+      quizState[q.id] = {
+        answered: false,
+        isCorrect: false,
+        choices: Array(q.statements.length).fill(null)
+      };
+
+      bodyHtml += `<table class="tf-table">
+        <thead>
+          <tr>
+            <th>Nội dung nhận định</th>
+            <th style="width: 210px; text-align: center;">Lựa chọn</th>
+          </tr>
+        </thead>
+        <tbody>`;
+      q.statements.forEach((st, sIdx) => {
+        bodyHtml += `
+          <tr>
+            <td>${st.text}</td>
+            <td style="text-align: center;">
+              <button class="tf-btn" id="tf-${q.id}-${sIdx}-true" onclick="selectTf(${q.id}, ${sIdx}, true)">Đúng</button>
+              <button class="tf-btn" id="tf-${q.id}-${sIdx}-false" onclick="selectTf(${q.id}, ${sIdx}, false)">Sai</button>
+            </td>
+          </tr>
+        `;
+      });
+      bodyHtml += `</tbody></table>`;
+      bodyHtml += `<button class="btn-check-q" id="check-btn-${q.id}" onclick="checkTfQuestion(${q.id})">✅ Kiểm tra Đúng/Sai Câu ${idx + 1}</button>`;
+    }
+
+    bodyHtml += `<div class="feedback-banner" id="fb-${q.id}"></div>`;
+    card.innerHTML = bodyHtml;
+    container.appendChild(card);
+  });
+}
+
+// ---- Xử lý Trắc nghiệm 4 chọn 1 & Tình huống (Hiện kết quả ngay lập tức) ----
+function selectMcq(qId, optIdx) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.answered = true;
+
+  const q = rawQuestions.find(x => x.id === qId);
+  const chosen = state.opts[optIdx];
+  state.isCorrect = chosen.correct;
+
+  state.opts.forEach((o, idx) => {
+    const btn = document.getElementById(`opt-${qId}-${idx}`);
+    btn.disabled = true;
+    if (o.correct) btn.classList.add('correct');
+    else if (idx === optIdx && !o.correct) btn.classList.add('wrong');
+  });
+
+  const card = document.getElementById(`q-card-${qId}`);
+  const fb = document.getElementById(`fb-${qId}`);
+  if (chosen.correct) {
+    card.classList.add('answered-correct');
+    fb.className = 'feedback-banner show ok';
+    fb.innerHTML = `🎉 <strong>CHÍNH XÁC!</strong> ${q.explanation}`;
+  } else {
+    card.classList.add('answered-wrong');
+    fb.className = 'feedback-banner show bad';
+    fb.innerHTML = `❌ <strong>CHƯA ĐÚNG RỒI!</strong> Đáp án đúng đã được tô màu xanh phía trên.<br>💡 <em>Giải thích:</em> ${q.explanation}`;
+  }
+  updateScore();
+}
+
+// ---- Xử lý Kéo thả / Chạm thả ----
+function onDragStart(e, qId, chipIdx) {
+  e.dataTransfer.setData('text/plain', JSON.stringify({ qId, chipIdx }));
+}
+
+function onChipClick(qId, chipIdx) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.selectedChipIdx = (state.selectedChipIdx === chipIdx) ? null : chipIdx;
+  refreshDragUI(qId);
+}
+
+function onDropSlot(e, qId, slotIdx) {
+  e.preventDefault();
+  const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+  if (data.qId !== qId) return;
+  assignChipToSlot(qId, data.chipIdx, slotIdx);
+}
+
+function onSlotClick(qId, slotIdx) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  if (state.selectedChipIdx !== null) {
+    assignChipToSlot(qId, state.selectedChipIdx, slotIdx);
+    state.selectedChipIdx = null;
+  } else if (state.slots[slotIdx] !== null) {
+    state.slots[slotIdx] = null;
+  }
+  refreshDragUI(qId);
+}
+
+function assignChipToSlot(qId, chipIdx, slotIdx) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  for (let i = 0; i < state.slots.length; i++) {
+    if (state.slots[i] === chipIdx) state.slots[i] = null;
+  }
+  state.slots[slotIdx] = chipIdx;
+  refreshDragUI(qId);
+}
+
+function refreshDragUI(qId) {
+  const state = quizState[qId];
+  const usedChips = new Set(state.slots.filter(v => v !== null));
+
+  state.bank.forEach((b, idx) => {
+    const chipEl = document.getElementById(`chip-${qId}-${idx}`);
+    chipEl.classList.toggle('used', usedChips.has(idx));
+    chipEl.classList.toggle('selected-chip', state.selectedChipIdx === idx);
+  });
+
+  state.slots.forEach((chipIdx, sIdx) => {
+    const slotEl = document.getElementById(`slot-${qId}-${sIdx}`);
+    if (chipIdx !== null) {
+      slotEl.textContent = state.bank[chipIdx].word;
+      slotEl.classList.add('filled');
+    } else {
+      slotEl.textContent = `[ Ô trống ${sIdx + 1} ]`;
+      slotEl.classList.remove('filled');
+    }
+  });
+}
+
+function checkDragQuestion(qId) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  if (state.slots.includes(null)) {
+    alert('Em hãy điền đầy đủ tất cả các ô trống trước khi bấm kiểm tra nhé!');
+    return;
+  }
+  state.answered = true;
+  const q = rawQuestions.find(x => x.id === qId);
+  let allOk = true;
+
+  state.slots.forEach((chipIdx, sIdx) => {
+    const word = state.bank[chipIdx].word;
+    const slotEl = document.getElementById(`slot-${qId}-${sIdx}`);
+    if (word === q.answers[sIdx]) {
+      slotEl.classList.add('slot-correct');
+    } else {
+      slotEl.classList.add('slot-wrong');
+      slotEl.textContent = `${word} (Đúng: ${q.answers[sIdx]})`;
+      allOk = false;
+    }
+  });
+
+  state.isCorrect = allOk;
+  document.getElementById(`check-btn-${qId}`).disabled = true;
+  const card = document.getElementById(`q-card-${qId}`);
+  const fb = document.getElementById(`fb-${qId}`);
+  if (allOk) {
+    card.classList.add('answered-correct');
+    fb.className = 'feedback-banner show ok';
+    fb.innerHTML = `🎉 <strong>TUYỆT VỜI!</strong> Em đã điền chính xác toàn bộ các từ khóa.<br>💡 ${q.explanation}`;
+  } else {
+    card.classList.add('answered-wrong');
+    fb.className = 'feedback-banner show bad';
+    fb.innerHTML = `❌ <strong>CÓ Ô CHƯA CHÍNH XÁC!</strong> Đáp án đúng đã được hiển thị ngay trong từng ô trống.<br>💡 ${q.explanation}`;
+  }
+  updateScore();
+}
+
+// ---- Xử lý Nối cột A - B trực quan SVG ----
+function clickLeftNode(qId, leftId) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.selectedLeft = (state.selectedLeft === leftId) ? null : leftId;
+  refreshMatchUI(qId);
+}
+
+function clickRightNode(qId, rightId) {
+  const state = quizState[qId];
+  if (state.answered || !state.selectedLeft) return;
+  for (const [lKey, rVal] of Object.entries(state.connections)) {
+    if (rVal === rightId) delete state.connections[lKey];
+  }
+  state.connections[state.selectedLeft] = rightId;
+  state.selectedLeft = null;
+  refreshMatchUI(qId);
+}
+
+function clearMatch(qId) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.connections = {};
+  state.selectedLeft = null;
+  refreshMatchUI(qId);
+}
+
+function refreshMatchUI(qId) {
+  const state = quizState[qId];
+  const q = rawQuestions.find(x => x.id === qId);
+
+  q.leftItems.forEach(item => {
+    const el = document.getElementById(`mnode-${qId}-${item.id}`);
+    el.classList.toggle('active-node', state.selectedLeft === item.id);
+    el.classList.toggle('matched-node', Boolean(state.connections[item.id]));
+  });
+
+  const connectedRights = new Set(Object.values(state.connections));
+  state.rightItems.forEach(item => {
+    const el = document.getElementById(`mnode-${qId}-${item.id}`);
+    el.classList.toggle('matched-node', connectedRights.has(item.id));
+  });
+
+  drawMatchLines(qId);
+}
+
+function drawMatchLines(qId, resultMap = null) {
+  const state = quizState[qId];
+  const wrap = document.getElementById(`match-wrap-${qId}`);
+  const svg = document.getElementById(`svg-${qId}`);
+  if (!wrap || !svg) return;
+
+  const wrapRect = wrap.getBoundingClientRect();
+  svg.innerHTML = '';
+
+  for (const [lId, rId] of Object.entries(state.connections)) {
+    const lEl = document.getElementById(`mnode-${qId}-${lId}`);
+    const rEl = document.getElementById(`mnode-${qId}-${rId}`);
+    if (!lEl || !rEl) continue;
+
+    const lRect = lEl.getBoundingClientRect();
+    const rRect = rEl.getBoundingClientRect();
+
+    const x1 = lRect.right - wrapRect.left;
+    const y1 = lRect.top + lRect.height / 2 - wrapRect.top;
+    const x2 = rRect.left - wrapRect.left;
+    const y2 = rRect.top + rRect.height / 2 - wrapRect.top;
+
+    let color = '#b91c1c';
+    if (resultMap) {
+      color = resultMap[lId] ? '#059669' : '#dc2626';
+    }
+
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const cx1 = x1 + (x2 - x1) * 0.4;
+    const cx2 = x2 - (x2 - x1) * 0.4;
+    line.setAttribute('d', `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}`);
+    line.setAttribute('stroke', color);
+    line.setAttribute('stroke-width', '5');
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(line);
+  }
+}
+
+function checkMatchQuestion(qId) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  const q = rawQuestions.find(x => x.id === qId);
+  if (Object.keys(state.connections).length < q.leftItems.length) {
+    alert('Em hãy nối đủ cả 4 cặp ở Cột A và Cột B trước khi kiểm tra nhé!');
+    return;
+  }
+
+  state.answered = true;
+  let allOk = true;
+  const resultMap = {};
+  let correctSummary = [];
+
+  q.leftItems.forEach(lItem => {
+    const chosenRId = state.connections[lItem.id];
+    const rObj = state.rightItems.find(r => r.id === chosenRId);
+    const ok = (rObj && rObj.match === lItem.id);
+    resultMap[lItem.id] = ok;
+    if (!ok) allOk = false;
+
+    const trueRObj = state.rightItems.find(r => r.match === lItem.id);
+    correctSummary.push(`• <strong>${lItem.text}</strong> ➔ ${trueRObj.text}`);
+  });
+
+  drawMatchLines(qId, resultMap);
+  state.isCorrect = allOk;
+  document.getElementById(`check-btn-${qId}`).disabled = true;
+
+  const card = document.getElementById(`q-card-${qId}`);
+  const fb = document.getElementById(`fb-${qId}`);
+  if (allOk) {
+    card.classList.add('answered-correct');
+    fb.className = 'feedback-banner show ok';
+    fb.innerHTML = `🎉 <strong>XUẤT SẮC!</strong> Cả 4 đường nối đều chính xác.<br>💡 ${q.explanation}`;
+  } else {
+    card.classList.add('answered-wrong');
+    fb.className = 'feedback-banner show bad';
+    fb.innerHTML = `❌ <strong>CÓ ĐƯỜNG NỐI CHƯA ĐÚNG (đường màu đỏ)!</strong><br>Đáp án nối đúng là:<br>${correctSummary.join('<br>')}`;
+  }
+  updateScore();
+}
+
+// ---- Xử lý Trắc nghiệm Đúng - Sai ----
+function selectTf(qId, sIdx, val) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.choices[sIdx] = val;
+
+  document.getElementById(`tf-${qId}-${sIdx}-true`).classList.toggle('selected', val === true);
+  document.getElementById(`tf-${qId}-${sIdx}-false`).classList.toggle('selected', val === false);
+}
+
+function checkTfQuestion(qId) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  if (state.choices.includes(null)) {
+    alert('Em hãy chọn Đúng hoặc Sai cho cả 4 ý trước khi kiểm tra nhé!');
+    return;
+  }
+
+  state.answered = true;
+  const q = rawQuestions.find(x => x.id === qId);
+  let allOk = true;
+
+  q.statements.forEach((st, idx) => {
+    const userVal = state.choices[idx];
+    const trueBtn = document.getElementById(`tf-${qId}-${idx}-true`);
+    const falseBtn = document.getElementById(`tf-${qId}-${idx}-false`);
+    trueBtn.disabled = true;
+    falseBtn.disabled = true;
+
+    if (st.answer === true) trueBtn.classList.add('tf-ok');
+    else falseBtn.classList.add('tf-ok');
+
+    if (userVal !== st.answer) {
+      allOk = false;
+      if (userVal === true) trueBtn.classList.add('tf-bad');
+      else falseBtn.classList.add('tf-bad');
+    }
+  });
+
+  state.isCorrect = allOk;
+  document.getElementById(`check-btn-${qId}`).disabled = true;
+  const card = document.getElementById(`q-card-${qId}`);
+  const fb = document.getElementById(`fb-${qId}`);
+  if (allOk) {
+    card.classList.add('answered-correct');
+    fb.className = 'feedback-banner show ok';
+    fb.innerHTML = `🎉 <strong>CHÍNH XÁC HOÀN TOÀN!</strong> Em đã phân biệt đúng cả 4 nhận định.<br>💡 ${q.explanation}`;
+  } else {
+    card.classList.add('answered-wrong');
+    fb.className = 'feedback-banner show bad';
+    fb.innerHTML = `❌ <strong>CÓ Ý CHƯA CHÍNH XÁC!</strong> Đáp án đúng của từng ý đã được tô màu xanh.<br>💡 ${q.explanation}`;
+  }
+  updateScore();
+}
+
+function resetAllQuiz() {
+  renderQuiz();
+}
+
+window.addEventListener('resize', () => {
+  rawQuestions.filter(q => q.type === 'match').forEach(q => {
+    drawMatchLines(q.id);
+  });
+});
+
+// Khởi tạo bài trắc nghiệm khi tải trang
+renderQuiz();
+</script>
+</body>
+</html>

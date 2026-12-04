@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin học 6 - Bài 6: Mạng thông tin toàn cầu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --base-font-size: 22px;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: var(--base-font-size);
+            line-height: 1.65;
+            overflow-x: hidden;
+            user-select: none;
+        }
+        .selectable-text {
+            user-select: text;
+        }
+        /* Hiệu ứng Bảng xanh phấn trắng */
+        .chalkboard-mode {
+            background-color: #143628;
+            background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 0);
+            background-size: 24px 24px;
+            color: #f8fafc;
+            border: 14px solid #78350f;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.45), 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .chalkboard-mode .copy-box {
+            background-color: rgba(254, 240, 138, 0.12);
+            border: 3px dashed #fde047;
+            color: #fef9c3;
+        }
+        .chalkboard-mode .copy-badge {
+            background-color: #facc15;
+            color: #1e293b;
+        }
+        .chalkboard-mode .example-box {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-left: 6px solid #38bdf8;
+            color: #e0f2fe;
+        }
+        .chalkboard-mode .section-heading {
+            color: #fde047;
+            border-bottom: 2px solid rgba(253, 224, 71, 0.35);
+        }
+
+        /* Hiệu ứng Bảng trắng chữ đậm */
+        .whiteboard-mode {
+            background-color: #ffffff;
+            color: #0f172a;
+            border: 12px solid #cbd5e1;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+        .whiteboard-mode .copy-box {
+            background-color: #fefce8;
+            border: 3px solid #eab308;
+            color: #1e293b;
+        }
+        .whiteboard-mode .copy-badge {
+            background-color: #ca8a04;
+            color: #ffffff;
+        }
+        .whiteboard-mode .example-box {
+            background-color: #f0f9ff;
+            border-left: 6px solid #0284c7;
+            color: #0c4a6e;
+        }
+        .whiteboard-mode .section-heading {
+            color: #1d4ed8;
+            border-bottom: 3px solid #bfdbfe;
+        }
+
+        /* Chế độ Toàn màn hình Bảng chép bài */
+        .fullscreen-board {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 9999 !important;
+            margin: 0 !important;
+            border-radius: 0 !important;
+            overflow-y: auto !important;
+            padding: 2rem 3rem !important;
+        }
+
+        /* Animation mượt mà */
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s ease-out forwards;
+        }
+
+        /* Custom scrollbar cho TV */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #64748b;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- THANH ĐIỀU HƯỚNG TRÊN CÙNG (TỐI ƯU CHO TV & CẢM ỨNG) -->
+    <header id="main-header" class="sticky top-0 z-40 bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-800 text-white shadow-xl border-b-4 border-amber-400">
+        <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Tiêu đề bài học -->
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-400 text-blue-950 font-extrabold px-3 py-1.5 rounded-xl text-lg sm:text-xl shadow">
+                    TIN HỌC 6
+                </div>
+                <div>
+                    <p class="text-xs sm:text-sm text-blue-200 font-semibold uppercase tracking-wider">Chủ đề 3: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin</p>
+                    <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">BÀI 6: MẠNG THÔNG TIN TOÀN CẦU</h1>
+                </div>
+            </div>
+
+            <!-- Bộ điều khiển Cỡ chữ & Toàn màn hình -->
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <div class="flex items-center bg-blue-950/70 rounded-xl p-1 border border-blue-400/40" title="Điều chỉnh kích thước chữ trên TV">
+                    <button onclick="changeFontSize(-2)" class="px-3 py-2 hover:bg-blue-700 rounded-lg font-extrabold text-lg sm:text-xl transition active:scale-95" aria-label="Giảm cỡ chữ">A-</button>
+                    <span id="font-size-label" class="px-2 text-sm sm:text-base font-bold text-amber-300">22px</span>
+                    <button onclick="changeFontSize(2)" class="px-3 py-2 hover:bg-blue-700 rounded-lg font-extrabold text-lg sm:text-xl transition active:scale-95" aria-label="Tăng cỡ chữ">A+</button>
+                </div>
+
+                <button id="btn-fullscreen-board" onclick="toggleFullscreenBoard()" class="flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl shadow-lg transition transform active:scale-95 text-base sm:text-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                    </svg>
+                    <span>BẢNG CHÉP BÀI TO</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 3 TAB CHUYỂN ĐỔI LỚN -->
+        <nav class="bg-blue-950/80 border-t border-blue-700/60">
+            <div class="max-w-[1600px] mx-auto px-4 py-2 grid grid-cols-3 gap-2 sm:gap-4">
+                <button onclick="switchTab('theory')" id="tab-btn-theory" class="tab-btn flex items-center justify-center gap-2 sm:gap-3 py-3 px-3 rounded-xl font-extrabold text-base sm:text-xl transition bg-amber-400 text-slate-950 shadow-md">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                    </svg>
+                    <span>1. LÝ THUYẾT & CHÉP BÀI</span>
+                </button>
+
+                <button onclick="switchTab('practice')" id="tab-btn-practice" class="tab-btn flex items-center justify-center gap-2 sm:gap-3 py-3 px-3 rounded-xl font-extrabold text-base sm:text-xl transition bg-blue-800/60 text-blue-100 hover:bg-blue-700">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+                    </svg>
+                    <span>2. THỰC HÀNH TRÊN LỚP</span>
+                </button>
+
+                <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="tab-btn flex items-center justify-center gap-2 sm:gap-3 py-3 px-3 rounded-xl font-extrabold text-base sm:text-xl transition bg-blue-800/60 text-blue-100 hover:bg-blue-700">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                    </svg>
+                    <span>3. LUYỆN TẬP 20 CÂU HỎI</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 py-6">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: LÝ THUYẾT & VÍ DỤ THỰC TẾ (CHÉP BÀI)               -->
+        <!-- ========================================================= -->
+        <section id="section-theory" class="space-y-6">
+            <!-- Thanh công cụ riêng cho Bảng viết -->
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-center gap-3 flex-wrap">
+                    <span class="font-bold text-slate-700 text-lg">Giao diện bảng chiếu:</span>
+                    <button onclick="setBoardTheme('chalkboard')" id="btn-theme-chalk" class="px-4 py-2 rounded-xl font-bold text-base bg-emerald-900 text-yellow-300 border-2 border-amber-500 shadow transition">
+                        🟩 Bảng Xanh Phấn Trắng
+                    </button>
+                    <button onclick="setBoardTheme('whiteboard')" id="btn-theme-white" class="px-4 py-2 rounded-xl font-bold text-base bg-slate-100 text-slate-800 border-2 border-slate-300 hover:bg-slate-200 transition">
+                        ⬜ Bảng Trắng Chữ Đậm
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-3 flex-wrap">
+                    <button onclick="toggleOnlyCopyMode()" id="btn-only-copy" class="px-4 py-2 rounded-xl font-bold text-base bg-amber-100 text-amber-900 border-2 border-amber-400 hover:bg-amber-200 transition">
+                        ✍️ Chỉ hiện phần Ghi Bài (Ẩn ví dụ)
+                    </button>
+                </div>
+            </div>
+
+            <!-- KHUNG BẢNG VIẾT LỚP HỌC -->
+            <div id="classroom-board" class="chalkboard-mode rounded-3xl p-6 sm:p-10 transition-all duration-300 selectable-text">
+                
+                <!-- Nút thoát chế độ Toàn màn hình (chỉ hiện khi đang fullscreen) -->
+                <div id="fullscreen-exit-bar" class="hidden mb-6 pb-4 border-b border-white/20 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-400 text-slate-950 font-black px-3 py-1 rounded-lg">CHẾ ĐỘ BẢNG CHÉP BÀI TO</span>
+                        <button onclick="setBoardTheme('chalkboard')" class="px-3 py-1.5 rounded-lg bg-emerald-800 text-yellow-300 border border-yellow-400 text-base font-bold">Bảng Xanh</button>
+                        <button onclick="setBoardTheme('whiteboard')" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 border border-slate-400 text-base font-bold">Bảng Trắng</button>
+                        <button onclick="changeFontSize(-2)" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white text-base font-bold">A-</button>
+                        <button onclick="changeFontSize(2)" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white text-base font-bold">A+</button>
+                    </div>
+                    <button onclick="toggleFullscreenBoard()" class="bg-rose-600 hover:bg-rose-500 text-white font-extrabold px-5 py-2.5 rounded-xl shadow-lg text-lg">
+                        ✖ THOÁT CHẾ ĐỘ TOÀN MÀN HÌNH
+                    </button>
+                </div>
+
+                <!-- Tiêu đề bài trên bảng -->
+                <div class="text-center mb-8">
+                    <div class="inline-block px-5 py-1.5 rounded-full bg-amber-400/20 border border-amber-400 text-amber-300 font-bold text-base sm:text-lg mb-2">
+                        CHỦ ĐỀ 3: TỔ CHỨC LƯU TRỮ, TÌM KIẾM VÀ TRAO ĐỔI THÔNG TIN
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-wide uppercase">
+                        BÀI 6: MẠNG THÔNG TIN TOÀN CẦU
+                    </h2>
+                </div>
+
+                <!-- ==================== MỤC 1 ==================== -->
+                <div class="mb-10">
+                    <h3 class="section-heading text-2xl sm:text-3xl font-extrabold pb-2 mb-5">
+                        1. Tổ chức thông tin trên Internet
+                    </h3>
+
+                    <!-- So sánh trực quan Sách vs Internet -->
+                    <div class="example-section grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+                        <div class="p-5 rounded-2xl bg-black/20 border border-white/15">
+                            <div class="flex items-center gap-3 font-bold text-xl mb-2 text-amber-300">
+                                <span>📖 Trong một cuốn sách thông thường</span>
+                            </div>
+                            <p class="opacity-95">Thông tin được sắp xếp theo trình tự tuyến tính: từ <strong>Chủ đề &rarr; Bài học &rarr; Các mục nhỏ &rarr; Trang sách</strong>. Người đọc thường lật từng trang từ trước ra sau.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-black/20 border border-white/15">
+                            <div class="flex items-center gap-3 font-bold text-xl mb-2 text-sky-300">
+                                <span>🌐 Trên mạng Internet</span>
+                            </div>
+                            <p class="opacity-95">Thông tin được tổ chức phi tuyến tính dưới dạng các <strong>siêu văn bản</strong> kết nối chằng chịt với nhau qua các <strong>liên kết</strong>, giúp người dùng nhảy tới bất kỳ thông tin nào chỉ bằng một cú nháy chuột.</p>
+                        </div>
+                    </div>
+
+                    <!-- KHUNG GHI BÀI MỤC 1 -->
+                    <div class="copy-box rounded-2xl p-6 sm:p-7 mb-6 shadow-lg">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="copy-badge px-4 py-1 rounded-lg font-black text-base sm:text-lg uppercase tracking-wide shadow">
+                                ✍️ NỘI DUNG GHI BÀI VÀO VỞ
+                            </span>
+                        </div>
+                        <ul class="space-y-4 list-none">
+                            <li class="flex items-start gap-3">
+                                <span class="font-black text-amber-400">▪</span>
+                                <div>
+                                    <strong>Siêu văn bản (Trang web):</strong> Là loại văn bản đặc biệt tích hợp nhiều dạng dữ liệu khác nhau (<em>văn bản, hình ảnh, âm thanh, video...</em>) và có chứa các <strong>siêu liên kết (hyperlink)</strong> trỏ tới các vị trí khác hoặc trang web khác. Mỗi trang web có một <strong>địa chỉ truy cập riêng (URL)</strong>.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-black text-amber-400">▪</span>
+                                <div>
+                                    <strong>Website:</strong> Là một tập hợp các trang web có liên quan với nhau và được gắn một địa chỉ truy cập chung.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-black text-amber-400">▪</span>
+                                <div>
+                                    <strong>Trang chủ (Home page):</strong> Là trang web được mở ra đầu tiên khi truy cập vào một website. Địa chỉ của trang chủ chính là địa chỉ của website.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-black text-amber-400">▪</span>
+                                <div>
+                                    <strong>Mạng thông tin toàn cầu (World Wide Web – viết tắt là WWW):</strong> Là hệ thống các website trên Internet được liên kết với nhau tạo thành một kho thông tin khổng lồ trên toàn thế giới.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- VÍ DỤ THỰC TẾ MỤC 1 -->
+                    <div class="example-section example-box rounded-2xl p-6 shadow">
+                        <div class="font-extrabold text-xl sm:text-2xl mb-3 flex items-center gap-2">
+                            <span>💡 VÍ DỤ THỰC TẾ ĐỂ HIỂU RÕ:</span>
+                        </div>
+                        <p class="mb-3">
+                            Hãy tưởng tượng <strong>Website</strong> giống như một <em>ngôi trường học</em>, thì <strong>Trang chủ</strong> chính là <em>cổng trường</em> (nơi đầu tiên em bước vào), còn các <strong>Trang web con</strong> là <em>các phòng học, thư viện, phòng tin học</em> được nối với nhau bằng các hành lang (chính là các <strong>siêu liên kết</strong>).
+                        </p>
+                        <div class="bg-black/15 p-4 rounded-xl space-y-2">
+                            <p><strong>Ví dụ cụ thể 1:</strong> Website học tập <strong>Hành Trang Số</strong> của Nhà xuất bản Giáo dục Việt Nam:</p>
+                            <ul class="list-disc pl-7 space-y-1.5">
+                                <li><strong>Địa chỉ Website (cũng là địa chỉ Trang chủ):</strong> <code class="px-2 py-0.5 rounded bg-amber-400/20 font-mono font-bold">https://hanhtrangso.nxbgd.vn</code></li>
+                                <li>Khi em nháy chuột vào chữ <em>"Sách giáo khoa"</em> hay <em>"Tin học 6"</em> (đây là <strong>siêu liên kết</strong>, khi di chuột vào con trỏ biến thành hình bàn tay 👆), trình duyệt sẽ mở ra các <strong>trang web con</strong> chứa nội dung từng bài học, video minh họa và bài tập tương tác.</li>
+                            </ul>
+                            <p class="pt-2"><strong>Ví dụ cụ thể 2:</strong> Bách khoa toàn thư mở <strong>Wikipedia tiếng Việt</strong> (<code class="px-2 py-0.5 rounded bg-amber-400/20 font-mono font-bold">https://vi.wikipedia.org</code>): Trong bài viết về <em>"Việt Nam"</em>, các từ màu xanh như <u>Hà Nội</u>, <u>Thành phố Hồ Chí Minh</u>, <u>Sông Hồng</u> đều là các <strong>siêu liên kết</strong> dẫn sang trang web giải thích chi tiết về địa danh đó.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== MỤC 2 ==================== -->
+                <div>
+                    <h3 class="section-heading text-2xl sm:text-3xl font-extrabold pb-2 mb-5">
+                        2. Trình duyệt web (Web Browser)
+                    </h3>
+
+                    <!-- KHUNG GHI BÀI MỤC 2 -->
+                    <div class="copy-box rounded-2xl p-6 sm:p-7 mb-6 shadow-lg">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="copy-badge px-4 py-1 rounded-lg font-black text-base sm:text-lg uppercase tracking-wide shadow">
+                                ✍️ NỘI DUNG GHI BÀI VÀO VỞ
+                            </span>
+                        </div>
+                        <ul class="space-y-4 list-none">
+                            <li class="flex items-start gap-3">
+                                <span class="font-black text-amber-400">▪</span>
+                                <div>
+                                    <strong>Khái niệm:</strong> Trình duyệt web là phần mềm ứng dụng giúp người dùng truy cập, xem và tương tác với các trang web trên Internet.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-black text-amber-400">▪</span>
+                                <div>
+                                    <strong>Một số trình duyệt web phổ biến:</strong> Google Chrome, Cốc Cốc, Microsoft Edge, Mozilla Firefox, Apple Safari.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-black text-amber-400">▪</span>
+                                <div>
+                                    <strong>Các bước truy cập một trang web khi biết địa chỉ:</strong>
+                                    <ol class="list-decimal pl-7 mt-2 space-y-1.5">
+                                        <li><strong>Bước 1:</strong> Nháy đúp chuột vào biểu tượng trình duyệt web trên màn hình nền (hoặc nháy chuột trên thanh Taskbar).</li>
+                                        <li><strong>Bước 2:</strong> Nhập chính xác địa chỉ trang web vào <strong>thanh địa chỉ (Address bar)</strong> của trình duyệt.</li>
+                                        <li><strong>Bước 3:</strong> Nhấn phím <strong>Enter</strong> để truy cập trang web.</li>
+                                    </ol>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-black text-amber-400">▪</span>
+                                <div>
+                                    <strong>Lưu dấu trang (Bookmark):</strong> Nháy chuột vào biểu tượng <strong>ngôi sao (☆)</strong> ở cuối thanh địa chỉ để lưu trang web hay dùng vào <em>Thanh đánh dấu</em>, giúp mở lại nhanh chóng ở những lần sau mà không cần gõ lại địa chỉ.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- VÍ DỤ THỰC TẾ MỤC 2 + ICON TRÌNH DUYỆT -->
+                    <div class="example-section example-box rounded-2xl p-6 shadow space-y-5">
+                        <div class="font-extrabold text-xl sm:text-2xl flex items-center gap-2">
+                            <span>💡 NHẬN DIỆN TRÌNH DUYỆT & VÍ DỤ TRUY CẬP THỰC TẾ:</span>
+                        </div>
+
+                        <!-- Lưới icon 5 trình duyệt phổ biến -->
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
+                            <!-- Chrome -->
+                            <div class="p-3 rounded-xl bg-white/10 border border-white/20 flex flex-col items-center justify-center gap-2">
+                                <svg class="w-12 h-12" viewBox="0 0 48 48">
+                                    <circle cx="24" cy="24" r="20" fill="#4CAF50"/>
+                                    <path fill="#FFC107" d="M24,4C15.5,4,8.2,9.3,5.3,16.8L15.6,34.6l8.4-10.6h20C44,12.9,35.1,4,24,4z"/>
+                                    <path fill="#F44336" d="M5.3,16.8C4.5,19,4,21.5,4,24c0,11,9,20,20,20l8.6-15L24,24l-8.4-10.6L5.3,16.8z"/>
+                                    <circle cx="24" cy="24" r="9" fill="#FFFFFF"/>
+                                    <circle cx="24" cy="24" r="7" fill="#2196F3"/>
+                                </svg>
+                                <span class="font-bold text-base">Google Chrome</span>
+                            </div>
+                            <!-- Cốc Cốc -->
+                            <div class="p-3 rounded-xl bg-white/10 border border-white/20 flex flex-col items-center justify-center gap-2">
+                                <svg class="w-12 h-12" viewBox="0 0 48 48">
+                                    <circle cx="24" cy="24" r="20" fill="#16A34A"/>
+                                    <circle cx="24" cy="24" r="13" fill="#84CC16"/>
+                                    <path d="M29 18 A8 8 0 1 0 29 30" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+                                </svg>
+                                <span class="font-bold text-base">Cốc Cốc</span>
+                            </div>
+                            <!-- Edge -->
+                            <div class="p-3 rounded-xl bg-white/10 border border-white/20 flex flex-col items-center justify-center gap-2">
+                                <svg class="w-12 h-12" viewBox="0 0 48 48">
+                                    <circle cx="24" cy="24" r="20" fill="#0284C7"/>
+                                    <path d="M12 28 C12 16, 36 14, 36 26 C36 32, 26 34, 22 28 C28 28, 30 23, 25 20 C19 17, 14 23, 17 31 C20 38, 32 39, 38 33" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+                                </svg>
+                                <span class="font-bold text-base">Microsoft Edge</span>
+                            </div>
+                            <!-- Firefox -->
+                            <div class="p-3 rounded-xl bg-white/10 border border-white/20 flex flex-col items-center justify-center gap-2">
+                                <svg class="w-12 h-12" viewBox="0 0 48 48">
+                                    <circle cx="24" cy="24" r="20" fill="#3B82F6"/>
+                                    <path d="M36 14 C42 22, 38 38, 24 40 C12 41, 6 30, 10 18 C13 10, 20 8, 22 14 C17 15, 15 21, 18 26 C22 32, 32 30, 32 22 C32 18, 29 15, 27 14 Z" fill="#F97316"/>
+                                </svg>
+                                <span class="font-bold text-base">Mozilla Firefox</span>
+                            </div>
+                            <!-- Safari -->
+                            <div class="p-3 rounded-xl bg-white/10 border border-white/20 flex flex-col items-center justify-center gap-2">
+                                <svg class="w-12 h-12" viewBox="0 0 48 48">
+                                    <circle cx="24" cy="24" r="20" fill="#E2E8F0"/>
+                                    <circle cx="24" cy="24" r="17" fill="#0EA5E9"/>
+                                    <polygon points="24,24 33,15 27,27" fill="#EF4444"/>
+                                    <polygon points="24,24 15,33 21,21" fill="#FFFFFF"/>
+                                </svg>
+                                <span class="font-bold text-base">Apple Safari</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-black/15 p-4 rounded-xl space-y-2">
+                            <p><strong>⚠️ Lưu ý quan trọng tránh nhầm lẫn:</strong></p>
+                            <ul class="list-disc pl-7 space-y-1">
+                                <li><strong>Trình duyệt web</strong> là phần mềm cài trên máy tính/điện thoại (như <em>Chrome, Cốc Cốc</em>). Còn <code class="font-mono font-bold">google.com</code> là một <strong>trang web tìm kiếm</strong> mở bên trong trình duyệt.</li>
+                                <li>Địa chỉ trang web hợp lệ luôn dùng dấu gạch chéo xuôi <code class="px-2 py-0.5 rounded bg-rose-500/30 font-mono font-bold">/</code> (ví dụ: <code class="font-mono">https://thieunien.vn</code>), tuyệt đối không dùng dấu gạch chéo ngược <code class="px-2 py-0.5 rounded bg-rose-500/30 font-mono font-bold">\</code> và không chứa ký tự <code class="px-2 py-0.5 rounded bg-rose-500/30 font-mono font-bold">@</code> (đó là địa chỉ thư điện tử Email).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: BÀI THỰC HÀNH TRÊN LỚP                             -->
+        <!-- ========================================================= -->
+        <section id="section-practice" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-blue-200">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b-2 border-slate-200">
+                    <div>
+                        <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-base">HOẠT ĐỘNG THỰC HÀNH TRÊN MÁY TÍNH</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">NHIỆM VỤ KHÁM PHÁ THẾ GIỚI QUA TRÌNH DUYỆT WEB</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="practice-progress-text" class="font-extrabold text-blue-700 text-lg sm:text-xl bg-blue-50 px-4 py-2 rounded-xl border border-blue-200">
+                            Đã hoàn thành: 0 / 4 nhiệm vụ
+                        </span>
+                        <button onclick="resetPractice()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 font-bold text-slate-800 text-base">
+                            Đặt lại
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mô phỏng thanh công cụ trình duyệt trực quan cho HS quan sát -->
+                <div class="mb-8 bg-slate-800 text-white p-4 sm:p-5 rounded-2xl shadow-inner">
+                    <p class="text-sm sm:text-base text-amber-300 font-bold mb-2">🔍 MÔ PHỎNG CÁC NÚT LỆNH TRÊN TRÌNH DUYỆT WEB (Bấm vào từng nút để xem chức năng):</p>
+                    <div class="bg-slate-100 text-slate-900 rounded-xl p-2.5 flex flex-wrap items-center gap-2 sm:gap-3">
+                        <button onclick="showBrowserTip('Nút Quay lại (Back): Trở về trang web vừa xem trước đó.')" class="p-2.5 bg-white hover:bg-blue-100 rounded-lg shadow border border-slate-300 font-black text-xl" title="Quay lại">⬅️</button>
+                        <button onclick="showBrowserTip('Nút Tiến tới (Forward): Đi tới trang web sau khi đã bấm nút Quay lại.')" class="p-2.5 bg-white hover:bg-blue-100 rounded-lg shadow border border-slate-300 font-black text-xl" title="Tiến tới">➡️</button>
+                        <button onclick="showBrowserTip('Nút Tải lại trang (Refresh/Reload): Cập nhật lại nội dung mới nhất của trang web hiện tại.')" class="p-2.5 bg-white hover:bg-blue-100 rounded-lg shadow border border-slate-300 font-black text-xl" title="Tải lại">🔄</button>
+                        <div onclick="showBrowserTip('Thanh địa chỉ (Address Bar): Nơi nhập địa chỉ trang web (URL), ví dụ: https://vi.wikipedia.org')" class="flex-1 min-w-[220px] bg-white border-2 border-blue-500 rounded-lg px-4 py-2 font-mono text-base sm:text-lg text-blue-900 font-bold cursor-pointer flex items-center justify-between">
+                            <span>🔒 https://vi.wikipedia.org</span>
+                            <button onclick="event.stopPropagation(); showBrowserTip('Biểu tượng Ngôi sao (Bookmark): Nháy vào đây để lưu trang web vào Thanh đánh dấu!')" class="text-amber-500 hover:scale-125 transition text-2xl" title="Lưu dấu trang">⭐</button>
+                        </div>
+                    </div>
+                    <div id="browser-tip-display" class="mt-3 px-4 py-2.5 rounded-xl bg-blue-950/90 border border-sky-400 text-sky-200 font-semibold text-base sm:text-lg">
+                        👆 Em hãy nháy chuột vào các nút mũi tên, tải lại, thanh địa chỉ hoặc ngôi sao ở trên để xem giải thích!
+                    </div>
+                </div>
+
+                <!-- Danh sách 4 nhiệm vụ thực hành -->
+                <div class="space-y-5" id="practice-list">
+                    <!-- Nhiệm vụ 1 -->
+                    <div class="practice-card p-5 sm:p-6 rounded-2xl border-2 border-slate-200 bg-slate-50 transition" data-task="1">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="task-1" onchange="updatePracticeProgress()" class="w-8 h-8 mt-1 accent-emerald-600 cursor-pointer shrink-0">
+                            <label for="task-1" class="cursor-pointer flex-1">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="px-3 py-0.5 rounded-lg bg-blue-600 text-white font-bold text-base">Nhiệm vụ 1</span>
+                                    <h3 class="font-extrabold text-xl sm:text-2xl text-slate-900">Khởi động trình duyệt web và nhận diện giao diện</h3>
+                                </div>
+                                <p class="text-slate-700 mt-1">
+                                    Nháy đúp chuột vào biểu tượng <strong>Google Chrome</strong> hoặc <strong>Cốc Cốc</strong> trên màn hình nền. Chỉ ra vị trí của: <em>Thanh địa chỉ, nút Quay lại (Back), nút Tải lại (Reload), nút dấu cộng (+) mở thẻ mới</em>.
+                                </p>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Nhiệm vụ 2 -->
+                    <div class="practice-card p-5 sm:p-6 rounded-2xl border-2 border-slate-200 bg-slate-50 transition" data-task="2">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="task-2" onchange="updatePracticeProgress()" class="w-8 h-8 mt-1 accent-emerald-600 cursor-pointer shrink-0">
+                            <label for="task-2" class="cursor-pointer flex-1">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="px-3 py-0.5 rounded-lg bg-blue-600 text-white font-bold text-base">Nhiệm vụ 2</span>
+                                    <h3 class="font-extrabold text-xl sm:text-2xl text-slate-900">Khai thác Bách khoa toàn thư mở Wikipedia</h3>
+                                </div>
+                                <ul class="list-disc pl-6 text-slate-700 mt-2 space-y-1.5">
+                                    <li>Nhập địa chỉ <code class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-mono font-bold">https://vi.wikipedia.org</code> vào thanh địa chỉ và nhấn <strong>Enter</strong>.</li>
+                                    <li>Quan sát tên trang, biểu tượng quả địa cầu ghép chữ và các mục chính trên <strong>Trang chủ</strong>.</li>
+                                    <li>Gõ từ khóa <strong>"Việt Nam"</strong> hoặc <strong>"Trí tuệ nhân tạo"</strong> vào ô tìm kiếm của Wikipedia và nhấn Enter.</li>
+                                    <li>Nháy chuột vào một <strong>liên kết chữ màu xanh</strong> bất kỳ trong bài viết để trải nghiệm tính chất kết nối của <em>siêu văn bản</em>.</li>
+                                </ul>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Nhiệm vụ 3 -->
+                    <div class="practice-card p-5 sm:p-6 rounded-2xl border-2 border-slate-200 bg-slate-50 transition" data-task="3">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="task-3" onchange="updatePracticeProgress()" class="w-8 h-8 mt-1 accent-emerald-600 cursor-pointer shrink-0">
+                            <label for="task-3" class="cursor-pointer flex-1">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="px-3 py-0.5 rounded-lg bg-blue-600 text-white font-bold text-base">Nhiệm vụ 3</span>
+                                    <h3 class="font-extrabold text-xl sm:text-2xl text-slate-900">Truy cập trang học tập / báo thiếu nhi & Lưu dấu trang (Bookmark)</h3>
+                                </div>
+                                <ul class="list-disc pl-6 text-slate-700 mt-2 space-y-1.5">
+                                    <li>Mở một thẻ (Tab) mới, truy cập trang <code class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-mono font-bold">https://hanhtrangso.nxbgd.vn</code> hoặc báo <code class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-mono font-bold">https://thieunien.vn</code>.</li>
+                                    <li>Nháy chuột vào biểu tượng <strong>ngôi sao (☆)</strong> trên thanh địa chỉ, chọn <em>Xong (Done)</em> để lưu vào <strong>Thanh đánh dấu</strong>.</li>
+                                    <li>Thử đóng thẻ trang web đó lại, sau đó nháy chuột vào biểu tượng vừa lưu trên Thanh đánh dấu để kiểm tra tốc độ mở lại.</li>
+                                </ul>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Nhiệm vụ 4 -->
+                    <div class="practice-card p-5 sm:p-6 rounded-2xl border-2 border-slate-200 bg-slate-50 transition" data-task="4">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="task-4" onchange="updatePracticeProgress()" class="w-8 h-8 mt-1 accent-emerald-600 cursor-pointer shrink-0">
+                            <label for="task-4" class="cursor-pointer flex-1">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="px-3 py-0.5 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-base">Nhiệm vụ 4 (Mở rộng)</span>
+                                    <h3 class="font-extrabold text-xl sm:text-2xl text-slate-900">Tra cứu thông tin thực tế hằng ngày</h3>
+                                </div>
+                                <p class="text-slate-700 mt-1">
+                                    Sử dụng trình duyệt web để tra cứu thông tin: <strong>"Dự báo thời tiết Thành phố Hồ Chí Minh hôm nay"</strong> (nhiệt độ cao nhất, thấp nhất và khả năng mưa). Báo cáo kết quả trước lớp!
+                                </p>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: LUYỆN TẬP 20 CÂU HỎI TƯƠNG TÁC ĐA DẠNG             -->
+        <!-- ========================================================= -->
+        <section id="section-quiz" class="hidden space-y-6">
+            <!-- Thanh điều khiển Quiz -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-lg border-2 border-indigo-200 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4 flex-wrap">
+                    <div class="bg-indigo-900 text-white px-4 py-2 rounded-xl font-extrabold text-lg sm:text-xl">
+                        ĐIỂM SỐ: <span id="quiz-score" class="text-amber-300 text-2xl">0</span> / 20
+                    </div>
+                    <div class="bg-emerald-50 text-emerald-900 border border-emerald-300 px-4 py-2 rounded-xl font-bold text-base sm:text-lg">
+                        Đã làm: <span id="quiz-answered-count">0</span> / 20 câu
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 flex-wrap">
+                    <button onclick="toggleQuizViewMode()" id="btn-quiz-view" class="px-4 py-2.5 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-900 font-extrabold text-base sm:text-lg border border-blue-300 transition">
+                        📺 Chế độ xem từng câu lớn
+                    </button>
+                    <button onclick="initQuiz(true)" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-base sm:text-lg shadow transition active:scale-95">
+                        🔀 Đảo câu hỏi & Đảo đáp án (Làm lại)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thanh điều hướng nhanh khi ở chế độ Xem từng câu lớn -->
+            <div id="single-question-nav" class="hidden bg-indigo-950 text-white p-4 rounded-2xl shadow-lg space-y-3">
+                <div class="flex items-center justify-between gap-3">
+                    <button onclick="navigateSingleQuestion(-1)" class="px-5 py-2.5 bg-indigo-700 hover:bg-indigo-600 rounded-xl font-extrabold text-lg">⬅ Câu trước</button>
+                    <span id="single-q-indicator" class="font-black text-xl sm:text-2xl text-amber-300">Câu 1 / 20</span>
+                    <button onclick="navigateSingleQuestion(1)" class="px-5 py-2.5 bg-indigo-700 hover:bg-indigo-600 rounded-xl font-extrabold text-lg">Câu tiếp ➡</button>
+                </div>
+                <div id="question-pills" class="flex flex-wrap justify-center gap-2"></div>
+            </div>
+
+            <!-- Vùng chứa danh sách 20 câu hỏi -->
+            <div id="quiz-container" class="space-y-6"></div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT XỬ LÝ LOGIC, ÂM THANH & 20 CÂU HỎI TƯƠNG TÁC   -->
+    <!-- ========================================================= -->
+    <script>
+        // -------------------------------------------------------------
+        // 1. HỆ THỐNG ÂM THANH PHẢN HỒI BẰNG WEB AUDIO API (KHÔNG CẦN FILE NGOÀI)
+        // -------------------------------------------------------------
+        const AudioFeedback = {
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) this.ctx = new AudioContext();
+                }
+            },
+            playCorrect() {
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                } catch (e) {}
+            },
+            playWrong() {
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(165, now + 0.28);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.32);
+                } catch (e) {}
+            }
+        };
+
+        // -------------------------------------------------------------
+        // 2. ĐIỀU KHIỂN GIAO DIỆN TV (TAB, CỠ CHỮ, BẢNG CHÉP BÀI TO)
+        // -------------------------------------------------------------
+        let currentFontSize = 22;
+        let isFullscreenBoard = false;
+        let onlyCopyMode = false;
+
+        function changeFontSize(delta) {
+            currentFontSize = Math.min(36, Math.max(16, currentFontSize + delta));
+            document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+            document.getElementById('font-size-label').textContent = currentFontSize + 'px';
+            // Vẽ lại các đường nối SVG nếu đang mở tab quiz
+            setTimeout(redrawAllMatchLines, 50);
+        }
+
+        function switchTab(tabName) {
+            ['theory', 'practice', 'quiz'].forEach(t => {
+                document.getElementById('section-' + t).classList.add('hidden');
+                const btn = document.getElementById('tab-btn-' + t);
+                btn.classList.remove('bg-amber-400', 'text-slate-950', 'shadow-md');
+                btn.classList.add('bg-blue-800/60', 'text-blue-100');
+            });
+
+            document.getElementById('section-' + tabName).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-btn-' + tabName);
+            activeBtn.classList.remove('bg-blue-800/60', 'text-blue-100');
+            activeBtn.classList.add('bg-amber-400', 'text-slate-950', 'shadow-md');
+
+            if (tabName === 'quiz') {
+                setTimeout(redrawAllMatchLines, 80);
+            }
+        }
+
+        function setBoardTheme(theme) {
+            const board = document.getElementById('classroom-board');
+            if (theme === 'chalkboard') {
+                board.classList.remove('whiteboard-mode');
+                board.classList.add('chalkboard-mode');
+            } else {
+                board.classList.remove('chalkboard-mode');
+                board.classList.add('whiteboard-mode');
+            }
+        }
+
+        function toggleOnlyCopyMode() {
+            onlyCopyMode = !onlyCopyMode;
+            const examples = document.querySelectorAll('.example-section');
+            const btn = document.getElementById('btn-only-copy');
+            examples.forEach(el => {
+                if (onlyCopyMode) el.classList.add('hidden');
+                else el.classList.remove('hidden');
+            });
+            btn.textContent = onlyCopyMode
+                ? '📖 Hiện đầy đủ cả Ví dụ & Giải thích'
+                : '✍️ Chỉ hiện phần Ghi Bài (Ẩn ví dụ)';
+        }
+
+        function toggleFullscreenBoard() {
+            switchTab('theory');
+            isFullscreenBoard = !isFullscreenBoard;
+            const board = document.getElementById('classroom-board');
+            const exitBar = document.getElementById('fullscreen-exit-bar');
+
+            if (isFullscreenBoard) {
+                board.classList.add('fullscreen-board');
+                exitBar.classList.remove('hidden');
+                if (currentFontSize < 26) {
+                    currentFontSize = 26;
+                    document.documentElement.style.setProperty('--base-font-size', '26px');
+                    document.getElementById('font-size-label').textContent = '26px';
+                }
+            } else {
+                board.classList.remove('fullscreen-board');
+                exitBar.classList.add('hidden');
+            }
+        }
+
+        // -------------------------------------------------------------
+        // 3. TAB 2: TƯƠNG TÁC THỰC HÀNH
+        // -------------------------------------------------------------
+        function showBrowserTip(text) {
+            const box = document.getElementById('browser-tip-display');
+            box.textContent = '💡 ' + text;
+            box.classList.remove('animate-pop');
+            void box.offsetWidth;
+            box.classList.add('animate-pop');
+        }
+
+        function updatePracticeProgress() {
+            let done = 0;
+            for (let i = 1; i <= 4; i++) {
+                const cb = document.getElementById('task-' + i);
+                const card = document.querySelector(`.practice-card[data-task="${i}"]`);
+                if (cb.checked) {
+                    done++;
+                    card.classList.remove('bg-slate-50', 'border-slate-200');
+                    card.classList.add('bg-emerald-50', 'border-emerald-500');
+                } else {
+                    card.classList.add('bg-slate-50', 'border-slate-200');
+                    card.classList.remove('bg-emerald-50', 'border-emerald-500');
+                }
+            }
+            document.getElementById('practice-progress-text').textContent = `Đã hoàn thành: ${done} / 4 nhiệm vụ`;
+            if (done === 4) AudioFeedback.playCorrect();
+        }
+
+        function resetPractice() {
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById('task-' + i).checked = false;
+            }
+            updatePracticeProgress();
+        }
+
+        // -------------------------------------------------------------
+        // 4. NGÂN HÀNG 20 CÂU HỎI ĐA DẠNG (ĐẦY ĐỦ 5 DẠNG)
+        // -------------------------------------------------------------
+        const RAW_QUESTIONS = [
+            // === DẠNG 1: TRẮC NGHIỆM 4 ĐÁP ÁN CHỌN 1 (Câu 1 - 6) ===
+            {
+                id: 'q1',
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 lựa chọn',
+                icon: '🌐',
+                question: 'Siêu văn bản (trang web) có điểm gì khác biệt so với văn bản thông thường trong sách vở?',
+                options: [
+                    { text: 'Tích hợp nhiều dạng dữ liệu (văn bản, hình ảnh, âm thanh, video) và có các siêu liên kết.', correct: true },
+                    { text: 'Chỉ chứa các dòng chữ màu đen trên nền trắng và không thể in ra giấy.', correct: false },
+                    { text: 'Bắt buộc phải đọc lần lượt từ trang đầu tiên đến trang cuối cùng.', correct: false },
+                    { text: 'Chỉ được lưu trữ duy nhất ở trong ổ đĩa cứng C của máy tính cá nhân.', correct: false }
+                ],
+                explanation: 'Siêu văn bản kết hợp đa phương tiện (chữ, ảnh, âm thanh, video) và đặc biệt là có các siêu liên kết (hyperlink) giúp nhảy nhanh tới thông tin liên quan.'
+            },
+            {
+                id: 'q2',
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 lựa chọn',
+                icon: '🏠',
+                question: 'Phát biểu nào sau đây là ĐÚNG về Website và Trang chủ (Home page)?',
+                options: [
+                    { text: 'Trang chủ là trang mở ra đầu tiên khi truy cập website; địa chỉ trang chủ chính là địa chỉ website.', correct: true },
+                    { text: 'Mỗi website chỉ được phép có duy nhất một trang web bên trong.', correct: false },
+                    { text: 'Trang chủ luôn là trang web nằm ở vị trí cuối cùng của một website.', correct: false },
+                    { text: 'Địa chỉ của website và địa chỉ của trang chủ hoàn toàn khác nhau.', correct: false }
+                ],
+                explanation: 'Website gồm nhiều trang web liên quan với nhau dưới một địa chỉ chung. Khi gõ địa chỉ website, trang đầu tiên hiện ra gọi là Trang chủ.'
+            },
+            {
+                id: 'q3',
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 lựa chọn',
+                icon: '🌍',
+                question: 'Cụm từ viết tắt WWW trong tin học là viết tắt của thuật ngữ nào?',
+                options: [
+                    { text: 'World Wide Web (Mạng thông tin toàn cầu)', correct: true },
+                    { text: 'World Windows Web (Mạng cửa sổ toàn cầu)', correct: false },
+                    { text: 'Wide Wireless Work (Làm việc không dây diện rộng)', correct: false },
+                    { text: 'Web World Writing (Soạn thảo văn bản mạng)', correct: false }
+                ],
+                explanation: 'WWW viết tắt của World Wide Web — hệ thống các website trên Internet được liên kết với nhau tạo thành kho thông tin khổng lồ toàn cầu.'
+            },
+            {
+                id: 'q4',
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 lựa chọn',
+                icon: '🧭',
+                question: 'Phần mềm nào dưới đây KHÔNG PHẢI là trình duyệt web?',
+                options: [
+                    { text: 'Windows Explorer (File Explorer)', correct: true },
+                    { text: 'Google Chrome', correct: false },
+                    { text: 'Cốc Cốc', correct: false },
+                    { text: 'Microsoft Edge', correct: false }
+                ],
+                explanation: 'Windows Explorer (File Explorer) là trình quản lý tệp và thư mục trên máy tính Windows, không phải trình duyệt dùng để truy cập web.'
+            },
+            {
+                id: 'q5',
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 lựa chọn',
+                icon: '⌨️',
+                question: 'Để truy cập một trang web khi đã biết địa chỉ, em nhập địa chỉ trang web vào vị trí nào trên trình duyệt?',
+                options: [
+                    { text: 'Thanh địa chỉ (Address bar)', correct: true },
+                    { text: 'Thanh trạng thái (Status bar) ở đáy màn hình', correct: false },
+                    { text: 'Thanh công việc (Taskbar) của hệ điều hành', correct: false },
+                    { text: 'Ô tìm kiếm tệp tin trong thư mục Documents', correct: false }
+                ],
+                explanation: 'Sau khi mở trình duyệt, ta nháy chuột vào Thanh địa chỉ (Address bar) ở phía trên, gõ chính xác địa chỉ trang web rồi nhấn phím Enter.'
+            },
+            {
+                id: 'q6',
+                type: 'mcq',
+                badge: 'Dạng 1: Trắc nghiệm 4 lựa chọn',
+                icon: '⭐',
+                question: 'Biểu tượng ngôi sao (☆) nằm ở phía cuối thanh địa chỉ trên trình duyệt web dùng để làm gì?',
+                options: [
+                    { text: 'Lưu địa chỉ trang web hiện tại vào Thanh đánh dấu (Bookmark) để mở lại nhanh lần sau.', correct: true },
+                    { text: 'Đánh giá 5 sao để khen ngợi tác giả viết trang web đó.', correct: false },
+                    { text: 'Xóa toàn bộ lịch sử duyệt web trên máy tính.', correct: false },
+                    { text: 'Tắt ngay lập tức tất cả các thẻ đang mở trên trình duyệt.', correct: false }
+                ],
+                explanation: 'Nhấn biểu tượng ngôi sao giúp lưu trang web yêu thích hoặc hay sử dụng vào Thanh đánh dấu (Bookmark), lần sau chỉ cần nháy chuột là mở ngay.'
+            },
+
+            // === DẠNG 2: KÉO THẢ TỪ / CỤM TỪ VÀO Ô TRỐNG (Câu 7 - 10) ===
+            {
+                id: 'q7',
+                type: 'fill',
+                badge: 'Dạng 2: Kéo thả / Bấm chọn từ vào ô trống',
+                icon: '🧩',
+                question: 'Hoàn thành khái niệm về Website và Trang chủ bằng cách kéo thả (hoặc bấm chọn) từ thích hợp vào ô trống:',
+                segments: [
+                    'Một ',
+                    { answer: 'website' },
+                    ' là tập hợp các trang web có liên quan với nhau và được gắn một ',
+                    { answer: 'địa chỉ' },
+                    ' truy cập chung. Trang mở ra đầu tiên khi truy cập được gọi là ',
+                    { answer: 'trang chủ' },
+                    '.'
+                ],
+                distractors: ['trình duyệt', 'thư điện tử'],
+                explanation: 'Website tập hợp các trang web có liên quan dưới một địa chỉ chung; trang mở ra đầu tiên chính là trang chủ.'
+            },
+            {
+                id: 'q8',
+                type: 'fill',
+                badge: 'Dạng 2: Kéo thả / Bấm chọn từ vào ô trống',
+                icon: '🔗',
+                question: 'Điền từ còn thiếu vào chỗ trống để mô tả đặc điểm của Siêu văn bản:',
+                segments: [
+                    'Siêu văn bản là văn bản tích hợp nhiều dạng dữ liệu khác nhau và có chứa các ',
+                    { answer: 'siêu liên kết' },
+                    ' trỏ tới các trang khác. Khi di chuyển con trỏ chuột vào liên kết này, con trỏ thường biến thành hình ',
+                    { answer: 'bàn tay' },
+                    '.'
+                ],
+                distractors: ['đồng hồ cát', 'bảng tính'],
+                explanation: 'Các siêu liên kết (hyperlink) kết nối các trang web với nhau; khi trỏ chuột vào liên kết, con trỏ chuyển thành hình bàn tay để báo hiệu có thể nháy chuột.'
+            },
+            {
+                id: 'q9',
+                type: 'fill',
+                badge: 'Dạng 2: Kéo thả / Bấm chọn từ vào ô trống',
+                icon: '🚀',
+                question: 'Sắp xếp đúng từ khóa vào quy trình 3 bước truy cập một trang web:',
+                segments: [
+                    'Bước 1: Nháy đúp chuột vào biểu tượng ',
+                    { answer: 'trình duyệt web' },
+                    '. Bước 2: Nhập chính xác địa chỉ trang web vào ',
+                    { answer: 'thanh địa chỉ' },
+                    '. Bước 3: Nhấn phím ',
+                    { answer: 'Enter' },
+                    '.'
+                ],
+                distractors: ['Spacebar', 'thanh công việc'],
+                explanation: 'Quy trình 3 bước chuẩn: (1) Mở trình duyệt web -> (2) Gõ địa chỉ vào thanh địa chỉ -> (3) Nhấn phím Enter.'
+            },
+            {
+                id: 'q10',
+                type: 'fill',
+                badge: 'Dạng 2: Kéo thả / Bấm chọn từ vào ô trống',
+                icon: '📚',
+                question: 'Hoàn thành câu nhận xét về Mạng thông tin toàn cầu (WWW):',
+                segments: [
+                    'Trên Internet, các website được liên kết với nhau tạo thành ',
+                    { answer: 'Mạng thông tin toàn cầu' },
+                    '. Để xem và tương tác với các trang web này, người dùng cần sử dụng một ',
+                    { answer: 'phần mềm ứng dụng' },
+                    ' gọi là trình duyệt web.'
+                ],
+                distractors: ['thiết bị lưu trữ', 'hệ điều hành'],
+                explanation: 'Mạng thông tin toàn cầu (WWW) là hệ thống các website liên kết trên Internet; trình duyệt web là phần mềm ứng dụng giúp người dùng khai thác kho thông tin này.'
+            },
+
+            // === DẠNG 3: NỐI CỘT A VỚI CỘT B BẰNG ĐƯỜNG NỐI TRỰC QUAN (Câu 11 - 13) ===
+            {
+                id: 'q11',
+                type: 'match',
+                badge: 'Dạng 3: Nối cột A với cột B bằng đường nối trực quan',
+                icon: '🔌',
+                question: 'Em hãy nối mỗi khái niệm ở Cột A với định nghĩa tương ứng ở Cột B (Bấm chọn 1 mục bên trái rồi bấm mục tương ứng bên phải):',
+                pairs: [
+                    { id: 'p1', left: '📄 Siêu văn bản', right: 'Văn bản tích hợp đa phương tiện và chứa siêu liên kết' },
+                    { id: 'p2', left: '🏢 Website', right: 'Tập hợp các trang web liên quan có chung một địa chỉ' },
+                    { id: 'p3', left: '🏠 Trang chủ', right: 'Trang web mở ra đầu tiên khi truy cập một website' },
+                    { id: 'p4', left: '🧭 Trình duyệt web', right: 'Phần mềm giúp truy cập, xem và tương tác trang web' }
+                ],
+                explanation: 'Nắm vững 4 khái niệm cốt lõi: Siêu văn bản (trang web), Website (tập hợp trang web), Trang chủ (trang mở đầu tiên) và Trình duyệt web (phần mềm truy cập).'
+            },
+            {
+                id: 'q12',
+                type: 'match',
+                badge: 'Dạng 3: Nối cột A với cột B bằng đường nối trực quan',
+                icon: '🎛️',
+                question: 'Em hãy nối các biểu tượng/nút lệnh trên trình duyệt web ở Cột A với chức năng đúng ở Cột B:',
+                pairs: [
+                    { id: 'p1', left: '⬅️ Nút Quay lại (Back)', right: 'Trở về trang web vừa xem ngay trước đó' },
+                    { id: 'p2', left: '🔄 Nút Tải lại (Reload)', right: 'Cập nhật lại nội dung mới nhất của trang hiện tại' },
+                    { id: 'p3', left: '⭐ Biểu tượng Ngôi sao', right: 'Lưu trang web vào Thanh đánh dấu (Bookmark)' },
+                    { id: 'p4', left: '➕ Nút Dấu cộng trên thanh thẻ', right: 'Mở thêm một thẻ (Tab) duyệt web mới' }
+                ],
+                explanation: 'Các nút điều khiển cơ bản trên mọi trình duyệt web đều có chức năng thống nhất giúp điều hướng thuận tiện.'
+            },
+            {
+                id: 'q13',
+                type: 'match',
+                badge: 'Dạng 3: Nối cột A với cột B bằng đường nối trực quan',
+                icon: '🌍',
+                question: 'Em hãy nối tên / địa chỉ trang web ở Cột A với nội dung phục vụ tương ứng ở Cột B:',
+                pairs: [
+                    { id: 'p1', left: '📘 hanhtrangso.nxbgd.vn', right: 'Website cung cấp sách giáo khoa điện tử và học liệu' },
+                    { id: 'p2', left: '🌐 vi.wikipedia.org', right: 'Bách khoa toàn thư mở trực tuyến tiếng Việt' },
+                    { id: 'p3', left: '📰 thieunien.vn', right: 'Báo điện tử dành cho lứa tuổi thiếu niên, nhi đồng' },
+                    { id: 'p4', left: '🔍 google.com', right: 'Website cung cấp dịch vụ tìm kiếm thông tin trên Internet' }
+                ],
+                explanation: 'Phân biệt đúng chức năng từng website quen thuộc giúp học sinh khai thác Internet an toàn và hiệu quả cho học tập.'
+            },
+
+            // === DẠNG 4: XỬ LÝ TÌNH HUỐNG THỰC TẾ (Câu 14 - 17) ===
+            {
+                id: 'q14',
+                type: 'situation',
+                badge: 'Dạng 4: Xử lý tình huống thực tế',
+                icon: '🕵️',
+                scenario: 'Tình huống: Bạn Minh muốn vào trang Bách khoa toàn thư Wikipedia tiếng Việt nên gõ vào thanh địa chỉ dòng chữ: https:\\vi.wikipedia.org rồi nhấn Enter, nhưng trình duyệt báo lỗi không tìm thấy trang.',
+                question: 'Theo em, bạn Minh đã mắc lỗi gì và cần sửa lại như thế nào cho đúng?',
+                options: [
+                    { text: 'Minh gõ nhầm dấu gạch chéo ngược (\\). Cần sửa thành dấu gạch chéo xuôi: https://vi.wikipedia.org', correct: true },
+                    { text: 'Minh thiếu ký tự @ ở giữa. Cần sửa thành https://vi@wikipedia.org', correct: false },
+                    { text: 'Minh phải viết hoa toàn bộ chữ cái thì trình duyệt mới hiểu được.', correct: false },
+                    { text: 'Trang Wikipedia chỉ mở được vào buổi tối nên ban ngày báo lỗi.', correct: false }
+                ],
+                explanation: 'Địa chỉ trang web (URL) quy chuẩn quốc tế luôn sử dụng hai dấu gạch chéo xuôi (//) sau https:, không dùng dấu gạch chéo ngược (\\).'
+            },
+            {
+                id: 'q15',
+                type: 'situation',
+                badge: 'Dạng 4: Xử lý tình huống thực tế',
+                icon: '📧',
+                scenario: 'Tình huống: Cô giáo yêu cầu cả lớp truy cập trang web học tập Hành Trang Số. Bạn Lan nhìn thấy dòng chữ "hanhtrangso@nxbgd.vn" và "https://hanhtrangso.nxbgd.vn" nhưng phân vân không biết đâu là địa chỉ website.',
+                question: 'Em hãy giúp bạn Lan chọn đúng địa chỉ website để nhập vào trình duyệt:',
+                options: [
+                    { text: 'Chọn https://hanhtrangso.nxbgd.vn vì đây là địa chỉ trang web; còn dòng có dấu @ là địa chỉ thư điện tử (Email).', correct: true },
+                    { text: 'Chọn hanhtrangso@nxbgd.vn vì mọi trang web giáo dục đều có ký tự @.', correct: false },
+                    { text: 'Cả hai đều là địa chỉ website, nhập cái nào cũng mở ra sách giáo khoa.', correct: false },
+                    { text: 'Không chọn cái nào vì địa chỉ website phải kết thúc bằng .mp4.', correct: false }
+                ],
+                explanation: 'Ký tự @ là dấu hiệu nhận biết của địa chỉ thư điện tử (Email). Địa chỉ trang web không chứa @ mà thường bắt đầu bằng http:// hoặc https://.'
+            },
+            {
+                id: 'q16',
+                type: 'situation',
+                badge: 'Dạng 4: Xử lý tình huống thực tế',
+                icon: '💻',
+                scenario: 'Tình huống: Trong giờ thực hành Tin học, bạn Nam muốn vào mạng đọc tin tức nên mở phần mềm "File Explorer" (biểu tượng thư mục màu vàng) trên máy tính và gõ địa chỉ trang web vào đó nhưng không truy cập được Internet.',
+                question: 'Nguyên nhân nào khiến bạn Nam không vào được trang web?',
+                options: [
+                    { text: 'Nam mở nhầm phần mềm quản lý tệp tin. Nam cần mở trình duyệt web như Google Chrome, Cốc Cốc hoặc Edge.', correct: true },
+                    { text: 'Bàn phím của bạn Nam bị hỏng phím chữ cái nên không gõ được.', correct: false },
+                    { text: 'File Explorer chỉ truy cập được web nếu gõ thêm chữ "www" ở cuối.', correct: false },
+                    { text: 'Máy tính để bàn không bao giờ truy cập được mạng thông tin toàn cầu.', correct: false }
+                ],
+                explanation: 'File Explorer dùng để quản lý tệp và thư mục lưu trong máy tính. Muốn truy cập trang web trên Internet bắt buộc phải dùng Trình duyệt web.'
+            },
+            {
+                id: 'q17',
+                type: 'situation',
+                badge: 'Dạng 4: Xử lý tình huống thực tế',
+                icon: '🔖',
+                scenario: 'Tình huống: Bạn Hà thường xuyên truy cập website học tiếng Anh và luyện Toán trực tuyến mỗi tối, nhưng địa chỉ trang web khá dài nên Hà hay gõ nhầm và mất nhiều thời gian.',
+                question: 'Giải pháp nào trên trình duyệt web giúp bạn Hà mở nhanh trang web này ở những lần sau?',
+                options: [
+                    { text: 'Nháy vào biểu tượng ngôi sao (☆) trên thanh địa chỉ để lưu trang web vào Thanh đánh dấu (Bookmark).', correct: true },
+                    { text: 'Mỗi lần học xong thì giữ nguyên máy tính bật sáng suốt cả tuần không tắt.', correct: false },
+                    { text: 'Nhấn liên tục nút Tải lại trang (Refresh) 10 lần trước khi tắt trình duyệt.', correct: false },
+                    { text: 'Chụp ảnh màn hình trang web rồi đặt làm hình nền máy tính.', correct: false }
+                ],
+                explanation: 'Tính năng Lưu dấu trang (Bookmark) bằng biểu tượng ngôi sao giúp lưu địa chỉ website ngay trên thanh công cụ trình duyệt để mở lại chỉ với 1 cú nháy chuột.'
+            },
+
+            // === DẠNG 5: TRẮC NGHIỆM ĐÚNG – SAI (Câu 18 - 20) ===
+            {
+                id: 'q18',
+                type: 'tf',
+                badge: 'Dạng 5: Trắc nghiệm Đúng – Sai (4 ý)',
+                icon: '⚖️',
+                question: 'Xét các phát biểu sau về tổ chức thông tin trên Internet và Siêu văn bản. Em hãy chọn ĐÚNG hoặc SAI cho từng nhận định:',
+                statements: [
+                    { text: 'a) Trên Internet, thông tin được tổ chức theo cấu trúc phi tuyến tính thông qua các siêu liên kết.', answer: true },
+                    { text: 'b) Một siêu văn bản chỉ có thể chứa chữ viết, không thể chèn thêm hình ảnh hay đoạn video.', answer: false },
+                    { text: 'c) Mỗi trang web trên mạng Internet đều có một địa chỉ truy cập riêng biệt.', answer: true },
+                    { text: 'd) Khi di chuyển chuột vào một siêu liên kết trên trang web, con trỏ chuột thường đổi thành hình bàn tay.', answer: true }
+                ],
+                explanation: 'Ý (b) SAI vì siêu văn bản là văn bản đa phương tiện, tích hợp được cả văn bản, hình ảnh, âm thanh và video. Các ý (a), (c), (d) đều ĐÚNG.'
+            },
+            {
+                id: 'q19',
+                type: 'tf',
+                badge: 'Dạng 5: Trắc nghiệm Đúng – Sai (4 ý)',
+                icon: '🌐',
+                question: 'Khi tìm hiểu về Website, Trang chủ và Mạng thông tin toàn cầu (WWW), bạn An đưa ra 4 nhận xét dưới đây. Hãy xác định mỗi ý ĐÚNG hay SAI:',
+                statements: [
+                    { text: 'a) Website là một tập hợp các trang web có liên quan với nhau và dùng chung một địa chỉ truy cập.', answer: true },
+                    { text: 'b) Trang chủ (Home page) là trang web xuất hiện đầu tiên khi ta truy cập vào một website.', answer: true },
+                    { text: 'c) Mạng thông tin toàn cầu (WWW) chỉ bao gồm các trang web của riêng Việt Nam.', answer: false },
+                    { text: 'd) Không có mạng Internet thì người dùng không thể truy cập được các website trực tuyến trên WWW.', answer: true }
+                ],
+                explanation: 'Ý (c) SAI vì WWW (World Wide Web) là mạng thông tin toàn cầu kết nối các website trên khắp thế giới. Các ý (a), (b), (d) đều ĐÚNG.'
+            },
+            {
+                id: 'q20',
+                type: 'tf',
+                badge: 'Dạng 5: Trắc nghiệm Đúng – Sai (4 ý)',
+                icon: '🧭',
+                question: 'Đánh giá tính ĐÚNG hoặc SAI của các phát biểu sau về Trình duyệt web và cách sử dụng:',
+                statements: [
+                    { text: 'a) Google Chrome, Cốc Cốc, Mozilla Firefox và Safari đều là các trình duyệt web phổ biến.', answer: true },
+                    { text: 'b) Google.com là tên của một trình duyệt web do hãng Microsoft phát triển.', answer: false },
+                    { text: 'c) Nút Quay lại (Back) trên trình duyệt giúp quay về trang web đã xem trước đó.', answer: true },
+                    { text: 'd) Lưu dấu trang (Bookmark) giúp người dùng mở lại nhanh trang web hay dùng mà không cần nhớ địa chỉ.', answer: true }
+                ],
+                explanation: 'Ý (b) SAI vì google.com là một trang web tìm kiếm (máy tìm kiếm), không phải phần mềm trình duyệt web (trình duyệt của Microsoft là Microsoft Edge).'
+            }
+        ];
+
+        // -------------------------------------------------------------
+        // 5. TRẠNG THÁI & LOGIC TRỘN ĐỀ, ĐẢO ĐÁP ÁN, CHẤM ĐIỂM TỨC THÌ
+        // -------------------------------------------------------------
+        let activeQuestions = [];
+        let userAnswers = {}; // Lưu kết quả từng câu: { qId: { completed: bool, isCorrect: bool, ... } }
+        let singleViewMode = false;
+        let currentSingleIndex = 0;
+
+        // Trạng thái thao tác cho câu hỏi Fill (Kéo thả / Bấm chọn) & Match (Nối cột)
+        let selectedWordBankItem = null; // { qId, wordIdx, wordText }
+        let selectedMatchLeft = null;    // { qId, pairId, el }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function initQuiz(shuffleQuestions = false) {
+            userAnswers = {};
+            selectedWordBankItem = null;
+            selectedMatchLeft = null;
+            currentSingleIndex = 0;
+
+            let qList = JSON.parse(JSON.stringify(RAW_QUESTIONS));
+            if (shuffleQuestions) {
+                qList = shuffleArray(qList);
+            }
+
+            // Đảo đáp án bên trong từng câu hỏi để học sinh không học vẹt vị trí
+            activeQuestions = qList.map(q => {
+                if (q.type === 'mcq' || q.type === 'situation') {
+                    q.shuffledOptions = shuffleArray(q.options);
+                } else if (q.type === 'fill') {
+                    const correctWords = q.segments.filter(s => typeof s === 'object').map(s => s.answer);
+                    q.wordBank = shuffleArray([...correctWords, ...q.distractors]);
+                    q.slotValues = new Array(correctWords.length).fill(null);
+                } else if (q.type === 'match') {
+                    q.leftItems = shuffleArray(q.pairs.map(p => ({ id: p.id, text: p.left })));
+                    q.rightItems = shuffleArray(q.pairs.map(p => ({ id: p.id, text: p.right })));
+                    q.connections = []; // [{ leftId, rightId }]
+                } else if (q.type === 'tf') {
+                    q.tfAnswers = new Array(q.statements.length).fill(null);
+                }
+                return q;
+            });
+
+            renderQuiz();
+            updateScoreBoard();
+        }
+
+        function updateScoreBoard() {
+            let score = 0;
+            let answered = 0;
+            activeQuestions.forEach(q => {
+                const res = userAnswers[q.id];
+                if (res && res.completed) {
+                    answered++;
+                    if (res.isCorrect) score++;
+                }
+            });
+            document.getElementById('quiz-score').textContent = score;
+            document.getElementById('quiz-answered-count').textContent = answered;
+            renderQuestionPills();
+        }
+
+        function toggleQuizViewMode() {
+            singleViewMode = !singleViewMode;
+            const btn = document.getElementById('btn-quiz-view');
+            const nav = document.getElementById('single-question-nav');
+            if (singleViewMode) {
+                btn.textContent = '📋 Chế độ xem tất cả 20 câu';
+                nav.classList.remove('hidden');
+            } else {
+                btn.textContent = '📺 Chế độ xem từng câu lớn';
+                nav.classList.add('hidden');
+            }
+            renderQuiz();
+        }
+
+        function navigateSingleQuestion(delta) {
+            currentSingleIndex = (currentSingleIndex + delta + activeQuestions.length) % activeQuestions.length;
+            renderQuiz();
+        }
+
+        function jumpToQuestion(idx) {
+            currentSingleIndex = idx;
+            renderQuiz();
+        }
+
+        function renderQuestionPills() {
+            const container = document.getElementById('question-pills');
+            if (!container) return;
+            container.innerHTML = activeQuestions.map((q, idx) => {
+                const res = userAnswers[q.id];
+                let cls = 'bg-slate-700 text-white hover:bg-slate-600';
+                if (res && res.completed) {
+                    cls = res.isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+                }
+                const ring = idx === currentSingleIndex ? 'ring-4 ring-amber-400 scale-110' : '';
+                return `<button onclick="jumpToQuestion(${idx})" class="w-10 h-10 rounded-lg font-extrabold text-base transition ${cls} ${ring}">${idx + 1}</button>`;
+            }).join('');
+            document.getElementById('single-q-indicator').textContent = `Câu ${currentSingleIndex + 1} / ${activeQuestions.length}`;
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            const listToRender = singleViewMode
+                ? [{ q: activeQuestions[currentSingleIndex], index: currentSingleIndex }]
+                : activeQuestions.map((q, index) => ({ q, index }));
+
+            listToRender.forEach(({ q, index }) => {
+                const card = document.createElement('div');
+                card.id = `card-${q.id}`;
+                card.className = 'bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-slate-200 transition-all';
+
+                const res = userAnswers[q.id];
+                if (res && res.completed) {
+                    card.classList.remove('border-slate-200');
+                    card.classList.add(res.isCorrect ? 'border-emerald-500' : 'border-rose-500');
+                }
+
+                // Header câu hỏi
+                let html = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-indigo-700 text-white font-black px-4 py-1.5 rounded-xl text-lg sm:text-xl shadow">CÂU ${index + 1}</span>
+                            <span class="bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold px-3 py-1 rounded-lg text-sm sm:text-base">${q.badge}</span>
+                        </div>
+                        <span class="text-3xl">${q.icon}</span>
+                    </div>
+                `;
+
+                // Nếu là câu tình huống, hiển thị khung tình huống nổi bật
+                if (q.type === 'situation') {
+                    html += `
+                        <div class="mb-4 p-4 sm:p-5 rounded-2xl bg-amber-50 border-l-8 border-amber-500 text-amber-950 font-medium">
+                            ${q.scenario}
+                        </div>
+                    `;
+                }
+
+                html += `<h3 class="font-extrabold text-xl sm:text-2xl text-slate-900 mb-5">${q.question}</h3>`;
+
+                // Nội dung tương tác theo từng dạng
+                if (q.type === 'mcq' || q.type === 'situation') {
+                    html += renderMCQBody(q, res);
+                } else if (q.type === 'fill') {
+                    html += renderFillBody(q, res);
+                } else if (q.type === 'match') {
+                    html += renderMatchBody(q, res);
+                } else if (q.type === 'tf') {
+                    html += renderTFBody(q, res);
+                }
+
+                // Khung phản hồi kết quả tức thì
+                if (res && res.completed) {
+                    html += renderFeedbackBox(q, res);
+                }
+
+                card.innerHTML = html;
+                container.appendChild(card);
+            });
+
+            renderQuestionPills();
+            setTimeout(redrawAllMatchLines, 30);
+        }
+
+        // --- RENDER DẠNG 1 & 4: TRẮC NGHIỆM 4 CHỌN 1 / TÌNH HUỐNG ---
+        function renderMCQBody(q, res) {
+            const labels = ['A', 'B', 'C', 'D'];
+            return `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    ${q.shuffledOptions.map((opt, idx) => {
+                        let btnStyle = 'bg-slate-50 hover:bg-blue-50 border-slate-300 text-slate-900';
+                        let badgeStyle = 'bg-blue-700 text-white';
+
+                        if (res && res.completed) {
+                            if (opt.correct) {
+                                btnStyle = 'bg-emerald-100 border-emerald-600 text-emerald-950 ring-2 ring-emerald-500';
+                                badgeStyle = 'bg-emerald-600 text-white';
+                            } else if (res.selectedIndex === idx && !opt.correct) {
+                                btnStyle = 'bg-rose-100 border-rose-600 text-rose-950 ring-2 ring-rose-500';
+                                badgeStyle = 'bg-rose-600 text-white';
+                            } else {
+                                btnStyle = 'bg-slate-50 border-slate-200 opacity-60';
+                            }
+                        }
+
+                        return `
+                            <button onclick="handleSelectMCQ('${q.id}', ${idx})" ${res && res.completed ? 'disabled' : ''}
+                                class="text-left p-4 sm:p-5 rounded-2xl border-2 transition flex items-start gap-4 shadow-sm active:scale-[0.99] ${btnStyle}">
+                                <span class="w-10 h-10 rounded-xl font-black flex items-center justify-center shrink-0 text-lg ${badgeStyle}">
+                                    ${labels[idx]}
+                                </span>
+                                <span class="font-semibold pt-1">${opt.text}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function handleSelectMCQ(qId, optIndex) {
+            const q = activeQuestions.find(item => item.id === qId);
+            if (!q || (userAnswers[qId] && userAnswers[qId].completed)) return;
+
+            const chosen = q.shuffledOptions[optIndex];
+            const isCorrect = !!chosen.correct;
+
+            userAnswers[qId] = {
+                completed: true,
+                isCorrect: isCorrect,
+                selectedIndex: optIndex
+            };
+
+            isCorrect ? AudioFeedback.playCorrect() : AudioFeedback.playWrong();
+            renderQuiz();
+            updateScoreBoard();
+        }
+
+        // --- RENDER DẠNG 2: KÉO THẢ / BẤM CHỌN TỪ VÀO Ô TRỐNG ---
+        function renderFillBody(q, res) {
+            const completed = res && res.completed;
+            let slotCounter = 0;
+
+            // Dựng đoạn văn có ô trống
+            const sentenceHtml = q.segments.map(seg => {
+                if (typeof seg === 'string') return `<span>${seg}</span>`;
+                const sIdx = slotCounter++;
+                const val = q.slotValues[sIdx];
+                let slotClass = 'border-blue-500 bg-blue-50 text-blue-900';
+                if (completed) {
+                    const isSlotRight = val === seg.answer;
+                    slotClass = isSlotRight
+                        ? 'border-emerald-600 bg-emerald-100 text-emerald-950'
+                        : 'border-rose-600 bg-rose-100 text-rose-950 line-through';
+                } else if (val) {
+                    slotClass = 'border-amber-500 bg-amber-100 text-amber-950';
+                }
+
+                const displayVal = val ? val : `(${sIdx + 1}) Kéo/Bấm từ vào đây`;
+                const correctHint = (completed && val !== seg.answer)
+                    ? `<span class="ml-1 px-2 py-0.5 rounded bg-emerald-600 text-white text-base font-bold no-underline">✓ ${seg.answer}</span>`
+                    : '';
+
+                return `
+                    <span class="inline-flex items-center flex-wrap align-middle my-1">
+                        <button type="button"
+                            ondragover="event.preventDefault()"
+                            ondrop="handleDropWord(event, '${q.id}', ${sIdx})"
+                            onclick="handleSlotClick('${q.id}', ${sIdx})"
+                            ${completed ? 'disabled' : ''}
+                            class="px-4 py-1.5 mx-1 rounded-xl border-2 border-dashed font-extrabold transition min-w-[170px] text-center ${slotClass}">
+                            ${displayVal}
+                        </button>
+                        ${correctHint}
+                    </span>
+                `;
+            }).join('');
+
+            // Kho từ bên dưới
+            const usedWords = [...q.slotValues];
+            const bankHtml = q.wordBank.map((word, wIdx) => {
+                // Kiểm tra xem từ này đã được đặt vào ô nào chưa (xử lý trùng từ nếu có)
+                const usedPos = usedWords.indexOf(word);
+                let isUsed = false;
+                if (usedPos !== -1) {
+                    isUsed = true;
+                    usedWords[usedPos] = null;
+                }
+
+                const isSelected = selectedWordBankItem && selectedWordBankItem.qId === q.id && selectedWordBankItem.wIdx === wIdx;
+                let chipClass = 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-md cursor-grab';
+                if (isUsed) {
+                    chipClass = 'bg-slate-200 text-slate-400 border border-slate-300 cursor-not-allowed';
+                } else if (isSelected) {
+                    chipClass = 'bg-amber-400 text-slate-950 ring-4 ring-amber-300 scale-105 font-black';
+                }
+
+                return `
+                    <button type="button"
+                        draggable="${!isUsed && !completed}"
+                        ondragstart="handleDragWord(event, '${q.id}', ${wIdx}, '${word.replace(/'/g, "\\'")}')"
+                        onclick="handleWordBankClick('${q.id}', ${wIdx}, '${word.replace(/'/g, "\\'")}')"
+                        ${isUsed || completed ? 'disabled' : ''}
+                        class="px-5 py-2.5 rounded-xl font-bold text-lg transition ${chipClass}">
+                        🏷️ ${word}
+                    </button>
+                `;
+            }).join('');
+
+            const allFilled = q.slotValues.every(v => v !== null);
+
+            return `
+                <div class="space-y-5">
+                    <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border-2 border-slate-200 leading-loose text-xl sm:text-2xl font-medium">
+                        ${sentenceHtml}
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+                        <p class="text-sm sm:text-base font-bold text-indigo-900 mb-3">
+                            👉 Kéo thẻ từ thả vào ô trống (hoặc bấm chọn thẻ từ bên dưới rồi bấm vào ô trống):
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            ${bankHtml}
+                        </div>
+                    </div>
+
+                    ${!completed ? `
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button onclick="checkFillAnswer('${q.id}')" ${!allFilled ? 'disabled' : ''}
+                                class="px-6 py-3 rounded-xl font-extrabold text-lg shadow transition ${allFilled ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-300 text-slate-500 cursor-not-allowed'}">
+                                ✔ Kiểm tra đáp án câu này
+                            </button>
+                            <button onclick="clearFillSlots('${q.id}')" class="px-4 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 font-bold text-slate-800 text-base">
+                                ↺ Xóa làm lại
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function handleDragWord(ev, qId, wIdx, word) {
+            ev.dataTransfer.setData('text/plain', JSON.stringify({ qId, wIdx, word }));
+        }
+
+        function handleDropWord(ev, qId, slotIdx) {
+            ev.preventDefault();
+            try {
+                const data = JSON.parse(ev.dataTransfer.getData('text/plain'));
+                if (data.qId !== qId) return;
+                const q = activeQuestions.find(item => item.id === qId);
+                q.slotValues[slotIdx] = data.word;
+                selectedWordBankItem = null;
+                renderQuiz();
+            } catch (e) {}
+        }
+
+        function handleWordBankClick(qId, wIdx, word) {
+            if (selectedWordBankItem && selectedWordBankItem.qId === qId && selectedWordBankItem.wIdx === wIdx) {
+                selectedWordBankItem = null;
+            } else {
+                selectedWordBankItem = { qId, wIdx, word };
+            }
+            renderQuiz();
+        }
+
+        function handleSlotClick(qId, slotIdx) {
+            const q = activeQuestions.find(item => item.id === qId);
+            if (!q || (userAnswers[qId] && userAnswers[qId].completed)) return;
+
+            if (selectedWordBankItem && selectedWordBankItem.qId === qId) {
+                q.slotValues[slotIdx] = selectedWordBankItem.word;
+                selectedWordBankItem = null;
+            } else if (q.slotValues[slotIdx] !== null) {
+                // Bấm vào ô đã có từ để lấy từ ra lại kho
+                q.slotValues[slotIdx] = null;
+            }
+            renderQuiz();
+        }
+
+        function clearFillSlots(qId) {
+            const q = activeQuestions.find(item => item.id === qId);
+            if (!q) return;
+            q.slotValues.fill(null);
+            selectedWordBankItem = null;
+            renderQuiz();
+        }
+
+        function checkFillAnswer(qId) {
+            const q = activeQuestions.find(item => item.id === qId);
+            if (!q) return;
+            const expected = q.segments.filter(s => typeof s === 'object').map(s => s.answer);
+            const isCorrect = expected.every((ans, i) => q.slotValues[i] === ans);
+
+            userAnswers[qId] = {
+                completed: true,
+                isCorrect: isCorrect
+            };
+            isCorrect ? AudioFeedback.playCorrect() : AudioFeedback.playWrong();
+            renderQuiz();
+            updateScoreBoard();
+        }
+
+        // --- RENDER DẠNG 3: NỐI CỘT A VỚI CỘT B BẰNG ĐƯỜNG NỐI SVG ---
+        function renderMatchBody(q, res) {
+            const completed = res && res.completed;
+            const connectedLeftIds = q.connections.map(c => c.leftId);
+            const connectedRightIds = q.connections.map(c => c.rightId);
+
+            return `
+                <div class="space-y-4">
+                    <p class="text-base font-bold text-indigo-800 bg-indigo-50 px-4 py-2 rounded-xl border border-indigo-200">
+                        💡 Hướng dẫn: Bấm chọn 1 thẻ ở <strong>Cột A (trái)</strong>, sau đó bấm chọn thẻ tương ứng ở <strong>Cột B (phải)</strong> để vẽ đường nối!
+                    </p>
+
+                    <div id="match-area-${q.id}" class="relative grid grid-cols-1 md:grid-cols-12 gap-4 items-center py-2">
+                        <!-- CỘT A -->
+                        <div class="md:col-span-5 space-y-3 z-10">
+                            <div class="text-center font-black text-blue-900 bg-blue-100 py-1.5 rounded-lg">CỘT A</div>
+                            ${q.leftItems.map(item => {
+                                const isSel = selectedMatchLeft && selectedMatchLeft.qId === q.id && selectedMatchLeft.leftId === item.id;
+                                const isConn = connectedLeftIds.includes(item.id);
+                                let cls = 'bg-white border-slate-300 hover:border-blue-500';
+                                if (isSel) cls = 'bg-amber-200 border-amber-500 ring-4 ring-amber-300';
+                                else if (isConn) cls = 'bg-blue-50 border-blue-500';
+
+                                return `
+                                    <button type="button" id="match-left-${q.id}-${item.id}"
+                                        onclick="handleMatchLeftClick('${q.id}', '${item.id}')"
+                                        ${completed ? 'disabled' : ''}
+                                        class="w-full text-left p-4 rounded-2xl border-2 font-bold transition shadow-sm flex items-center justify-between gap-2 ${cls}">
+                                        <span>${item.text}</span>
+                                        <span class="w-4 h-4 rounded-full bg-blue-600 shrink-0"></span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <!-- VÙNG VẼ ĐƯỜNG NỐI SVG GIỮA 2 CỘT -->
+                        <div class="hidden md:block md:col-span-2 h-full relative"></div>
+                        <svg id="svg-match-${q.id}" class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+
+                        <!-- CỘT B -->
+                        <div class="md:col-span-5 space-y-3 z-10">
+                            <div class="text-center font-black text-emerald-900 bg-emerald-100 py-1.5 rounded-lg">CỘT B</div>
+                            ${q.rightItems.map(item => {
+                                const conn = q.connections.find(c => c.rightId === item.id);
+                                let cls = 'bg-white border-slate-300 hover:border-emerald-500';
+                                let statusBadge = '';
+
+                                if (completed && conn) {
+                                    const ok = conn.leftId === item.id;
+                                    cls = ok ? 'bg-emerald-100 border-emerald-600 text-emerald-950' : 'bg-rose-100 border-rose-600 text-rose-950';
+                                    statusBadge = ok ? '<span class="text-emerald-700 font-black">✔</span>' : '<span class="text-rose-700 font-black">✘</span>';
+                                } else if (conn) {
+                                    cls = 'bg-indigo-50 border-indigo-500';
+                                }
+
+                                return `
+                                    <button type="button" id="match-right-${q.id}-${item.id}"
+                                        onclick="handleMatchRightClick('${q.id}', '${item.id}')"
+                                        ${completed ? 'disabled' : ''}
+                                        class="w-full text-left p-4 rounded-2xl border-2 font-semibold transition shadow-sm flex items-center gap-3 ${cls}">
+                                        <span class="w-4 h-4 rounded-full bg-emerald-600 shrink-0"></span>
+                                        <span class="flex-1">${item.text}</span>
+                                        ${statusBadge}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Hiển thị tóm tắt các cặp đã nối (hữu ích cả trên màn hình nhỏ) -->
+                    <div class="flex flex-wrap gap-2">
+                        ${q.connections.map(c => {
+                            const lObj = q.leftItems.find(x => x.id === c.leftId);
+                            const rObj = q.rightItems.find(x => x.id === c.rightId);
+                            let tagCls = 'bg-indigo-100 text-indigo-900 border-indigo-300';
+                            if (completed) {
+                                tagCls = (c.leftId === c.rightId)
+                                    ? 'bg-emerald-100 text-emerald-900 border-emerald-500'
+                                    : 'bg-rose-100 text-rose-900 border-rose-500';
+                            }
+                            return `<span class="px-3 py-1 rounded-lg border text-sm font-bold ${tagCls}">${lObj.text} ➔ ${rObj.text}</span>`;
+                        }).join('')}
+                    </div>
+
+                    ${!completed ? `
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button onclick="checkMatchAnswer('${q.id}')" ${q.connections.length < q.pairs.length ? 'disabled' : ''}
+                                class="px-6 py-3 rounded-xl font-extrabold text-lg shadow transition ${q.connections.length === q.pairs.length ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-300 text-slate-500 cursor-not-allowed'}">
+                                ✔ Kiểm tra các đường nối (${q.connections.length}/${q.pairs.length})
+                            </button>
+                            <button onclick="resetMatchConnections('${q.id}')" class="px-4 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 font-bold text-slate-800 text-base">
+                                ↺ Xóa đường nối
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function handleMatchLeftClick(qId, leftId) {
+            selectedMatchLeft = { qId, leftId };
+            renderQuiz();
+        }
+
+        function handleMatchRightClick(qId, rightId) {
+            if (!selectedMatchLeft || selectedMatchLeft.qId !== qId) return;
+            const q = activeQuestions.find(item => item.id === qId);
+            if (!q) return;
+
+            const leftId = selectedMatchLeft.leftId;
+            // Xóa kết nối cũ nếu điểm trái hoặc điểm phải đã được nối trước đó
+            q.connections = q.connections.filter(c => c.leftId !== leftId && c.rightId !== rightId);
+            q.connections.push({ leftId, rightId });
+            selectedMatchLeft = null;
+            renderQuiz();
+        }
+
+        function resetMatchConnections(qId) {
+            const q = activeQuestions.find(item => item.id === qId);
+            if (!q) return;
+            q.connections = [];
+            selectedMatchLeft = null;
+            renderQuiz();
+        }
+
+        function checkMatchAnswer(qId) {
+            const q = activeQuestions.find(item => item.id === qId);
+            if (!q) return;
+            const allRight = q.connections.length === q.pairs.length && q.connections.every(c => c.leftId === c.rightId);
+
+            userAnswers[qId] = {
+                completed: true,
+                isCorrect: allRight
+            };
+            allRight ? AudioFeedback.playCorrect() : AudioFeedback.playWrong();
+            renderQuiz();
+            updateScoreBoard();
+        }
+
+        function redrawAllMatchLines() {
+            activeQuestions.forEach(q => {
+                if (q.type !== 'match') return;
+                const svg = document.getElementById(`svg-match-${q.id}`);
+                const area = document.getElementById(`match-area-${q.id}`);
+                if (!svg || !area || area.offsetParent === null) return;
+
+                const areaRect = area.getBoundingClientRect();
+                const completed = userAnswers[q.id] && userAnswers[q.id].completed;
+                let pathsHtml = '';
+
+                q.connections.forEach(conn => {
+                    const leftEl = document.getElementById(`match-left-${q.id}-${conn.leftId}`);
+                    const rightEl = document.getElementById(`match-right-${q.id}-${conn.rightId}`);
+                    if (!leftEl || !rightEl) return;
+
+                    const lRect = leftEl.getBoundingClientRect();
+                    const rRect = rightEl.getBoundingClientRect();
+
+                    const x1 = lRect.right - areaRect.left - 8;
+                    const y1 = lRect.top + lRect.height / 2 - areaRect.top;
+                    const x2 = rRect.left - areaRect.left + 8;
+                    const y2 = rRect.top + rRect.height / 2 - areaRect.top;
+
+                    const cx1 = x1 + (x2 - x1) * 0.45;
+                    const cx2 = x2 - (x2 - x1) * 0.45;
+
+                    let strokeColor = '#4f46e5'; // Indigo khi đang nối
+                    if (completed) {
+                        strokeColor = (conn.leftId === conn.rightId) ? '#059669' : '#e11d48';
+                    }
+
+                    pathsHtml += `
+                        <path d="M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}"
+                              fill="none" stroke="${strokeColor}" stroke-width="5" stroke-linecap="round" />
+                        <circle cx="${x1}" cy="${y1}" r="6" fill="${strokeColor}" />
+                        <circle cx="${x2}" cy="${y2}" r="6" fill="${strokeColor}" />
+                    `;
+                });
+
+                svg.innerHTML = pathsHtml;
+            });
+        }
+
+        window.addEventListener('resize', redrawAllMatchLines);
+
+        // --- RENDER DẠNG 5: TRẮC NGHIỆM ĐÚNG - SAI (4 Ý) ---
+        function renderTFBody(q, res) {
+            const completed = res && res.completed;
+            const allChosen = q.tfAnswers.every(val => val !== null);
+
+            return `
+                <div class="space-y-3">
+                    ${q.statements.map((st, idx) => {
+                        const chosen = q.tfAnswers[idx];
+                        let rowBg = 'bg-slate-50 border-slate-200';
+                        let resultBadge = '';
+
+                        if (completed) {
+                            const ok = chosen === st.answer;
+                            rowBg = ok ? 'bg-emerald-50 border-emerald-500' : 'bg-rose-50 border-rose-500';
+                            resultBadge = ok
+                                ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold text-sm">✔ Chính xác</span>`
+                                : `<span class="px-3 py-1 rounded-lg bg-rose-600 text-white font-bold text-sm">✘ Đáp án: ${st.answer ? 'ĐÚNG' : 'SAI'}</span>`;
+                        }
+
+                        const trueBtnCls = chosen === true
+                            ? 'bg-blue-700 text-white ring-2 ring-blue-400'
+                            : 'bg-white text-slate-700 border border-slate-300 hover:bg-blue-50';
+
+                        const falseBtnCls = chosen === false
+                            ? 'bg-amber-600 text-white ring-2 ring-amber-400'
+                            : 'bg-white text-slate-700 border border-slate-300 hover:bg-amber-50';
+
+                        return `
+                            <div class="p-4 rounded-2xl border-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${rowBg}">
+                                <div class="font-semibold text-slate-900 flex-1">${st.text}</div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    ${resultBadge}
+                                    <button type="button" onclick="handleTFSelect('${q.id}', ${idx}, true)" ${completed ? 'disabled' : ''}
+                                        class="px-5 py-2.5 rounded-xl font-extrabold text-base transition ${trueBtnCls}">
+                                        ĐÚNG
+                                    </button>
+                                    <button type="button" onclick="handleTFSelect('${q.id}', ${idx}, false)" ${completed ? 'disabled' : ''}
+                                        class="px-5 py-2.5 rounded-xl font-extrabold text-base transition ${falseBtnCls}">
+                                        SAI
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+
+                    ${!completed ? `
+                        <div class="pt-3">
+                            <button onclick="checkTFAnswer('${q.id}')" ${!allChosen ? 'disabled' : ''}
+                                class="px-6 py-3 rounded-xl font-extrabold text-lg shadow transition ${allChosen ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-300 text-slate-500 cursor-not-allowed'}">
+                                ✔ Kiểm tra kết quả 4 ý
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function handleTFSelect(qId, idx, val) {
+            const q = activeQuestions.find(item => item.id === qId);
+            if (!q || (userAnswers[qId] && userAnswers[qId].completed)) return;
+            q.tfAnswers[idx] = val;
+            renderQuiz();
+        }
+
+        function checkTFAnswer(qId) {
+            const q = activeQuestions.find(item => item.id === qId);
+            if (!q) return;
+            const isCorrect = q.statements.every((st, i) => q.tfAnswers[i] === st.answer);
+
+            userAnswers[qId] = {
+                completed: true,
+                isCorrect: isCorrect
+            };
+            isCorrect ? AudioFeedback.playCorrect() : AudioFeedback.playWrong();
+            renderQuiz();
+            updateScoreBoard();
+        }
+
+        // --- HỘP HIỂN THỊ KẾT QUẢ & GIẢI THÍCH TỨC THÌ NGAY BÊN DƯỚI CÂU HỎI ---
+        function renderFeedbackBox(q, res) {
+            if (res.isCorrect) {
+                return `
+                    <div class="mt-5 p-5 rounded-2xl bg-emerald-600 text-white shadow-lg animate-pop">
+                        <div class="font-black text-xl sm:text-2xl flex items-center gap-2 mb-1">
+                            <span>🎉 CHÍNH XÁC! CHÚC MỪNG EM!</span>
+                        </div>
+                        <p class="text-emerald-50 font-medium"><strong>Giải thích:</strong> ${q.explanation}</p>
+                    </div>
+                `;
+            } else {
+                return `
+                    <div class="mt-5 p-5 rounded-2xl bg-rose-600 text-white shadow-lg animate-pop">
+                        <div class="font-black text-xl sm:text-2xl flex items-center gap-2 mb-1">
+                            <span>❌ CHƯA CHÍNH XÁC! EM XEM LẠI NHÉ:</span>
+                        </div>
+                        <p class="text-rose-50 font-medium"><strong>Giải thích chi tiết:</strong> ${q.explanation}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Khởi chạy lần đầu (tự động đảo đáp án ngay khi mở trang)
+        window.addEventListener('DOMContentLoaded', () => {
+            initQuiz(false);
+        });
+    </script>
+</body>
+</html>

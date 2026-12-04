@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tin học Quốc tế 8 - Tiết 25: Sử dụng hàm logic IF (Hàm 3)</title>
+<style>
+  :root {
+    --primary: #14532d;
+    --primary-mid: #15803d;
+    --primary-light: #dcfce7;
+    --blue: #1e3a8a;
+    --blue-light: #dbeafe;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --success: #059669;
+    --danger: #dc2626;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --font-scale: 1;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: calc(19px * var(--font-scale));
+    padding-bottom: 80px;
+  }
+
+  /* Thanh điều khiển trên cùng tối ưu cho Tivi lớp học */
+  .tv-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #052e16, #14532d);
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+
+  .tv-title {
+    font-weight: 800;
+    font-size: 1.12rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tv-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-tv {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.35);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-tv:hover, .btn-tv.active {
+    background: #fbbf24;
+    border-color: #fbbf24;
+    color: #052e16;
+    transform: translateY(-1px);
+  }
+
+  .btn-board {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #fff;
+  }
+  .btn-board:hover {
+    background: #1d4ed8;
+    color: #fff;
+  }
+
+  /* Tabs điều hướng chính */
+  .nav-tabs {
+    max-width: 1380px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 260px;
+    padding: 18px 24px;
+    font-size: calc(1.15rem * var(--font-scale));
+    font-weight: 800;
+    border: 3px solid var(--border);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--primary);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(20, 83, 45, 0.3);
+  }
+
+  .container {
+    max-width: 1380px;
+    margin: 24px auto;
+    padding: 0 20px;
+  }
+
+  .section-panel {
+    display: none;
+  }
+  .section-panel.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Thẻ nội dung lý thuyết */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 2px solid #cbd5e1;
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+    color: white;
+    border-radius: 22px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 25px rgba(20, 83, 45, 0.25);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: #fbbf24;
+    color: #052e16;
+    font-weight: 800;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.9em;
+    margin-bottom: 12px;
+  }
+
+  .hero-banner h1 {
+    font-size: calc(2rem * var(--font-scale));
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .section-heading {
+    font-size: calc(1.55rem * var(--font-scale));
+    color: var(--primary);
+    border-left: 8px solid var(--accent);
+    padding-left: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn-zoom-section {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 2px solid #86efac;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-zoom-section:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* Khung ghi bài chuẩn cho học sinh chép */
+  .copy-notebook {
+    background: #fffbeb;
+    border: 3px dashed #f59e0b;
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+
+  .copy-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #d97706;
+    color: #fff;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    margin-bottom: 14px;
+  }
+
+  .copy-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .copy-list li {
+    position: relative;
+    padding-left: 34px;
+    margin-bottom: 14px;
+    font-size: calc(1.1rem * var(--font-scale));
+  }
+
+  .copy-list li::before {
+    content: "✍️";
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .formula-box {
+    background: #0f172a;
+    color: #fde047;
+    font-family: Consolas, 'Courier New', monospace;
+    font-weight: 800;
+    font-size: calc(1.25rem * var(--font-scale));
+    padding: 16px 22px;
+    border-radius: 12px;
+    border-left: 6px solid #22c55e;
+    margin: 14px 0;
+    letter-spacing: 0.3px;
+    overflow-x: auto;
+  }
+
+  .formula-inline {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-family: Consolas, monospace;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.94em;
+  }
+
+  /* Khung ví dụ thực tế */
+  .example-box {
+    background: #f0fdf4;
+    border-left: 6px solid #10b981;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 16px;
+  }
+
+  .example-title {
+    font-weight: 800;
+    color: #065f46;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: calc(1.12rem * var(--font-scale));
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 20px;
+    margin-top: 12px;
+  }
+
+  .sub-card {
+    background: #ffffff;
+    border: 2px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+
+  .sub-card h4 {
+    color: #047857;
+    margin-bottom: 8px;
+    font-size: calc(1.12rem * var(--font-scale));
+  }
+
+  /* Bảng Excel mô phỏng trực quan trên Tivi */
+  .excel-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: calc(1rem * var(--font-scale));
+    background: #fff;
+  }
+  .excel-table th.col-header {
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 800;
+    text-align: center;
+    border: 2px solid #94a3b8;
+    padding: 8px 10px;
+  }
+  .excel-table td.row-header {
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 800;
+    text-align: center;
+    border: 2px solid #94a3b8;
+    width: 46px;
+  }
+  .excel-table th.tbl-title {
+    background: #15803d;
+    color: #fff;
+    font-weight: 800;
+    padding: 12px 14px;
+    border: 2px solid #94a3b8;
+    text-align: center;
+  }
+  .excel-table td {
+    border: 1px solid #94a3b8;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .excel-table td.left {
+    text-align: left;
+  }
+  .badge-true {
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .badge-false {
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  /* Bảng lý thuyết chuẩn */
+  .tv-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: calc(1.05rem * var(--font-scale));
+  }
+  .tv-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 16px;
+    text-align: left;
+  }
+  .tv-table td {
+    border: 2px solid #cbd5e1;
+    padding: 14px 16px;
+    background: #fff;
+    vertical-align: top;
+  }
+
+  /* CHẾ ĐỘ BẢNG TO TO CHIẾU TIVI (FULLSCREEN CHALKBOARD MODE) */
+  .board-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #0b291e;
+    color: #f8fafc;
+    padding: 34px 48px;
+    overflow-y: auto;
+    flex-direction: column;
+  }
+  .board-modal.open {
+    display: flex;
+  }
+  .board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid rgba(255,255,255,0.25);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .board-header h2 {
+    color: #fde047;
+    font-size: 2.05rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .board-nav {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .btn-chalk {
+    background: #fde047;
+    color: #0b291e;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-chalk-close {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .board-content {
+    flex: 1;
+    font-size: 2.05rem;
+    line-height: 1.72;
+    max-width: 1460px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .board-content h3 {
+    color: #7dd3fc;
+    font-size: 2.3rem;
+    margin-bottom: 20px;
+    border-left: 10px solid #fde047;
+    padding-left: 20px;
+  }
+  .board-content ul {
+    list-style: none;
+  }
+  .board-content li {
+    margin-bottom: 18px;
+    padding-left: 44px;
+    position: relative;
+  }
+  .board-content li::before {
+    content: "✦";
+    color: #fde047;
+    position: absolute;
+    left: 0;
+  }
+  .board-highlight {
+    color: #fde047;
+    font-weight: 800;
+  }
+
+  /* PHẦN THỰC HÀNH */
+  .practice-card {
+    border: 3px solid #86efac;
+    background: #f0fdf4;
+    border-radius: 18px;
+    padding: 26px;
+    margin-bottom: 24px;
+  }
+  .practice-badge {
+    background: #15803d;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 800;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .toggle-sample-btn {
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 14px;
+  }
+  .sample-answer {
+    display: none;
+    background: #fff;
+    border: 2px solid #2563eb;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 14px;
+  }
+  .sample-answer.show {
+    display: block;
+  }
+
+  /* PHẦN TRẮC NGHIỆM 20 CÂU TƯƠNG TÁC */
+  .quiz-header-bar {
+    background: #fff;
+    border: 3px solid var(--primary);
+    border-radius: 18px;
+    padding: 20px 28px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .score-pill {
+    background: var(--primary);
+    color: #fff;
+    font-size: calc(1.25rem * var(--font-scale));
+    font-weight: 800;
+    padding: 12px 24px;
+    border-radius: 14px;
+  }
+
+  .quiz-item {
+    background: #fff;
+    border: 3px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 26px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    transition: border-color 0.3s;
+  }
+
+  .quiz-item.answered-correct {
+    border-color: var(--success);
+    background: #f0fdf4;
+  }
+  .quiz-item.answered-wrong {
+    border-color: var(--danger);
+    background: #fef2f2;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .q-num {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    padding: 6px 16px;
+    border-radius: 10px;
+    font-size: calc(1.05rem * var(--font-scale));
+  }
+
+  .q-type {
+    background: var(--accent-light);
+    color: #92400e;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+
+  .q-text {
+    font-size: calc(1.25rem * var(--font-scale));
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #0f172a;
+  }
+
+  /* Nút chọn trắc nghiệm to rõ cho màn hình cảm ứng / tivi */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .opt-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px 22px;
+    font-size: calc(1.15rem * var(--font-scale));
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: #dcfce7;
+    border-color: #16a34a;
+    transform: translateX(4px);
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 800;
+  }
+
+  .opt-btn.correct {
+    background: #d1fae5 !important;
+    border-color: #059669 !important;
+    color: #064e3b !important;
+  }
+  .opt-btn.correct .opt-letter {
+    background: #059669;
+    color: #fff;
+  }
+
+  .opt-btn.wrong {
+    background: #fee2e2 !important;
+    border-color: #dc2626 !important;
+    color: #7f1d1d !important;
+  }
+  .opt-btn.wrong .opt-letter {
+    background: #dc2626;
+    color: #fff;
+  }
+
+  /* Kéo thả & Chạm thả trên Tivi */
+  .drag-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 14px;
+    border: 2px dashed #94a3b8;
+    margin-bottom: 18px;
+    min-height: 68px;
+  }
+
+  .drag-chip {
+    background: #fff;
+    border: 3px solid #15803d;
+    color: #14532d;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: calc(1.1rem * var(--font-scale));
+    cursor: grab;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+    transition: all 0.15s;
+  }
+
+  .drag-chip.selected-chip {
+    background: #fef08a;
+    border-color: #d97706;
+    transform: scale(1.05);
+  }
+
+  .drag-chip.used {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .blank-sentence {
+    font-size: calc(1.2rem * var(--font-scale));
+    line-height: 2.3;
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 14px;
+    border: 2px solid #e2e8f0;
+  }
+
+  .drop-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 190px;
+    min-height: 46px;
+    padding: 4px 14px;
+    margin: 0 6px;
+    border-bottom: 4px solid #15803d;
+    background: #dcfce7;
+    border-radius: 8px;
+    font-weight: 800;
+    color: #14532d;
+    cursor: pointer;
+    vertical-align: middle;
+  }
+
+  .drop-slot.filled {
+    background: #bbf7d0;
+    border-color: #166534;
+  }
+  .drop-slot.slot-correct {
+    background: #d1fae5;
+    border-color: #059669;
+    color: #065f46;
+  }
+  .drop-slot.slot-wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #991b1b;
+  }
+
+  /* Nối cột A - B trực quan bằng SVG */
+  .match-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 16px 0;
+  }
+  .match-col {
+    width: 44%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 2;
+  }
+  .match-node {
+    background: #f8fafc;
+    border: 3px solid #94a3b8;
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: calc(1.1rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: all 0.2s;
+  }
+  .match-node.active-node {
+    background: #fef08a;
+    border-color: #d97706;
+    transform: scale(1.02);
+  }
+  .match-node.matched-node {
+    background: #dcfce7;
+    border-color: #16a34a;
+  }
+  .match-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Đúng Sai nhiều mệnh đề */
+  .tf-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+  }
+  .tf-table th, .tf-table td {
+    border: 2px solid #cbd5e1;
+    padding: 14px 16px;
+    font-size: calc(1.1rem * var(--font-scale));
+  }
+  .tf-table th {
+    background: #f1f5f9;
+  }
+  .tf-btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 2px solid #94a3b8;
+    background: #fff;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 0 4px;
+  }
+  .tf-btn.selected {
+    background: #15803d;
+    color: #fff;
+    border-color: #15803d;
+  }
+  .tf-btn.tf-ok {
+    background: #059669 !important;
+    color: #fff !important;
+    border-color: #059669 !important;
+  }
+  .tf-btn.tf-bad {
+    background: #dc2626 !important;
+    color: #fff !important;
+    border-color: #dc2626 !important;
+  }
+
+  .btn-check-q {
+    margin-top: 18px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: calc(1.1rem * var(--font-scale));
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-check-q:hover {
+    background: #166534;
+  }
+
+  /* Hộp hiển thị kết quả & giải thích ngay lập tức */
+  .feedback-banner {
+    display: none;
+    margin-top: 18px;
+    padding: 18px 22px;
+    border-radius: 14px;
+    font-size: calc(1.1rem * var(--font-scale));
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  .feedback-banner.show {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+  .feedback-banner.ok {
+    background: #d1fae5;
+    border: 2px solid #059669;
+    color: #064e3b;
+  }
+  .feedback-banner.bad {
+    background: #fee2e2;
+    border: 2px solid #dc2626;
+    color: #7f1d1d;
+  }
+
+  @media (max-width: 768px) {
+    .match-wrapper {
+      flex-direction: column;
+      gap: 20px;
+    }
+    .match-col {
+      width: 100%;
+    }
+    .match-svg {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Thanh công cụ Tivi lớp học -->
+<div class="tv-toolbar">
+  <div class="tv-title">
+    <span>📺</span>
+    <span>TIN HỌC QUỐC TẾ 8 – TIẾT 25: SỬ DỤNG HÀM LOGIC IF (HÀM 3)</span>
+  </div>
+  <div class="tv-controls">
+    <button class="btn-tv" onclick="changeFontSize(-0.1)" title="Thu nhỏ chữ">🔉 Chữ nhỏ</button>
+    <button class="btn-tv" onclick="changeFontSize(0.1)" title="Phóng to chữ cho Tivi">🔊 Chữ to Tivi</button>
+    <button class="btn-tv btn-board" onclick="openBoardModal(0)">🟩 CHẾ ĐỘ BẢNG TO CHÉP BÀI</button>
+  </div>
+</div>
+
+<!-- Tabs chuyển phần học -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('tab-theory', this)">📖 1. Lý thuyết & Ví dụ thực tế</button>
+  <button class="tab-btn" onclick="switchTab('tab-practice', this)">📊 2. Bài thực hành Excel (Bảng 10 HS)</button>
+  <button class="tab-btn" onclick="switchTab('tab-quiz', this)">🎯 3. 20 Câu trắc nghiệm tương tác</button>
+</div>
+
+<div class="container">
+
+  <!-- ==================== PHẦN 1: LÝ THUYẾT ==================== -->
+  <div id="tab-theory" class="section-panel active">
+    <div class="hero-banner">
+      <div class="hero-badge">TIN HỌC QUỐC TẾ LỚP 8 • MICROSOFT EXCEL • TIẾT 25 (HÀM 3)</div>
+      <h1>SỬ DỤNG HÀM LOGIC IF (HAI TRƯỜNG HỢP SO SÁNH)</h1>
+      <p><strong>Mục tiêu bài học:</strong> Hiểu được ý nghĩa và cú pháp của hàm điều kiện <strong>IF</strong>; sử dụng thành thạo các toán tử so sánh (<code>=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&lt;&gt;</code>) để giải quyết các bài toán phân loại theo 2 trường hợp Đúng (TRUE) hoặc Sai (FALSE) trong trang tính Excel.</p>
+    </div>
+
+    <!-- MỤC 1 -->
+    <div class="card">
+      <div class="section-heading">
+        <span>1. Khái niệm & Vai trò của hàm logic IF</span>
+        <button class="btn-zoom-section" onclick="openBoardModal(0)">🟩 Chiếu bảng to mục 1</button>
+      </div>
+
+      <div class="copy-notebook">
+        <div class="copy-tag">✍️ NỘI DUNG GHI VỞ (HỌC SINH CHÉP BÀI)</div>
+        <ul class="copy-list">
+          <li><strong>Khái niệm:</strong> Hàm <strong>IF</strong> là một trong những hàm logic phổ biến nhất trong Microsoft Excel, dùng để <strong>kiểm tra một điều kiện</strong> cho trước và <strong>trả về một trong hai giá trị</strong> tương ứng với kết quả kiểm tra: một giá trị nếu điều kiện đó <strong>Đúng (TRUE)</strong> và một giá trị khác nếu điều kiện đó <strong>Sai (FALSE)</strong>.</li>
+          <li><strong>Bản chất hoạt động (Hai trường hợp so sánh):</strong>
+            <br>– Nếu biểu thức điều kiện đúng (<strong>TRUE</strong>) → Excel thực hiện và hiển thị kết quả ở nhánh <em>Đúng</em>.
+            <br>– Nếu biểu thức điều kiện sai (<strong>FALSE</strong>) → Excel thực hiện và hiển thị kết quả ở nhánh <em>Sai</em>.
+          </li>
+        </ul>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">🌟 VÍ DỤ THỰC TẾ TRONG ĐỜI SỐNG & HỌC TẬP:</div>
+        <div class="grid-2">
+          <div class="sub-card">
+            <h4>🎓 Trong xếp loại học tập</h4>
+            <p><strong>Quy tắc:</strong> Nếu <em>Điểm trung bình từ 5.0 trở lên</em> thì xếp loại <strong>"Đạt"</strong>, ngược lại (dưới 5.0) thì xếp loại <strong>"Chưa đạt"</strong>.<br>
+            → Ở đây có 1 điều kiện so sánh (<code>Điểm &gt;= 5</code>) và 2 trường hợp trả về (<code>"Đạt"</code> hoặc <code>"Chưa đạt"</code>).</p>
+          </div>
+          <div class="sub-card">
+            <h4>🛒 Trong bán hàng & đời sống</h4>
+            <p><strong>Quy tắc:</strong> Nếu <em>Tổng hóa đơn lớn hơn 500.000đ</em> thì được <strong>"Miễn phí giao hàng"</strong>, ngược lại thì <strong>"Thu phí 25.000đ"</strong>.<br>
+            → Hàm IF giúp bảng tính tự động điền kết quả cho hàng nghìn đơn hàng mà không cần tính nhẩm thủ công.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MỤC 2 -->
+    <div class="card">
+      <div class="section-heading">
+        <span>2. Cú pháp hàm IF và các toán tử so sánh</span>
+        <button class="btn-zoom-section" onclick="openBoardModal(1)">🟩 Chiếu bảng to mục 2</button>
+      </div>
+
+      <div class="copy-notebook">
+        <div class="copy-tag">✍️ NỘI DUNG GHI VỞ (HỌC SINH CHÉP BÀI)</div>
+        <ul class="copy-list">
+          <li><strong>Cú pháp tổng quát:</strong>
+            <div class="formula-box">=IF(logical_test, value_if_true, value_if_false)</div>
+            Hay viết gọn dễ nhớ:
+            <div class="formula-box">=IF(Điều_kiện, Giá_trị_nếu_Đúng, Giá_trị_nếu_Sai)</div>
+          </li>
+          <li><strong>Giải thích 3 tham số của hàm IF:</strong>
+            <br>– <strong>Điều_kiện (logical_test):</strong> Biểu thức so sánh trả về giá trị logic <code>TRUE</code> (Đúng) hoặc <code>FALSE</code> (Sai).
+            <br>– <strong>Giá_trị_nếu_Đúng (value_if_true):</strong> Giá trị, văn bản hoặc công thức được trả về khi <em>Điều_kiện</em> đúng.
+            <br>– <strong>Giá_trị_nếu_Sai (value_if_false):</strong> Giá trị, văn bản hoặc công thức được trả về khi <em>Điều_kiện</em> sai.
+          </li>
+          <li><strong>Quy tắc trình bày giá trị trong hàm IF:</strong>
+            <br>– Nếu kết quả trả về là <strong>chuỗi văn bản (chữ)</strong> thì bắt buộc phải đặt trong cặp dấu nháy kép <code>"..."</code> (ví dụ: <code>"Đạt"</code>, <code>"Thi lại"</code>, <code>"Đủ điều kiện"</code>).
+            <br>– Nếu kết quả trả về là <strong>số</strong> hoặc <strong>công thức tính toán</strong> thì viết trực tiếp, không đặt trong dấu nháy kép (ví dụ: <code>0</code>, <code>50000</code>, <code>D2*10%</code>).
+          </li>
+        </ul>
+
+        <table class="tv-table">
+          <thead>
+            <tr>
+              <th style="width: 18%;">Toán tử</th>
+              <th style="width: 32%;">Ý nghĩa trong Excel</th>
+              <th>Ví dụ biểu thức điều kiện</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="formula-inline">=</span></td>
+              <td>Bằng</td>
+              <td><code>C2="Nam"</code> (Kiểm tra giới tính ở ô C2 có phải là Nam không)</td>
+            </tr>
+            <tr>
+              <td><span class="formula-inline">&gt;</span></td>
+              <td>Lớn hơn</td>
+              <td><code>D2&gt;8</code> (Kiểm tra điểm Toán ở ô D2 có lớn hơn 8 không)</td>
+            </tr>
+            <tr>
+              <td><span class="formula-inline">&lt;</span></td>
+              <td>Nhỏ hơn</td>
+              <td><code>F2&lt;3</code> (Kiểm tra số ngày nghỉ ở ô F2 có nhỏ hơn 3 không)</td>
+            </tr>
+            <tr>
+              <td><span class="formula-inline">&gt;=</span></td>
+              <td>Lớn hơn hoặc bằng</td>
+              <td><code>E2&gt;=5</code> (Kiểm tra điểm Tin ở ô E2 có từ 5.0 trở lên không)</td>
+            </tr>
+            <tr>
+              <td><span class="formula-inline">&lt;=</span></td>
+              <td>Nhỏ hơn hoặc bằng</td>
+              <td><code>F2&lt;=2</code> (Kiểm tra số ngày nghỉ có từ 2 ngày trở xuống không)</td>
+            </tr>
+            <tr>
+              <td><span class="formula-inline">&lt;&gt;</span></td>
+              <td>Khác (Không bằng)</td>
+              <td><code>F2&lt;&gt;0</code> (Kiểm tra số ngày nghỉ có khác 0 hay không)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">🌟 VÍ DỤ CỤ THỂ CÁCH VIẾT CÔNG THỨC HÀM IF:</div>
+        <p>• <strong>Ví dụ 1 (Trả về chữ):</strong> Ô <code>D2</code> chứa điểm Toán của học sinh Nguyễn Văn An là <code>8.5</code>. Công thức:<br>
+        <code>=IF(D2&gt;=5, "Đạt", "Chưa đạt")</code><br>
+        → Vì <code>8.5 &gt;= 5</code> cho kết quả <strong>TRUE</strong> nên ô công thức hiển thị: <strong>Đạt</strong>.</p>
+        <p style="margin-top: 10px;">• <strong>Ví dụ 2 (Trả về số tiền thưởng):</strong> Nếu số ngày nghỉ ở ô <code>F2</code> bằng <code>0</code> thì thưởng chuyên cần <code>100000</code>, ngược lại thưởng <code>0</code>:<br>
+        <code>=IF(F2=0, 100000, 0)</code><br>
+        → Vì <code>F2 = 0</code> (TRUE) nên kết quả trả về là số <strong>100000</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PHẦN 2: BÀI THỰC HÀNH ==================== -->
+  <div id="tab-practice" class="section-panel">
+    <div class="hero-banner" style="background: linear-gradient(135deg, #1e3a8a, #2563eb);">
+      <div class="hero-badge">THỰC HÀNH EXCEL • TỆP SP_LESSON 25_FUNCTIONS_FIRST_STEP.XLSX (SHEET: IF)</div>
+      <h1>BÀI THỰC HÀNH SÁT VỚI DỮ LIỆU TRONG BÀI GIẢNG</h1>
+      <p>Sử dụng bảng dữ liệu 10 học sinh từ bài giảng để viết công thức hàm IF cho các cột yêu cầu bên dưới. Bấm nút <strong>"👁️ Xem công thức & kết quả mẫu"</strong> để đối chiếu trực tiếp trên Tivi.</p>
+    </div>
+
+    <!-- Bảng dữ liệu gốc từ Slide -->
+    <div class="card">
+      <div class="section-heading">
+        <span>📋 Bảng dữ liệu thực hành chuẩn (Sheet: IF)</span>
+      </div>
+      <div style="overflow-x: auto;">
+        <table class="excel-table">
+          <thead>
+            <tr>
+              <th class="col-header"></th>
+              <th class="col-header">A</th>
+              <th class="col-header">B</th>
+              <th class="col-header">C</th>
+              <th class="col-header">D</th>
+              <th class="col-header">E</th>
+              <th class="col-header">F</th>
+              <th class="col-header">G (Yêu cầu 1)</th>
+              <th class="col-header">H (Yêu cầu 2)</th>
+              <th class="col-header">I (Yêu cầu 3)</th>
+            </tr>
+            <tr>
+              <td class="row-header">1</td>
+              <th class="tbl-title">Mã HS</th>
+              <th class="tbl-title">Họ và Tên</th>
+              <th class="tbl-title">Giới tính</th>
+              <th class="tbl-title">Điểm Toán</th>
+              <th class="tbl-title">Điểm Tin</th>
+              <th class="tbl-title">Số ngày nghỉ</th>
+              <th class="tbl-title" style="background:#1e40af;">Kết quả Tin</th>
+              <th class="tbl-title" style="background:#1e40af;">Chuyên cần</th>
+              <th class="tbl-title" style="background:#1e40af;">Học bổng Toán</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="row-header">2</td><td>HS01</td><td class="left">Nguyễn Văn An</td><td>Nam</td><td>8.5</td><td>9.0</td><td>0</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td class="row-header">3</td><td>HS02</td><td class="left">Trần Thị Bình</td><td>Nữ</td><td>4.0</td><td>6.5</td><td>2</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td class="row-header">4</td><td>HS03</td><td class="left">Lê Hoàng Cường</td><td>Nam</td><td>5.0</td><td>4.5</td><td>4</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td class="row-header">5</td><td>HS04</td><td class="left">Phạm Minh Dung</td><td>Nữ</td><td>9.0</td><td>8.5</td><td>0</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td class="row-header">6</td><td>HS05</td><td class="left">Hoàng Văn Em</td><td>Nam</td><td>3.5</td><td>5.0</td><td>5</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td class="row-header">7</td><td>HS06</td><td class="left">Vũ Thị Phương</td><td>Nữ</td><td>7.5</td><td>8.0</td><td>1</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td class="row-header">8</td><td>HS07</td><td class="left">Đặng Quốc Gia</td><td>Nam</td><td>6.0</td><td>7.0</td><td>3</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td class="row-header">9</td><td>HS08</td><td class="left">Bùi Thị Hoa</td><td>Nữ</td><td>5.0</td><td>5.0</td><td>0</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td class="row-header">10</td><td>HS09</td><td class="left">Đỗ Văn Inh</td><td>Nam</td><td>2.0</td><td>3.5</td><td>6</td><td>?</td><td>?</td><td>?</td></tr>
+            <tr><td class="row-header">11</td><td>HS10</td><td class="left">Ngô Thị Kim</td><td>Nữ</td><td>8.0</td><td>9.5</td><td>1</td><td>?</td><td>?</td><td>?</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Nhiệm vụ 1 -->
+    <div class="practice-card">
+      <div class="practice-badge">NHIỆM VỤ 1: XÉT KẾT QUẢ MÔN TIN HỌC (CỘT G)</div>
+      <p><strong>Yêu cầu:</strong> Tại ô <code>G2</code>, hãy viết công thức hàm IF để xét kết quả môn Tin học (cột E) cho học sinh Nguyễn Văn An, sau đó sao chép công thức xuống đến <code>G11</code>. Quy định: Nếu <strong>Điểm Tin từ 5.0 trở lên</strong> thì ghi <code>"Đạt"</code>, ngược lại ghi <code>"Thi lại"</code>.</p>
+      <button class="toggle-sample-btn" onclick="toggleSample('ex-prac-1')">👁️ Xem công thức & kết quả mẫu Nhiệm vụ 1</button>
+      <div id="ex-prac-1" class="sample-answer">
+        <p><strong>• Công thức tại ô G2:</strong></p>
+        <div class="formula-box">=IF(E2&gt;=5, "Đạt", "Thi lại")</div>
+        <p><strong>• Kết quả sau khi sao chép công thức:</strong> Có <strong>8 học sinh "Đạt"</strong> (An, Bình, Dung, Em, Phương, Gia, Hoa, Kim) và <strong>2 học sinh "Thi lại"</strong> là <em>Lê Hoàng Cường (4.5)</em> và <em>Đỗ Văn Inh (3.5)</em>.</p>
+      </div>
+    </div>
+
+    <!-- Nhiệm vụ 2 -->
+    <div class="practice-card">
+      <div class="practice-badge">NHIỆM VỤ 2: ĐÁNH GIÁ CHUYÊN CẦN THEO SỐ NGÀY NGHỈ (CỘT H)</div>
+      <p><strong>Yêu cầu:</strong> Tại ô <code>H2</code>, viết công thức hàm IF dựa vào cột <strong>Số ngày nghỉ (cột F)</strong>. Quy định: Nếu <strong>Số ngày nghỉ nhỏ hơn 3</strong> (tức nghỉ 0, 1 hoặc 2 ngày) thì ghi <code>"Đủ điều kiện thi"</code>, ngược lại (từ 3 ngày trở lên) thì ghi <code>"Cấm thi"</code>.</p>
+      <button class="toggle-sample-btn" onclick="toggleSample('ex-prac-2')">👁️ Xem công thức & kết quả mẫu Nhiệm vụ 2</button>
+      <div id="ex-prac-2" class="sample-answer">
+        <p><strong>• Công thức tại ô H2:</strong></p>
+        <div class="formula-box">=IF(F2&lt;3, "Đủ điều kiện thi", "Cấm thi")</div>
+        <p><em>(Hoặc có thể viết: <code>=IF(F2&lt;=2, "Đủ điều kiện thi", "Cấm thi")</code>)</em></p>
+        <p><strong>• Kết quả:</strong> Các bạn nghỉ từ 3 ngày trở lên bị <strong>"Cấm thi"</strong> gồm: <em>Lê Hoàng Cường (4 ngày), Hoàng Văn Em (5 ngày), Đặng Quốc Gia (3 ngày), Đỗ Văn Inh (6 ngày)</em>. 6 bạn còn lại đều <strong>"Đủ điều kiện thi"</strong>.</p>
+      </div>
+    </div>
+
+    <!-- Nhiệm vụ 3 -->
+    <div class="practice-card">
+      <div class="practice-badge">NHIỆM VỤ 3: TÍNH TIỀN THƯỞNG HỌC BỔNG MÔN TOÁN (CỘT I)</div>
+      <p><strong>Yêu cầu:</strong> Tại ô <code>I2</code>, viết công thức hàm IF để tính tiền thưởng khuyến khích môn Toán (cột D). Quy định: Nếu <strong>Điểm Toán lớn hơn 8.0</strong> thì thưởng <code>200000</code> (đồng), ngược lại thưởng <code>0</code>.</p>
+      <button class="toggle-sample-btn" onclick="toggleSample('ex-prac-3')">👁️ Xem công thức & kết quả mẫu Nhiệm vụ 3</button>
+      <div id="ex-prac-3" class="sample-answer">
+        <p><strong>• Công thức tại ô I2:</strong></p>
+        <div class="formula-box">=IF(D2&gt;8, 200000, 0)</div>
+        <p><strong>• Lưu ý quan trọng:</strong> Vì điều kiện là <strong>"lớn hơn 8.0" (<code>D2&gt;8</code>)</strong> nên bạn <em>Ngô Thị Kim (8.0 điểm)</em> nhận giá trị <strong>0</strong>; chỉ có 2 bạn lớn hơn 8.0 là <em>Nguyễn Văn An (8.5)</em> và <em>Phạm Minh Dung (9.0)</em> được nhận thưởng <strong>200000</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PHẦN 3: 20 CÂU TRẮC NGHIỆM TƯƠNG TÁC ==================== -->
+  <div id="tab-quiz" class="section-panel">
+    <div class="quiz-header-bar">
+      <div>
+        <h2 style="color: var(--primary); margin-bottom: 4px;">🎯 BÀI KIỂM TRA TƯƠNG TÁC 20 CÂU HỎI</h2>
+        <p style="color: var(--muted);">Tự động đảo vị trí đáp án. Bấm chọn / kéo thả trực tiếp trên Tivi để xem ngay kết quả & giải thích!</p>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <div class="score-pill" id="score-display">Điểm số: 0 / 20 câu</div>
+        <button class="btn-tv" style="background: #d97706; border-color: #d97706;" onclick="resetAllQuiz()">🔄 Làm lại & Đảo đáp án</button>
+      </div>
+    </div>
+
+    <div id="quiz-container"></div>
+  </div>
+
+</div>
+
+<!-- ==================== MODAL BẢNG TO TO CHIẾU TIVI ==================== -->
+<div id="board-modal" class="board-modal">
+  <div class="board-header">
+    <h2><span>🟩</span> <span id="board-slide-title">BẢNG GHI BÀI TIN HỌC QUỐC TẾ 8</span></h2>
+    <div class="board-nav">
+      <button class="btn-chalk" onclick="prevBoardSlide()">⬅️ Mục trước</button>
+      <span id="board-counter" style="font-size: 1.3rem; font-weight: 800; color: #fde047;">1 / 3</span>
+      <button class="btn-chalk" onclick="nextBoardSlide()">Mục tiếp ➡️</button>
+      <button class="btn-chalk-close" onclick="closeBoardModal()">✖ Đóng bảng</button>
+    </div>
+  </div>
+  <div id="board-slide-body" class="board-content"></div>
+</div>
+
+<script>
+// ==================== DỮ LIỆU BẢNG TO CHIẾU TIVI ====================
+const boardSlides = [
+  {
+    title: "TIẾT 25 (HÀM 3): SỬ DỤNG HÀM LOGIC IF",
+    html: `
+      <h3>1. Khái niệm & Vai trò của hàm logic IF</h3>
+      <ul>
+        <li><span class="board-highlight">Khái niệm:</span> Hàm <strong>IF</strong> dùng để kiểm tra một điều kiện so sánh và trả về <strong>một trong hai giá trị</strong> tương ứng với kết quả Đúng (<strong>TRUE</strong>) hoặc Sai (<strong>FALSE</strong>).</li>
+        <li><span class="board-highlight">Nguyên tắc hoạt động:</span>
+          <br>– Nếu điều kiện <strong>Đúng (TRUE)</strong> ➔ Trả về <em>Giá trị nếu Đúng</em>.
+          <br>– Nếu điều kiện <strong>Sai (FALSE)</strong> ➔ Trả về <em>Giá trị nếu Sai</em>.
+        </li>
+      </ul>
+    `
+  },
+  {
+    title: "TIẾT 25 (HÀM 3): SỬ DỤNG HÀM LOGIC IF",
+    html: `
+      <h3>2. Cú pháp hàm IF & Quy tắc viết tham số</h3>
+      <ul>
+        <li><span class="board-highlight">Cú pháp:</span> <code>=IF(Điều_kiện, Giá_trị_nếu_Đúng, Giá_trị_nếu_Sai)</code></li>
+        <li><span class="board-highlight">Các thành phần:</span>
+          <br>1. <strong>Điều_kiện:</strong> Biểu thức so sánh (sử dụng các toán tử: <code>=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&lt;&gt;</code>).
+          <br>2. <strong>Giá_trị_nếu_Đúng:</strong> Kết quả hiển thị khi điều kiện đúng.
+          <br>3. <strong>Giá_trị_nếu_Sai:</strong> Kết quả hiển thị khi điều kiện sai.
+        </li>
+        <li><span class="board-highlight">Lưu ý quan trọng:</span> Giá trị trả về là <strong>chữ (văn bản)</strong> phải đặt trong dấu nháy kép <code>"..."</code>; giá trị là <strong>số</strong> thì viết trực tiếp.</li>
+      </ul>
+    `
+  },
+  {
+    title: "TIẾT 25 (HÀM 3): SỬ DỤNG HÀM LOGIC IF",
+    html: `
+      <h3>3. Ví dụ minh họa mẫu trong Excel</h3>
+      <ul>
+        <li><span class="board-highlight">Ví dụ 1 (Xếp loại điểm):</span>
+          <br><code>=IF(D2&gt;=5, "Đạt", "Chưa đạt")</code>
+          <br>➔ Nếu ô D2 từ 5 trở lên thì hiện chữ <strong>Đạt</strong>, ngược lại hiện <strong>Chưa đạt</strong>.
+        </li>
+        <li><span class="board-highlight">Ví dụ 2 (Xét chuyên cần):</span>
+          <br><code>=IF(F2=0, "Chuyên cần", "Có nghỉ")</code>
+          <br>➔ Nếu số ngày nghỉ ở ô F2 bằng 0 thì ghi <strong>Chuyên cần</strong>, ngược lại ghi <strong>Có nghỉ</strong>.
+        </li>
+      </ul>
+    `
+  }
+];
+
+let currentBoardIdx = 0;
+
+function openBoardModal(idx) {
+  currentBoardIdx = idx;
+  renderBoardSlide();
+  document.getElementById('board-modal').classList.add('open');
+}
+function closeBoardModal() {
+  document.getElementById('board-modal').classList.remove('open');
+}
+function prevBoardSlide() {
+  currentBoardIdx = (currentBoardIdx - 1 + boardSlides.length) % boardSlides.length;
+  renderBoardSlide();
+}
+function nextBoardSlide() {
+  currentBoardIdx = (currentBoardIdx + 1) % boardSlides.length;
+  renderBoardSlide();
+}
+function renderBoardSlide() {
+  const s = boardSlides[currentBoardIdx];
+  document.getElementById('board-slide-title').textContent = s.title;
+  document.getElementById('board-slide-body').innerHTML = s.html;
+  document.getElementById('board-counter').textContent = `${currentBoardIdx + 1} / ${boardSlides.length}`;
+}
+
+// Phóng to/thu nhỏ chữ toàn trang
+let fontScale = 1;
+function changeFontSize(delta) {
+  fontScale = Math.min(1.45, Math.max(0.85, +(fontScale + delta).toFixed(2)));
+  document.documentElement.style.setProperty('--font-scale', fontScale);
+}
+
+// Chuyển Tab
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleSample(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+// ==================== DỮ LIỆU 20 CÂU HỎI ĐA DẠNG ====================
+const rawQuestions = [
+  // 1-8: Trắc nghiệm 4 đáp án chọn 1
+  {
+    id: 1,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Hàm logic IF trong Microsoft Excel có chức năng chính là gì?',
+    options: [
+      { text: 'Kiểm tra một điều kiện và trả về một trong hai giá trị tương ứng với kết quả Đúng (TRUE) hoặc Sai (FALSE).', correct: true },
+      { text: 'Tính tổng tất cả các số có trong một vùng dữ liệu được chọn.', correct: false },
+      { text: 'Tìm giá trị lớn nhất trong dãy số mà không cần điều kiện nào.', correct: false },
+      { text: 'Đếm số lượng ô trống có trong toàn bộ trang tính Excel.', correct: false }
+    ],
+    explanation: 'Hàm IF là hàm rẽ nhánh logic: kiểm tra 1 biểu thức điều kiện và trả về giá trị thứ nhất nếu Đúng (TRUE), hoặc giá trị thứ hai nếu Sai (FALSE).'
+  },
+  {
+    id: 2,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Cú pháp đúng của hàm logic IF trong Excel là gì?',
+    options: [
+      { text: '=IF(Điều_kiện, Giá_trị_nếu_Đúng, Giá_trị_nếu_Sai)', correct: true },
+      { text: '=IF(Giá_trị_nếu_Đúng, Điều_kiện, Giá_trị_nếu_Sai)', correct: false },
+      { text: '=IF(Điều_kiện, Giá_trị_nếu_Sai, Giá_trị_nếu_Đúng)', correct: false },
+      { text: '=IF(Điều_kiện)', correct: false }
+    ],
+    explanation: 'Cú pháp chuẩn của hàm IF gồm 3 tham số theo thứ tự: Điều kiện kiểm tra -> Giá trị trả về nếu Đúng -> Giá trị trả về nếu Sai.'
+  },
+  {
+    id: 3,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Trong Excel, bộ ba toán tử so sánh cơ bản được giới thiệu trong bài học là những ký hiệu nào?',
+    options: [
+      { text: '= (Bằng), > (Lớn hơn), < (Nhỏ hơn).', correct: true },
+      { text: '+ (Cộng), - (Trừ), * (Nhân).', correct: false },
+      { text: '/ (Chia), ^ (Lũy thừa), % (Phần trăm).', correct: false },
+      { text: '& (Nối chuỗi), $ (Cố định), # (Lỗi).', correct: false }
+    ],
+    explanation: 'Các toán tử so sánh cơ bản gồm = (Bằng), > (Lớn hơn), < (Nhỏ hơn), cùng với các dạng mở rộng >=, <=, <>.'
+  },
+  {
+    id: 4,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Khi muốn kết quả trả về của hàm IF là một chuỗi văn bản (ví dụ chữ "Đạt"), ta phải viết chuỗi đó như thế nào trong công thức?',
+    options: [
+      { text: 'Đặt chuỗi văn bản trong cặp dấu nháy kép: "Đạt".', correct: true },
+      { text: 'Viết trực tiếp chữ Đạt mà không cần bất kỳ dấu gì.', correct: false },
+      { text: 'Đặt chuỗi văn bản trong cặp dấu ngoặc vuông: [Đạt].', correct: false },
+      { text: 'Đặt dấu bằng ngay trước chữ: =Đạt.', correct: false }
+    ],
+    explanation: 'Trong công thức Excel, mọi giá trị kiểu chuỗi ký tự (văn bản) bắt buộc phải đặt trong cặp dấu nháy kép "...".'
+  },
+  {
+    id: 5,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Cho ô D2 có giá trị là 8.5 (Điểm Toán của Nguyễn Văn An). Công thức =IF(D2>=5, "Đạt", "Chưa đạt") sẽ trả về kết quả gì?',
+    options: [
+      { text: 'Đạt', correct: true },
+      { text: 'Chưa đạt', correct: false },
+      { text: 'TRUE', correct: false },
+      { text: '8.5', correct: false }
+    ],
+    explanation: 'Vì D2 = 8.5 thỏa mãn điều kiện 8.5 >= 5 (TRUE) nên hàm IF trả về tham số thứ hai là chữ "Đạt".'
+  },
+  {
+    id: 6,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Cho ô E4 có giá trị là 4.5 (Điểm Tin của Lê Hoàng Cường). Công thức =IF(E4>=5, "Đạt", "Thi lại") cho kết quả là gì?',
+    options: [
+      { text: 'Thi lại', correct: true },
+      { text: 'Đạt', correct: false },
+      { text: 'FALSE', correct: false },
+      { text: '#VALUE!', correct: false }
+    ],
+    explanation: 'Vì 4.5 >= 5 là Sai (FALSE) nên hàm IF bỏ qua "Đạt" và trả về tham số thứ ba là "Thi lại".'
+  },
+  {
+    id: 7,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Tại ô D11 (Điểm Toán của Ngô Thị Kim) có giá trị bằng 8.0. Công thức =IF(D11>8, 200000, 0) trả về kết quả bao nhiêu?',
+    options: [
+      { text: '0', correct: true },
+      { text: '200000', correct: false },
+      { text: '8.0', correct: false },
+      { text: 'Báo lỗi công thức vì thiếu dấu nháy kép quanh số 0.', correct: false }
+    ],
+    explanation: 'Toán tử ">" là lớn hơn hẳn. Vì 8.0 không lớn hơn 8.0 (8 > 8 là FALSE) nên hàm trả về giá trị sai là 0.'
+  },
+  {
+    id: 8,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Trong Excel, để kiểm tra điều kiện "Số ngày nghỉ ở ô F2 khác 0", ta viết biểu thức so sánh nào sau đây?',
+    options: [
+      { text: 'F2<>0', correct: true },
+      { text: 'F2=0', correct: false },
+      { text: 'F2!=0', correct: false },
+      { text: 'F2><0', correct: false }
+    ],
+    explanation: 'Trong Excel, ký hiệu toán tử so sánh "Khác" (không bằng) được viết bằng cặp dấu nhỏ hơn và lớn hơn quay lưng vào nhau: <>.'
+  },
+
+  // 9-11: Kéo thả / Chạm thả từ vào ô trống
+  {
+    id: 9,
+    type: 'drag',
+    badge: '🧩 Kéo thả / Chạm từ vào ô trống',
+    question: 'Kéo thả (hoặc chạm chọn từ rồi chạm vào ô trống) để hoàn thành nguyên tắc hoạt động của hàm IF:',
+    bank: ['FALSE', 'hai giá trị', 'TRUE', 'điều kiện'],
+    template: 'Hàm logic IF kiểm tra một {0} so sánh và trả về một trong {1}: nếu điều kiện đúng ({2}) sẽ trả về giá trị thứ nhất, nếu điều kiện sai ({3}) sẽ trả về giá trị thứ hai.',
+    answers: ['điều kiện', 'hai giá trị', 'TRUE', 'FALSE'],
+    explanation: 'Hàm IF luôn rẽ nhánh thành 2 trường hợp: TRUE (Điều kiện đúng) và FALSE (Điều kiện sai).'
+  },
+  {
+    id: 10,
+    type: 'drag',
+    badge: '🧩 Kéo thả / Chạm từ vào ô trống',
+    question: 'Hoàn thành cú pháp chuẩn của hàm logic IF trong Excel:',
+    bank: ['Giá_trị_nếu_Sai', 'Điều_kiện', 'Giá_trị_nếu_Đúng', '=IF'],
+    template: 'Cú pháp của hàm logic IF được viết bắt đầu bằng dấu bằng: {0}( {1} , {2} , {3} ).',
+    answers: ['=IF', 'Điều_kiện', 'Giá_trị_nếu_Đúng', 'Giá_trị_nếu_Sai'],
+    explanation: 'Cấu trúc hàm IF gồm tên hàm =IF theo sau là 3 đối số trong ngoặc đơn: Điều_kiện, Giá_trị_nếu_Đúng, Giá_trị_nếu_Sai.'
+  },
+  {
+    id: 11,
+    type: 'drag',
+    badge: '🧩 Kéo thả / Chạm từ vào ô trống',
+    question: 'Hoàn thành quy tắc viết giá trị trả về trong công thức hàm IF:',
+    bank: ['viết trực tiếp', 'nháy kép', 'số', 'văn bản'],
+    template: 'Khi viết công thức hàm IF, nếu giá trị trả về là chuỗi {0} thì phải đặt trong cặp dấu {1} ("..."). Ngược lại, nếu giá trị trả về là {2} thì ta {3} mà không cần dấu nháy.',
+    answers: ['văn bản', 'nháy kép', 'số', 'viết trực tiếp'],
+    explanation: 'Phân biệt rõ kiểu dữ liệu chữ (cần dấu "...") và kiểu dữ liệu số (không dùng dấu "...") giúp tránh lỗi #NAME? trong Excel.'
+  },
+
+  // 12-14: Nối cột A với cột B bằng đường nối trực quan
+  {
+    id: 12,
+    type: 'match',
+    badge: '🔗 Nối cột A với cột B (Chạm vế trái rồi chạm vế phải)',
+    question: 'Nối các thành phần của hàm =IF(D2>=5, "Đạt", "Chưa đạt") ở cột A với ý nghĩa tương ứng ở cột B:',
+    leftItems: [
+      { id: 'L1', text: '1. =IF' },
+      { id: 'L2', text: '2. D2>=5' },
+      { id: 'L3', text: '3. "Đạt"' },
+      { id: 'L4', text: '4. "Chưa đạt"' }
+    ],
+    rightItems: [
+      { id: 'R1', text: 'Tên hàm logic kiểm tra điều kiện', match: 'L1' },
+      { id: 'R2', text: 'Biểu thức điều kiện so sánh (logical_test)', match: 'L2' },
+      { id: 'R3', text: 'Kết quả trả về khi điều kiện Đúng (TRUE)', match: 'L3' },
+      { id: 'R4', text: 'Kết quả trả về khi điều kiện Sai (FALSE)', match: 'L4' }
+    ],
+    explanation: 'Hiểu rõ từng vị trí tham số giúp học sinh tự xây dựng và sửa lỗi mọi công thức hàm IF.'
+  },
+  {
+    id: 13,
+    type: 'match',
+    badge: '🔗 Nối cột A với cột B (Chạm vế trái rồi chạm vế phải)',
+    question: 'Nối biểu thức điều kiện ở cột A với ý nghĩa kiểm tra tương ứng trên bảng điểm 10 học sinh ở cột B:',
+    leftItems: [
+      { id: 'L1', text: '1. C2="Nữ"' },
+      { id: 'L2', text: '2. F2=0' },
+      { id: 'L3', text: '3. D2<5' },
+      { id: 'L4', text: '4. E2>8' }
+    ],
+    rightItems: [
+      { id: 'R1', text: 'Kiểm tra học sinh có giới tính Nữ hay không', match: 'L1' },
+      { id: 'R2', text: 'Kiểm tra học sinh không nghỉ buổi học nào', match: 'L2' },
+      { id: 'R3', text: 'Kiểm tra điểm Toán dưới trung bình (nhỏ hơn 5)', match: 'L3' },
+      { id: 'R4', text: 'Kiểm tra điểm Tin đạt loại giỏi (lớn hơn 8)', match: 'L4' }
+    ],
+    explanation: 'Các toán tử =, <, > được kết hợp linh hoạt với địa chỉ ô (C2, F2, D2, E2) để tạo điều kiện kiểm tra.'
+  },
+  {
+    id: 14,
+    type: 'match',
+    badge: '🔗 Nối cột A với cột B (Chạm vế trái rồi chạm vế phải)',
+    question: 'Dựa vào bảng dữ liệu thực hành (HS01: Toán 8.5, Tin 9.0, Nghỉ 0; HS05: Toán 3.5, Tin 5.0, Nghỉ 5), hãy nối công thức ở cột A với kết quả ở cột B:',
+    leftItems: [
+      { id: 'L1', text: '1. =IF(D2>8, "Giỏi", "Khá")  [HS01]' },
+      { id: 'L2', text: '2. =IF(F2=0, 100, 0)  [HS01]' },
+      { id: 'L3', text: '3. =IF(D6>=5, "Đạt", "Hỏng")  [HS05]' },
+      { id: 'L4', text: '4. =IF(F6<3, "Được thi", "Cấm thi")  [HS05]' }
+    ],
+    rightItems: [
+      { id: 'R1', text: 'Giỏi', match: 'L1' },
+      { id: 'R2', text: '100', match: 'L2' },
+      { id: 'R3', text: 'Hỏng', match: 'L3' },
+      { id: 'R4', text: 'Cấm thi', match: 'L4' }
+    ],
+    explanation: 'HS01 có Toán 8.5 (>8) và Nghỉ 0 (=0); HS05 có Toán 3.5 (<5) và Nghỉ 5 (không nhỏ hơn 3).'
+  },
+
+  // 15-17: Xử lý tình huống
+  {
+    id: 15,
+    type: 'situation',
+    badge: '🎭 Xử lý tình huống thực hành Excel',
+    question: 'Tình huống 1: Bạn Minh nhập công thức =IF(D2>=5, Đạt, Không đạt) vào ô G2 thì Excel báo lỗi #NAME?. Nguyên nhân và cách sửa đúng là gì?',
+    options: [
+      { text: 'Do chữ Đạt và Không đạt là văn bản nhưng thiếu dấu nháy kép; sửa thành =IF(D2>=5, "Đạt", "Không đạt").', correct: true },
+      { text: 'Do hàm IF không cho phép sử dụng dấu lớn hơn hoặc bằng (>=).', correct: false },
+      { text: 'Do ô D2 chứa số thập phân 8.5 nên hàm IF không tính được.', correct: false },
+      { text: 'Do thiếu dấu ngoặc nhọn { } bao quanh toàn bộ công thức.', correct: false }
+    ],
+    explanation: 'Lỗi #NAME? xuất hiện khi Excel không nhận diện được tên văn bản chưa đặt trong dấu nháy kép "...".'
+  },
+  {
+    id: 16,
+    type: 'situation',
+    badge: '🎭 Xử lý tình huống thực hành Excel',
+    question: 'Tình huống 2: Giáo viên yêu cầu: "Nếu Số ngày nghỉ (cột F) từ 3 ngày trở lên thì ghi Cảnh báo, ngược lại ghi Bình thường". Công thức nào sau đây viết ĐÚNG cho dòng 2?',
+    options: [
+      { text: '=IF(F2>=3, "Cảnh báo", "Bình thường")', correct: true },
+      { text: '=IF(F2>3, "Cảnh báo", "Bình thường")', correct: false },
+      { text: '=IF(F2<=3, "Cảnh báo", "Bình thường")', correct: false },
+      { text: '=IF(F2=3, "Bình thường", "Cảnh báo")', correct: false }
+    ],
+    explanation: '"Từ 3 ngày trở lên" nghĩa là bao gồm cả số 3 và các số lớn hơn 3, nên phải dùng toán tử >=3.'
+  },
+  {
+    id: 17,
+    type: 'situation',
+    badge: '🎭 Xử lý tình huống thực hành Excel',
+    question: 'Tình huống 3: Khi làm bài thực hành trên tệp SP_Lesson 25_Functions_First_Step.xlsx, bạn Lan viết công thức =IF(E2>=5, "Đạt") mà bỏ quên tham số thứ 3 (Giá trị nếu Sai). Điều gì sẽ xảy ra khi điểm Tin ở ô E2 bằng 3.5?',
+    options: [
+      { text: 'Excel tự động hiển thị chữ FALSE ngay tại ô kết quả.', correct: true },
+      { text: 'Excel tự động điền chữ "Chưa đạt" thay cho bạn Lan.', correct: false },
+      { text: 'Excel tự động xóa dữ liệu ở ô E2.', correct: false },
+      { text: 'Máy tính sẽ tự động tắt chương trình Excel.', correct: false }
+    ],
+    explanation: 'Nếu bỏ qua tham số value_if_false và điều kiện kiểm tra bị sai, Excel sẽ trả về giá trị logic mặc định là FALSE.'
+  },
+
+  // 18-20: Trắc nghiệm Đúng - Sai (mỗi câu 4 mệnh đề)
+  {
+    id: 18,
+    type: 'tf',
+    badge: '⚖️ Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng ý)',
+    question: 'Đánh giá tính Đúng / Sai của các nhận định sau về hàm logic IF trong Excel:',
+    statements: [
+      { text: 'a) Hàm IF có thể trả về tối đa hai trường hợp kết quả tương ứng với điều kiện Đúng hoặc Sai.', answer: true },
+      { text: 'b) Trong hàm IF, tham số thứ hai (value_if_true) là giá trị trả về khi điều kiện Sai.', answer: false },
+      { text: 'c) Có thể sử dụng các toán tử so sánh như =, >, <, >=, <=, <> trong điều kiện của hàm IF.', answer: true },
+      { text: 'd) Khi sao chép công thức =IF(E2>=5, "Đạt", "Thi lại") xuống các dòng dưới, địa chỉ ô E2 sẽ tự động cập nhật thành E3, E4...', answer: true }
+    ],
+    explanation: 'Các ý (a), (c), (d) Đúng. Ý (b) Sai vì tham số thứ hai là giá trị trả về khi điều kiện ĐÚNG (TRUE).'
+  },
+  {
+    id: 19,
+    type: 'tf',
+    badge: '⚖️ Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng ý)',
+    question: 'Đánh giá tính Đúng / Sai của các nhận định sau về quy tắc viết công thức hàm IF:',
+    statements: [
+      { text: 'a) Mọi công thức hàm IF trong Excel đều phải bắt đầu bằng dấu bằng (=).', answer: true },
+      { text: 'b) Nếu kết quả trả về là số 100000 thì bắt buộc phải viết thành "100000" trong dấu nháy kép.', answer: false },
+      { text: 'c) Khi so sánh chuỗi văn bản trong điều kiện (ví dụ C2="Nam"), chữ Nam phải đặt trong dấu nháy kép.', answer: true },
+      { text: 'd) Các tham số bên trong hàm IF được ngăn cách với nhau bằng dấu phẩy (,) hoặc dấu chấm phẩy (;) tùy cài đặt vùng của máy tính.', answer: true }
+    ],
+    explanation: 'Các ý (a), (c), (d) Đúng. Ý (b) Sai vì giá trị là số viết trực tiếp 100000; nếu đặt trong dấu nháy kép Excel sẽ hiểu là chuỗi văn bản chứ không phải số.'
+  },
+  {
+    id: 20,
+    type: 'tf',
+    badge: '⚖️ Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng ý)',
+    question: 'Dựa vào bảng dữ liệu 10 học sinh trong bài học, hãy xác định tính Đúng / Sai của các nhận định sau:',
+    statements: [
+      { text: 'a) Với công thức =IF(F2=0, "Chuyên cần", "Có nghỉ"), học sinh HS01 (Nguyễn Văn An, nghỉ 0 ngày) nhận kết quả "Chuyên cần".', answer: true },
+      { text: 'b) Với công thức =IF(D3>=5, "Đạt", "Chưa đạt"), học sinh HS02 (Trần Thị Bình, Toán 4.0) nhận kết quả "Đạt".', answer: false },
+      { text: 'c) Với công thức =IF(C5="Nữ", "Nữ sinh", "Nam sinh"), học sinh HS04 (Phạm Minh Dung, Nữ) nhận kết quả "Nữ sinh".', answer: true },
+      { text: 'd) Trong danh sách 10 học sinh của bài, có đúng 3 học sinh có Số ngày nghỉ bằng 0 (An, Dung, Hoa).', answer: true }
+    ],
+    explanation: 'Các ý (a), (c), (d) Đúng. Ý (b) Sai vì Trần Thị Bình có điểm Toán là 4.0 (<5) nên kết quả là "Chưa đạt".'
+  }
+];
+
+// Hàm đảo mảng (Fisher-Yates Shuffle) để đảo đáp án không cho HS đoán
+function shuffleArray(arr) {
+  const copy = arr.map(item => ({ ...item }));
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+let quizState = {};
+let solvedCount = 0;
+
+function updateScore() {
+  solvedCount = Object.values(quizState).filter(s => s.isCorrect === true).length;
+  document.getElementById('score-display').textContent = `Điểm số: ${solvedCount} / ${rawQuestions.length} câu`;
+}
+
+function renderQuiz() {
+  quizState = {};
+  updateScore();
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  rawQuestions.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-item';
+    card.id = `q-card-${q.id}`;
+
+    let bodyHtml = `
+      <div class="q-meta">
+        <span class="q-num">Câu ${idx + 1} / 20</span>
+        <span class="q-type">${q.badge}</span>
+      </div>
+      <div class="q-text">${q.question}</div>
+    `;
+
+    // Dạng 1 & 4: Trắc nghiệm 4 chọn 1 & Tình huống (Đảo ngẫu nhiên vị trí A, B, C, D)
+    if (q.type === 'mcq' || q.type === 'situation') {
+      const shuffledOpts = shuffleArray(q.options);
+      quizState[q.id] = { answered: false, isCorrect: false, opts: shuffledOpts };
+
+      bodyHtml += `<div class="options-grid" id="opts-${q.id}">`;
+      shuffledOpts.forEach((opt, oIdx) => {
+        bodyHtml += `
+          <button class="opt-btn" id="opt-${q.id}-${oIdx}" onclick="selectMcq(${q.id}, ${oIdx})">
+            <span class="opt-letter">${letters[oIdx]}</span>
+            <span>${opt.text}</span>
+          </button>
+        `;
+      });
+      bodyHtml += `</div>`;
+    }
+
+    // Dạng 2: Kéo thả / Chạm thả vào ô trống (Đảo thứ tự ngân hàng từ)
+    else if (q.type === 'drag') {
+      const shuffledBank = shuffleArray(q.bank.map(w => ({ word: w })));
+      const slotsCount = q.answers.length;
+      quizState[q.id] = {
+        answered: false,
+        isCorrect: false,
+        selectedChipIdx: null,
+        slots: Array(slotsCount).fill(null),
+        bank: shuffledBank
+      };
+
+      bodyHtml += `<div style="font-size:0.95rem; color:#475569; margin-bottom:8px;">💡 <em>Mẹo trên Tivi: Kéo thả từ bên dưới vào ô trống, hoặc chạm chọn từ rồi chạm vào ô trống cần điền (chạm lại ô trống để xóa).</em></div>`;
+      bodyHtml += `<div class="drag-bank" id="bank-${q.id}">`;
+      shuffledBank.forEach((b, bIdx) => {
+        bodyHtml += `
+          <div class="drag-chip" draggable="true" id="chip-${q.id}-${bIdx}"
+               ondragstart="onDragStart(event, ${q.id}, ${bIdx})"
+               onclick="onChipClick(${q.id}, ${bIdx})">
+            🏷️ ${b.word}
+          </div>
+        `;
+      });
+      bodyHtml += `</div>`;
+
+      let sentenceHtml = q.template;
+      for (let s = 0; s < slotsCount; s++) {
+        sentenceHtml = sentenceHtml.replace(
+          `{${s}}`,
+          `<span class="drop-slot" id="slot-${q.id}-${s}"
+                 ondragover="event.preventDefault()"
+                 ondrop="onDropSlot(event, ${q.id}, ${s})"
+                 onclick="onSlotClick(${q.id}, ${s})">[ Ô trống ${s + 1} ]</span>`
+        );
+      }
+      bodyHtml += `<div class="blank-sentence">${sentenceHtml}</div>`;
+      bodyHtml += `<button class="btn-check-q" id="check-btn-${q.id}" onclick="checkDragQuestion(${q.id})">✅ Kiểm tra kết quả Câu ${idx + 1}</button>`;
+    }
+
+    // Dạng 3: Nối cột A - B trực quan SVG (Đảo thứ tự cột B)
+    else if (q.type === 'match') {
+      const shuffledRight = shuffleArray(q.rightItems);
+      quizState[q.id] = {
+        answered: false,
+        isCorrect: false,
+        selectedLeft: null,
+        connections: {},
+        rightItems: shuffledRight
+      };
+
+      bodyHtml += `<div style="font-size:0.95rem; color:#475569; margin-bottom:8px;">💡 <em>Cách nối: Chạm vào 1 mục bên Cột A, sau đó chạm vào mục tương ứng bên Cột B để vẽ đường nối.</em></div>`;
+      bodyHtml += `<div class="match-wrapper" id="match-wrap-${q.id}">
+        <svg class="match-svg" id="svg-${q.id}"></svg>
+        <div class="match-col">`;
+      q.leftItems.forEach(item => {
+        bodyHtml += `<div class="match-node" id="mnode-${q.id}-${item.id}" onclick="clickLeftNode(${q.id}, '${item.id}')">
+          <span>${item.text}</span><span>🟢</span>
+        </div>`;
+      });
+      bodyHtml += `</div><div class="match-col">`;
+      shuffledRight.forEach(item => {
+        bodyHtml += `<div class="match-node" id="mnode-${q.id}-${item.id}" onclick="clickRightNode(${q.id}, '${item.id}')">
+          <span>🟠</span><span>${item.text}</span>
+        </div>`;
+      });
+      bodyHtml += `</div></div>`;
+      bodyHtml += `<div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn-check-q" id="check-btn-${q.id}" onclick="checkMatchQuestion(${q.id})">✅ Kiểm tra đường nối Câu ${idx + 1}</button>
+        <button class="btn-check-q" style="background:#64748b;" onclick="clearMatch(${q.id})">↩️ Xóa nối lại</button>
+      </div>`;
+    }
+
+    // Dạng 5: Trắc nghiệm Đúng - Sai
+    else if (q.type === 'tf') {
+      quizState[q.id] = {
+        answered: false,
+        isCorrect: false,
+        choices: Array(q.statements.length).fill(null)
+      };
+
+      bodyHtml += `<table class="tf-table">
+        <thead>
+          <tr>
+            <th>Nội dung nhận định</th>
+            <th style="width: 210px; text-align: center;">Lựa chọn</th>
+          </tr>
+        </thead>
+        <tbody>`;
+      q.statements.forEach((st, sIdx) => {
+        bodyHtml += `
+          <tr>
+            <td>${st.text}</td>
+            <td style="text-align: center;">
+              <button class="tf-btn" id="tf-${q.id}-${sIdx}-true" onclick="selectTf(${q.id}, ${sIdx}, true)">Đúng</button>
+              <button class="tf-btn" id="tf-${q.id}-${sIdx}-false" onclick="selectTf(${q.id}, ${sIdx}, false)">Sai</button>
+            </td>
+          </tr>
+        `;
+      });
+      bodyHtml += `</tbody></table>`;
+      bodyHtml += `<button class="btn-check-q" id="check-btn-${q.id}" onclick="checkTfQuestion(${q.id})">✅ Kiểm tra Đúng/Sai Câu ${idx + 1}</button>`;
+    }
+
+    bodyHtml += `<div class="feedback-banner" id="fb-${q.id}"></div>`;
+    card.innerHTML = bodyHtml;
+    container.appendChild(card);
+  });
+}
+
+// ---- Xử lý Trắc nghiệm 4 chọn 1 & Tình huống (Hiện kết quả ngay lập tức) ----
+function selectMcq(qId, optIdx) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.answered = true;
+
+  const q = rawQuestions.find(x => x.id === qId);
+  const chosen = state.opts[optIdx];
+  state.isCorrect = chosen.correct;
+
+  state.opts.forEach((o, idx) => {
+    const btn = document.getElementById(`opt-${qId}-${idx}`);
+    btn.disabled = true;
+    if (o.correct) btn.classList.add('correct');
+    else if (idx === optIdx && !o.correct) btn.classList.add('wrong');
+  });
+
+  const card = document.getElementById(`q-card-${qId}`);
+  const fb = document.getElementById(`fb-${qId}`);
+  if (chosen.correct) {
+    card.classList.add('answered-correct');
+    fb.className = 'feedback-banner show ok';
+    fb.innerHTML = `🎉 <strong>CHÍNH XÁC!</strong> ${q.explanation}`;
+  } else {
+    card.classList.add('answered-wrong');
+    fb.className = 'feedback-banner show bad';
+    fb.innerHTML = `❌ <strong>CHƯA ĐÚNG RỒI!</strong> Đáp án đúng đã được tô màu xanh phía trên.<br>💡 <em>Giải thích:</em> ${q.explanation}`;
+  }
+  updateScore();
+}
+
+// ---- Xử lý Kéo thả / Chạm thả ----
+function onDragStart(e, qId, chipIdx) {
+  e.dataTransfer.setData('text/plain', JSON.stringify({ qId, chipIdx }));
+}
+
+function onChipClick(qId, chipIdx) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.selectedChipIdx = (state.selectedChipIdx === chipIdx) ? null : chipIdx;
+  refreshDragUI(qId);
+}
+
+function onDropSlot(e, qId, slotIdx) {
+  e.preventDefault();
+  const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+  if (data.qId !== qId) return;
+  assignChipToSlot(qId, data.chipIdx, slotIdx);
+}
+
+function onSlotClick(qId, slotIdx) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  if (state.selectedChipIdx !== null) {
+    assignChipToSlot(qId, state.selectedChipIdx, slotIdx);
+    state.selectedChipIdx = null;
+  } else if (state.slots[slotIdx] !== null) {
+    state.slots[slotIdx] = null;
+  }
+  refreshDragUI(qId);
+}
+
+function assignChipToSlot(qId, chipIdx, slotIdx) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  for (let i = 0; i < state.slots.length; i++) {
+    if (state.slots[i] === chipIdx) state.slots[i] = null;
+  }
+  state.slots[slotIdx] = chipIdx;
+  refreshDragUI(qId);
+}
+
+function refreshDragUI(qId) {
+  const state = quizState[qId];
+  const usedChips = new Set(state.slots.filter(v => v !== null));
+
+  state.bank.forEach((b, idx) => {
+    const chipEl = document.getElementById(`chip-${qId}-${idx}`);
+    chipEl.classList.toggle('used', usedChips.has(idx));
+    chipEl.classList.toggle('selected-chip', state.selectedChipIdx === idx);
+  });
+
+  state.slots.forEach((chipIdx, sIdx) => {
+    const slotEl = document.getElementById(`slot-${qId}-${sIdx}`);
+    if (chipIdx !== null) {
+      slotEl.textContent = state.bank[chipIdx].word;
+      slotEl.classList.add('filled');
+    } else {
+      slotEl.textContent = `[ Ô trống ${sIdx + 1} ]`;
+      slotEl.classList.remove('filled');
+    }
+  });
+}
+
+function checkDragQuestion(qId) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  if (state.slots.includes(null)) {
+    alert('Em hãy điền đầy đủ tất cả các ô trống trước khi bấm kiểm tra nhé!');
+    return;
+  }
+  state.answered = true;
+  const q = rawQuestions.find(x => x.id === qId);
+  let allOk = true;
+
+  state.slots.forEach((chipIdx, sIdx) => {
+    const word = state.bank[chipIdx].word;
+    const slotEl = document.getElementById(`slot-${qId}-${sIdx}`);
+    if (word === q.answers[sIdx]) {
+      slotEl.classList.add('slot-correct');
+    } else {
+      slotEl.classList.add('slot-wrong');
+      slotEl.textContent = `${word} (Đúng: ${q.answers[sIdx]})`;
+      allOk = false;
+    }
+  });
+
+  state.isCorrect = allOk;
+  document.getElementById(`check-btn-${qId}`).disabled = true;
+  const card = document.getElementById(`q-card-${qId}`);
+  const fb = document.getElementById(`fb-${qId}`);
+  if (allOk) {
+    card.classList.add('answered-correct');
+    fb.className = 'feedback-banner show ok';
+    fb.innerHTML = `🎉 <strong>TUYỆT VỜI!</strong> Em đã điền chính xác toàn bộ các từ khóa.<br>💡 ${q.explanation}`;
+  } else {
+    card.classList.add('answered-wrong');
+    fb.className = 'feedback-banner show bad';
+    fb.innerHTML = `❌ <strong>CÓ Ô CHƯA CHÍNH XÁC!</strong> Đáp án đúng đã được hiển thị ngay trong từng ô trống.<br>💡 ${q.explanation}`;
+  }
+  updateScore();
+}
+
+// ---- Xử lý Nối cột A - B trực quan SVG ----
+function clickLeftNode(qId, leftId) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.selectedLeft = (state.selectedLeft === leftId) ? null : leftId;
+  refreshMatchUI(qId);
+}
+
+function clickRightNode(qId, rightId) {
+  const state = quizState[qId];
+  if (state.answered || !state.selectedLeft) return;
+  for (const [lKey, rVal] of Object.entries(state.connections)) {
+    if (rVal === rightId) delete state.connections[lKey];
+  }
+  state.connections[state.selectedLeft] = rightId;
+  state.selectedLeft = null;
+  refreshMatchUI(qId);
+}
+
+function clearMatch(qId) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.connections = {};
+  state.selectedLeft = null;
+  refreshMatchUI(qId);
+}
+
+function refreshMatchUI(qId) {
+  const state = quizState[qId];
+  const q = rawQuestions.find(x => x.id === qId);
+
+  q.leftItems.forEach(item => {
+    const el = document.getElementById(`mnode-${qId}-${item.id}`);
+    el.classList.toggle('active-node', state.selectedLeft === item.id);
+    el.classList.toggle('matched-node', Boolean(state.connections[item.id]));
+  });
+
+  const connectedRights = new Set(Object.values(state.connections));
+  state.rightItems.forEach(item => {
+    const el = document.getElementById(`mnode-${qId}-${item.id}`);
+    el.classList.toggle('matched-node', connectedRights.has(item.id));
+  });
+
+  drawMatchLines(qId);
+}
+
+function drawMatchLines(qId, resultMap = null) {
+  const state = quizState[qId];
+  const wrap = document.getElementById(`match-wrap-${qId}`);
+  const svg = document.getElementById(`svg-${qId}`);
+  if (!wrap || !svg) return;
+
+  const wrapRect = wrap.getBoundingClientRect();
+  svg.innerHTML = '';
+
+  for (const [lId, rId] of Object.entries(state.connections)) {
+    const lEl = document.getElementById(`mnode-${qId}-${lId}`);
+    const rEl = document.getElementById(`mnode-${qId}-${rId}`);
+    if (!lEl || !rEl) continue;
+
+    const lRect = lEl.getBoundingClientRect();
+    const rRect = rEl.getBoundingClientRect();
+
+    const x1 = lRect.right - wrapRect.left;
+    const y1 = lRect.top + lRect.height / 2 - wrapRect.top;
+    const x2 = rRect.left - wrapRect.left;
+    const y2 = rRect.top + rRect.height / 2 - wrapRect.top;
+
+    let color = '#15803d';
+    if (resultMap) {
+      color = resultMap[lId] ? '#059669' : '#dc2626';
+    }
+
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const cx1 = x1 + (x2 - x1) * 0.4;
+    const cx2 = x2 - (x2 - x1) * 0.4;
+    line.setAttribute('d', `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}`);
+    line.setAttribute('stroke', color);
+    line.setAttribute('stroke-width', '5');
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(line);
+  }
+}
+
+function checkMatchQuestion(qId) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  const q = rawQuestions.find(x => x.id === qId);
+  if (Object.keys(state.connections).length < q.leftItems.length) {
+    alert('Em hãy nối đủ cả 4 cặp ở Cột A và Cột B trước khi kiểm tra nhé!');
+    return;
+  }
+
+  state.answered = true;
+  let allOk = true;
+  const resultMap = {};
+  let correctSummary = [];
+
+  q.leftItems.forEach(lItem => {
+    const chosenRId = state.connections[lItem.id];
+    const rObj = state.rightItems.find(r => r.id === chosenRId);
+    const ok = (rObj && rObj.match === lItem.id);
+    resultMap[lItem.id] = ok;
+    if (!ok) allOk = false;
+
+    const trueRObj = state.rightItems.find(r => r.match === lItem.id);
+    correctSummary.push(`• <strong>${lItem.text}</strong> ➔ ${trueRObj.text}`);
+  });
+
+  drawMatchLines(qId, resultMap);
+  state.isCorrect = allOk;
+  document.getElementById(`check-btn-${qId}`).disabled = true;
+
+  const card = document.getElementById(`q-card-${qId}`);
+  const fb = document.getElementById(`fb-${qId}`);
+  if (allOk) {
+    card.classList.add('answered-correct');
+    fb.className = 'feedback-banner show ok';
+    fb.innerHTML = `🎉 <strong>XUẤT SẮC!</strong> Cả 4 đường nối đều chính xác.<br>💡 ${q.explanation}`;
+  } else {
+    card.classList.add('answered-wrong');
+    fb.className = 'feedback-banner show bad';
+    fb.innerHTML = `❌ <strong>CÓ ĐƯỜNG NỐI CHƯA ĐÚNG (đường màu đỏ)!</strong><br>Đáp án nối đúng là:<br>${correctSummary.join('<br>')}`;
+  }
+  updateScore();
+}
+
+// ---- Xử lý Trắc nghiệm Đúng - Sai ----
+function selectTf(qId, sIdx, val) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.choices[sIdx] = val;
+
+  document.getElementById(`tf-${qId}-${sIdx}-true`).classList.toggle('selected', val === true);
+  document.getElementById(`tf-${qId}-${sIdx}-false`).classList.toggle('selected', val === false);
+}
+
+function checkTfQuestion(qId) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  if (state.choices.includes(null)) {
+    alert('Em hãy chọn Đúng hoặc Sai cho cả 4 ý trước khi kiểm tra nhé!');
+    return;
+  }
+
+  state.answered = true;
+  const q = rawQuestions.find(x => x.id === qId);
+  let allOk = true;
+
+  q.statements.forEach((st, idx) => {
+    const userVal = state.choices[idx];
+    const trueBtn = document.getElementById(`tf-${qId}-${idx}-true`);
+    const falseBtn = document.getElementById(`tf-${qId}-${idx}-false`);
+    trueBtn.disabled = true;
+    falseBtn.disabled = true;
+
+    if (st.answer === true) trueBtn.classList.add('tf-ok');
+    else falseBtn.classList.add('tf-ok');
+
+    if (userVal !== st.answer) {
+      allOk = false;
+      if (userVal === true) trueBtn.classList.add('tf-bad');
+      else falseBtn.classList.add('tf-bad');
+    }
+  });
+
+  state.isCorrect = allOk;
+  document.getElementById(`check-btn-${qId}`).disabled = true;
+  const card = document.getElementById(`q-card-${qId}`);
+  const fb = document.getElementById(`fb-${qId}`);
+  if (allOk) {
+    card.classList.add('answered-correct');
+    fb.className = 'feedback-banner show ok';
+    fb.innerHTML = `🎉 <strong>CHÍNH XÁC HOÀN TOÀN!</strong> Em đã phân biệt đúng cả 4 nhận định.<br>💡 ${q.explanation}`;
+  } else {
+    card.classList.add('answered-wrong');
+    fb.className = 'feedback-banner show bad';
+    fb.innerHTML = `❌ <strong>CÓ Ý CHƯA CHÍNH XÁC!</strong> Đáp án đúng của từng ý đã được tô màu xanh.<br>💡 ${q.explanation}`;
+  }
+  updateScore();
+}
+
+function resetAllQuiz() {
+  renderQuiz();
+}
+
+window.addEventListener('resize', () => {
+  rawQuestions.filter(q => q.type === 'match').forEach(q => {
+    drawMatchLines(q.id);
+  });
+});
+
+// Khởi tạo bài trắc nghiệm khi tải trang
+renderQuiz();
+</script>
+</body>
+</html>
