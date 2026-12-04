@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tin Học Quốc Tế 8 - Tiết 27: Back To School Planner (Part 4)</title>
+<style>
+  :root {
+    --base-size: 20px;
+    --primary: #1d4ed8;
+    --primary-light: #eff6ff;
+    --secondary: #0f766e;
+    --accent: #d97706;
+    --bg-main: #f8fafc;
+    --text-main: #0f172a;
+    --card-bg: #ffffff;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --error: #b91c1c;
+    --error-bg: #fee2e2;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-size: var(--base-size);
+    line-height: 1.65;
+    padding-top: 84px;
+    padding-bottom: 60px;
+    transition: font-size 0.2s ease;
+  }
+
+  /* THANH ĐIỀU KHIỂN TRÌNH CHIẾU TIVI */
+  .tv-toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #1e293b;
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .tv-toolbar-title {
+    font-weight: 700;
+    font-size: 1.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #38bdf8;
+  }
+
+  .tv-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-tool {
+    background: #334155;
+    color: #fff;
+    border: 2px solid #475569;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .btn-tool:hover {
+    background: #475569;
+    border-color: #94a3b8;
+  }
+
+  .btn-board {
+    background: #047857;
+    border-color: #10b981;
+  }
+  .btn-board:hover {
+    background: #059669;
+  }
+
+  /* BỐ CỤC CHÍNH */
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .lesson-header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 32px 36px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+  }
+
+  .lesson-header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .lesson-header h1 {
+    font-size: 1.75em;
+    line-height: 1.3;
+  }
+
+  /* TABS CHUYỂN PHẦN */
+  .nav-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 220px;
+    padding: 16px 24px;
+    font-size: 1.05em;
+    font-weight: 700;
+    border: 3px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+  }
+
+  .section-panel {
+    display: none;
+  }
+  .section-panel.active {
+    display: block;
+  }
+
+  /* THẺ NỘI DUNG LÝ THUYẾT & THỰC HÀNH */
+  .card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 2px solid #e2e8f0;
+  }
+
+  .card h2 {
+    color: var(--primary);
+    font-size: 1.45em;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #dbeafe;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card h3 {
+    color: var(--secondary);
+    font-size: 1.2em;
+    margin: 22px 0 10px;
+  }
+
+  .notebook-box {
+    background: #fefce8;
+    border-left: 8px solid #eab308;
+    padding: 20px 24px;
+    border-radius: 12px;
+    margin: 16px 0;
+  }
+
+  .notebook-title {
+    font-weight: 800;
+    color: #854d0e;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.05em;
+  }
+
+  .example-box {
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+
+  .example-title {
+    font-weight: 700;
+    color: #166534;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  ul.styled-list, ol.styled-list {
+    padding-left: 28px;
+    margin: 12px 0;
+  }
+
+  ul.styled-list li, ol.styled-list li {
+    margin-bottom: 10px;
+  }
+
+  .highlight {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  .kbd {
+    background: #e2e8f0;
+    border: 2px solid #94a3b8;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.9em;
+  }
+
+  .formula-pill {
+    display: inline-block;
+    background: #1e293b;
+    color: #38bdf8;
+    font-family: 'Consolas', monospace;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 0.95em;
+  }
+
+  /* BẢNG TÓM TẮT TRONG LÝ THUYẾT */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    background: #fff;
+  }
+  .info-table th, .info-table td {
+    border: 2px solid #cbd5e1;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .info-table th {
+    background: #eff6ff;
+    color: #1e3a8a;
+  }
+
+  /* MÔ PHỎNG BẢNG TÍNH EXCEL TRỰC QUAN */
+  .excel-mock {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.92em;
+    background: #fff;
+  }
+  .excel-mock th {
+    background: #e2e8f0;
+    color: #334155;
+    border: 2px solid #94a3b8;
+    padding: 8px 12px;
+    text-align: center;
+    font-weight: 800;
+  }
+  .excel-mock td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+  }
+  .excel-mock .row-num {
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 800;
+    text-align: center;
+    width: 48px;
+  }
+  .excel-mock .cell-formula {
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-family: monospace;
+    font-weight: 700;
+  }
+
+  /* CHẾ ĐỘ BẢNG CHÉP BÀI TO TO TRÊN TIVI */
+  .board-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #064e3b;
+    color: #ffffff;
+    z-index: 2000;
+    overflow-y: auto;
+    padding: 30px 40px;
+  }
+
+  .board-overlay.open {
+    display: block;
+  }
+
+  .board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #34d399;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .board-header h2 {
+    font-size: 1.55em;
+    color: #fde047;
+  }
+
+  .board-content {
+    font-size: 1.35em;
+    line-height: 1.75;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .board-section {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    padding: 24px 30px;
+    margin-bottom: 24px;
+  }
+
+  .board-section h3 {
+    color: #fde047;
+    font-size: 1.25em;
+    margin-bottom: 12px;
+  }
+
+  .board-section ul {
+    padding-left: 32px;
+  }
+
+  .board-section li {
+    margin-bottom: 12px;
+  }
+
+  .board-yellow { color: #fde047; font-weight: 700; }
+  .board-cyan { color: #67e8f9; font-weight: 700; }
+
+  /* PHẦN TRẮC NGHIỆM TƯƠNG TÁC */
+  .quiz-header-bar {
+    background: #fff;
+    padding: 20px 28px;
+    border-radius: 18px;
+    border: 2px solid #cbd5e1;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .score-badge {
+    background: #eff6ff;
+    border: 2px solid #3b82f6;
+    color: #1d4ed8;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1.1em;
+  }
+
+  .q-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin-bottom: 26px;
+    border: 3px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+
+  .q-type-tag {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    font-weight: 700;
+    font-size: 0.82em;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .q-title {
+    font-weight: 700;
+    font-size: 1.15em;
+    margin-bottom: 18px;
+    color: #0f172a;
+  }
+
+  /* Dạng 1 & 4: Chọn 1 trong 4 đáp án */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .opt-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 1em;
+    font-family: inherit;
+    color: #1e293b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    transform: translateY(-1px);
+  }
+
+  .opt-letter {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #1e293b;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .opt-btn.correct {
+    background: var(--success-bg) !important;
+    border-color: var(--success) !important;
+    color: #14532d !important;
+    font-weight: 700;
+  }
+  .opt-btn.correct .opt-letter {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .opt-btn.wrong {
+    background: var(--error-bg) !important;
+    border-color: var(--error) !important;
+    color: #7f1d1d !important;
+  }
+  .opt-btn.wrong .opt-letter {
+    background: var(--error);
+    color: #fff;
+  }
+
+  /* Dạng 2: Kéo thả từ vào chỗ trống */
+  .drag-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 14px;
+    border: 2px dashed #94a3b8;
+    margin-bottom: 18px;
+  }
+
+  .drag-chip {
+    background: #2563eb;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: grab;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 3px 6px rgba(37,99,235,0.25);
+    transition: transform 0.15s;
+  }
+
+  .drag-chip.selected-chip {
+    outline: 4px solid #f59e0b;
+    transform: scale(1.05);
+  }
+
+  .drop-sentence {
+    line-height: 2.3;
+    font-size: 1.05em;
+  }
+
+  .drop-zone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 220px;
+    min-height: 46px;
+    padding: 4px 14px;
+    margin: 0 6px;
+    border: 3px dashed #3b82f6;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 700;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .drop-zone.drag-over {
+    background: #dbeafe;
+    transform: scale(1.03);
+  }
+
+  .drop-zone.filled {
+    border-style: solid;
+    background: #dbeafe;
+  }
+
+  .drop-zone.correct-slot {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .drop-zone.wrong-slot {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: var(--error);
+  }
+
+  /* Dạng 3: Nối cột A - B bằng đường nối SVG */
+  .match-container {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 90px 1fr;
+    gap: 12px;
+    align-items: stretch;
+    margin: 16px 0;
+  }
+
+  @media (max-width: 768px) {
+    .match-container {
+      grid-template-columns: 1fr 50px 1fr;
+    }
+  }
+
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 2;
+  }
+
+  .match-item {
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 70px;
+    transition: all 0.2s;
+  }
+
+  .match-item:hover {
+    border-color: #3b82f6;
+    background: #eff6ff;
+  }
+
+  .match-item.active-node {
+    border-color: #f59e0b;
+    background: #fef3c7;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+  }
+
+  .match-item.matched-node {
+    border-color: #2563eb;
+    background: #dbeafe;
+  }
+
+  .match-item.correct-node {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #14532d;
+  }
+
+  .match-item.wrong-node {
+    border-color: var(--error);
+    background: var(--error-bg);
+    color: #7f1d1d;
+  }
+
+  .dot-anchor {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #64748b;
+    flex-shrink: 0;
+  }
+
+  .match-item.active-node .dot-anchor { background: #d97706; }
+  .match-item.matched-node .dot-anchor { background: #2563eb; }
+  .match-item.correct-node .dot-anchor { background: var(--success); }
+  .match-item.wrong-node .dot-anchor { background: var(--error); }
+
+  .match-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Dạng 5: Đúng / Sai */
+  .tf-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    margin-bottom: 12px;
+  }
+
+  .tf-text {
+    flex: 1;
+    min-width: 260px;
+    font-weight: 500;
+  }
+
+  .tf-btns {
+    display: flex;
+    gap: 10px;
+  }
+
+  .tf-choice {
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: 3px solid #94a3b8;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tf-choice.selected {
+    background: #2563eb;
+    color: #fff;
+    border-color: #1d4ed8;
+  }
+
+  .tf-choice.tf-correct {
+    background: var(--success) !important;
+    color: #fff !important;
+    border-color: #14532d !important;
+  }
+
+  .tf-choice.tf-wrong {
+    background: var(--error) !important;
+    color: #fff !important;
+    border-color: #7f1d1d !important;
+  }
+
+  /* NÚT KIỂM TRA & PHẢN HỒI KẾT QUẢ TỨC THÌ */
+  .btn-check {
+    margin-top: 14px;
+    background: #0284c7;
+    color: #fff;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 12px;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+  }
+
+  .btn-check:hover {
+    background: #0369a1;
+  }
+
+  .btn-reset-sm {
+    margin-top: 14px;
+    margin-left: 10px;
+    background: #64748b;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .feedback-box {
+    margin-top: 16px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-weight: 600;
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .feedback-box.show {
+    display: block;
+  }
+
+  .feedback-box.ok {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+    color: #14532d;
+  }
+
+  .feedback-box.fail {
+    background: var(--error-bg);
+    border: 2px solid var(--error);
+    color: #7f1d1d;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- THANH CÔNG CỤ TRÌNH CHIẾU TIVI -->
+<div class="tv-toolbar">
+  <div class="tv-toolbar-title">
+    <span>📊 SỬ DỤNG BẢNG TÍNH (LỚP 8) – TIẾT 27: BACK TO SCHOOL PLANNER (PART 4)</span>
+  </div>
+  <div class="tv-controls">
+    <button class="btn-tool" onclick="changeFontSize(-2)" title="Giảm cỡ chữ">🔎 A-</button>
+    <button class="btn-tool" onclick="changeFontSize(2)" title="Tăng cỡ chữ cho Tivi">🔍 A+</button>
+    <button class="btn-tool btn-board" onclick="toggleBoard(true)">📋 Chế độ Bảng chép bài (To)</button>
+  </div>
+</div>
+
+<!-- CHẾ ĐỘ BẢNG CHÉP BÀI TO TO CHO HỌC SINH -->
+<div id="boardOverlay" class="board-overlay">
+  <div class="board-header">
+    <h2>📋 BẢNG GHI BÀI – TIẾT 27: ỨNG DỤNG CÔNG THỨC BẢNG TÍNH (PART 4)</h2>
+    <div style="display:flex; gap:10px;">
+      <button class="btn-tool" onclick="changeBoardFont(-2)">A-</button>
+      <button class="btn-tool" onclick="changeBoardFont(2)">A+</button>
+      <button class="btn-tool" style="background:#dc2626; border-color:#f87171;" onclick="toggleBoard(false)">✖ Đóng bảng</button>
+    </div>
+  </div>
+  <div id="boardContent" class="board-content">
+    <div class="board-section">
+      <h3>1. Tham chiếu ô (Cell Reference)</h3>
+      <ul>
+        <li><span class="board-yellow">Khái niệm:</span> Là việc sử dụng <span class="board-cyan">địa chỉ ô</span> (tọa độ gồm tên cột + số hàng, ví dụ: <code>B5</code>, <code>C6</code>, <code>D11</code>) trong công thức thay cho việc nhập các con số cố định.</li>
+        <li><span class="board-yellow">Ưu điểm vượt trội:</span> Khi dữ liệu ở ô gốc thay đổi, mọi công thức tham chiếu đến ô đó sẽ <span class="board-cyan">tự động cập nhật kết quả</span> chính xác mà không cần sửa lại công thức.</li>
+      </ul>
+    </div>
+    <div class="board-section">
+      <h3>2. Quy tắc viết công thức & Các toán tử số học</h3>
+      <ul>
+        <li><span class="board-yellow">Quy tắc bắt buộc:</span> Mọi công thức trong bảng tính đều phải bắt đầu bằng dấu bằng (<span class="board-cyan">=</span>).</li>
+        <li><span class="board-yellow">4 toán tử số học cơ bản:</span>
+          <br>• Phép cộng (<span class="board-cyan">+</span>): Ví dụ <code>=C5+C6</code> hoặc <code>=D11+D12+D13</code>
+          <br>• Phép trừ (<span class="board-cyan">-</span>): Ví dụ <code>=B5-B6</code> (Tiền còn thừa = Ngân sách – Tổng chi)
+          <br>• Phép nhân (<span class="board-cyan">*</span>): Ví dụ <code>=B11*C11</code> (Thành tiền = Đơn giá × Số lượng)
+          <br>• Phép chia (<span class="board-cyan">/</span>): Ví dụ <code>=D16/5</code> (Chi phí trung bình mỗi loại mặt hàng)
+        </li>
+      </ul>
+    </div>
+    <div class="board-section">
+      <h3>3. Ứng dụng trong bài "Back To School Planner (Part 4)"</h3>
+      <ul>
+        <li><span class="board-yellow">Thành tiền từng món:</span> <code>= Đơn giá * Số lượng</code> (Ví dụ: <code>=B11*C11</code>).</li>
+        <li><span class="board-yellow">Tổng chi phí (Shopping List Total):</span> Tham chiếu từ ô tổng cộng của danh sách mua sắm (Ví dụ: <code>=D16</code>).</li>
+        <li><span class="board-yellow">Tiền còn thừa (Remaining Cash):</span> <code>= Ngân sách (Budget) - Tổng chi phí</code> (Ví dụ: <code>=B5-B6</code>).</li>
+        <li><span class="board-yellow">Thống kê trạng thái:</span> Dùng quy ước số <code>1</code> (Có/Đã thực hiện) và số <code>0</code> (Không/Chưa thực hiện) để cộng tổng số món hàng ở cột <em>To Buy</em> (Cần mua) và <em>Bought</em> (Đã mua).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- TIÊU ĐỀ BÀI HỌC -->
+  <div class="lesson-header">
+    <div class="badge">MÔN HỌC: SỬ DỤNG BẢNG TÍNH • LỚP 08 • TIẾT 27</div>
+    <h1>BACK TO SCHOOL PLANNER (PART 4): HOẠT ĐỘNG THỰC HÀNH & ỨNG DỤNG CÔNG THỨC BẢNG TÍNH</h1>
+  </div>
+
+  <!-- CÁC TAB CHUYỂN ĐỔI -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-theory', this)">📖 1. Lý thuyết & Ví dụ</button>
+    <button class="tab-btn" onclick="switchTab('tab-practice', this)">💻 2. Bài thực hành (10 bài)</button>
+    <button class="tab-btn" onclick="switchTab('tab-quiz', this)">🎯 3. Luyện tập 20 câu hỏi</button>
+  </div>
+
+  <!-- PHẦN 1: LÝ THUYẾT CHI TIẾT + VÍ DỤ THỰC TẾ -->
+  <div id="tab-theory" class="section-panel active">
+    <div class="card">
+      <h2>🎯 1. Tham chiếu ô (Cell Reference) – "Chìa khóa" của bảng tính thông minh</h2>
+      <p>Trong phần mềm bảng tính (Microsoft Excel, Google Sheets), mỗi ô đều có một địa chỉ duy nhất xác định bởi <strong>Tên cột + Số hàng</strong> (ví dụ: <code>B5</code>, <code>C11</code>, <code>D16</code>).</p>
+
+      <div class="notebook-box">
+        <div class="notebook-title">✍️ NỘI DUNG GHI BÀI:</div>
+        <ul class="styled-list">
+          <li><strong>Khái niệm Tham chiếu ô:</strong> Là việc đưa <span class="highlight">địa chỉ ô</span> vào trong công thức tính toán thay cho việc gõ trực tiếp các con số cố định.</li>
+          <li><strong>Tự động cập nhật khi chỉnh sửa ô:</strong> Khi ta thay đổi giá trị dữ liệu tại ô gốc, mọi công thức có chứa địa chỉ của ô đó sẽ <span class="highlight">tự động tính toán lại kết quả mới</span> ngay lập tức.</li>
+          <li><strong>Tham chiếu chéo (lấy kết quả từ ô khác):</strong> Nếu ô <code>B6</code> cần hiển thị đúng bằng kết quả đã tính ở ô <code>D16</code>, ta chỉ cần gõ công thức <span class="formula-pill">=D16</span> vào ô <code>B6</code> mà không cần nhập lại con số thủ công.</li>
+        </ul>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">💡 Ví dụ thực tế dễ hiểu (So sánh 2 cách tính tiền mua vở):</div>
+        <p>Giả sử ô <code>B13</code> ghi đơn giá 1 quyển vở là <code>15</code> (nghìn đồng), ô <code>C13</code> ghi số lượng mua là <code>10</code> quyển.</p>
+        <ul class="styled-list">
+          <li><strong>Cách 1 (Dùng số cố định – Không nên):</strong> Tại ô <code>D13</code> gõ <code>=15*10</code> ➔ Ra <code>150</code>. Nếu sau đó em đổi ý muốn mua <code>20</code> quyển (sửa ô <code>C13</code> thành <code>20</code>), ô <code>D13</code> vẫn đứng yên ở số <code>150</code>, gây sai lệch toàn bộ bảng chi tiêu!</li>
+          <li><strong>Cách 2 (Dùng tham chiếu ô – Tối ưu):</strong> Tại ô <code>D13</code> gõ <span class="formula-pill">=B13*C13</span> ➔ Ra <code>150</code>. Khi em sửa ô <code>C13</code> thành <code>20</code>, ô <code>D13</code> lập tức nhảy thành <code>300</code>, kéo theo Tổng tiền và Tiền còn thừa tự động cập nhật chính xác 100%!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧮 2. Quy tắc lập công thức & Các toán tử số học trong bảng tính</h2>
+      <div class="notebook-box">
+        <div class="notebook-title">✍️ NỘI DUNG GHI BÀI:</div>
+        <ul class="styled-list">
+          <li><strong>Quy tắc bắt buộc:</strong> Mọi công thức tính toán trong bảng tính đều phải bắt đầu bằng dấu bằng <span class="highlight">=</span>. (Nếu quên dấu <code>=</code>, bảng tính sẽ hiểu đó chỉ là văn bản thông thường và không tính ra kết quả).</li>
+          <li><strong>4 toán tử số học cơ bản:</strong> Dùng để kết nối các địa chỉ ô và hằng số trong công thức.</li>
+        </ul>
+      </div>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Phép toán</th>
+            <th>Ký hiệu trên bàn phím</th>
+            <th>Ví dụ công thức</th>
+            <th>Ý nghĩa ứng dụng trong bài học</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Phép cộng</strong></td>
+            <td><span class="kbd">+</span></td>
+            <td><span class="formula-pill">=D11+D12+D13+D14+D15</span></td>
+            <td>Tính tổng tiền của 5 món đồ dùng học tập.</td>
+          </tr>
+          <tr>
+            <td><strong>Phép trừ</strong></td>
+            <td><span class="kbd">-</span></td>
+            <td><span class="formula-pill">=B5-B6</span></td>
+            <td>Tính số tiền còn thừa (Ngân sách trừ Tổng chi).</td>
+          </tr>
+          <tr>
+            <td><strong>Phép nhân</strong></td>
+            <td><span class="kbd">*</span> (Shift + 8)</td>
+            <td><span class="formula-pill">=B11*C11</span></td>
+            <td>Tính Thành tiền từng món (Đơn giá nhân Số lượng).</td>
+          </tr>
+          <tr>
+            <td><strong>Phép chia</strong></td>
+            <td><span class="kbd">/</span> (Gạch chéo)</td>
+            <td><span class="formula-pill">=D16/5</span></td>
+            <td>Tính chi phí trung bình của 5 loại mặt hàng.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>🛒 3. Cấu trúc bảng kế hoạch "Back To School Planner (Part 4)"</h2>
+      <p>Trong dự án lập kế hoạch mua sắm chuẩn bị năm học mới, bảng tính gồm <strong>Khu vực Tổng kết ngân sách</strong> ở phía trên và <strong>Danh sách chi tiết đồ dùng</strong> ở phía dưới:</p>
+
+      <table class="excel-mock">
+        <thead>
+          <tr>
+            <th></th>
+            <th>A (Tên mục / Món hàng)</th>
+            <th>B (Ngân sách / Đơn giá)</th>
+            <th>C (Số lượng)</th>
+            <th>D (Thành tiền)</th>
+            <th>E (To Buy - Cần mua)</th>
+            <th>F (Bought - Đã mua)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="row-num">5</td>
+            <td><strong>Budget (Ngân sách)</strong></td>
+            <td>1500</td>
+            <td colspan="4" style="color:#64748b; font-style:italic;">Số tiền dự kiến ban đầu</td>
+          </tr>
+          <tr>
+            <td class="row-num">6</td>
+            <td><strong>Shopping List Total</strong></td>
+            <td class="cell-formula">=D16</td>
+            <td colspan="4" style="color:#64748b; font-style:italic;">Tham chiếu tự động từ ô Tổng cộng D16</td>
+          </tr>
+          <tr>
+            <td class="row-num">7</td>
+            <td><strong>Remaining Cash</strong></td>
+            <td class="cell-formula">=B5-B6</td>
+            <td colspan="4" style="color:#64748b; font-style:italic;">Số tiền còn thừa sau khi mua sắm</td>
+          </tr>
+          <tr>
+            <td class="row-num">11</td>
+            <td>Ba lô đi học</td>
+            <td>350</td>
+            <td>1</td>
+            <td class="cell-formula">=B11*C11</td>
+            <td style="text-align:center;">1</td>
+            <td style="text-align:center;">0</td>
+          </tr>
+          <tr>
+            <td class="row-num">12</td>
+            <td>Bộ sách giáo khoa</td>
+            <td>280</td>
+            <td>1</td>
+            <td class="cell-formula">=B12*C12</td>
+            <td style="text-align:center;">0</td>
+            <td style="text-align:center;">1</td>
+          </tr>
+          <tr>
+            <td class="row-num">13</td>
+            <td>Vở 200 trang</td>
+            <td>15</td>
+            <td>10</td>
+            <td class="cell-formula">=B13*C13</td>
+            <td style="text-align:center;">1</td>
+            <td style="text-align:center;">0</td>
+          </tr>
+          <tr>
+            <td class="row-num">14</td>
+            <td>Hộp bút & Bút viết</td>
+            <td>45</td>
+            <td>2</td>
+            <td class="cell-formula">=B14*C14</td>
+            <td style="text-align:center;">0</td>
+            <td style="text-align:center;">1</td>
+          </tr>
+          <tr>
+            <td class="row-num">15</td>
+            <td>Áo đồng phục</td>
+            <td>180</td>
+            <td>2</td>
+            <td class="cell-formula">=B15*C15</td>
+            <td style="text-align:center;">1</td>
+            <td style="text-align:center;">0</td>
+          </tr>
+          <tr style="background:#fefce8; font-weight:700;">
+            <td class="row-num">16</td>
+            <td>TỔNG CỘNG</td>
+            <td>—</td>
+            <td>—</td>
+            <td class="cell-formula">=D11+D12+D13+D14+D15</td>
+            <td class="cell-formula">=E11+E12+E13+E14+E15</td>
+            <td class="cell-formula">=F11+F12+F13+F14+F15</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="example-box">
+        <div class="example-title">💡 Quy ước thông minh ở cột "To Buy" và "Bought":</div>
+        <p>Dùng số <span class="highlight">1</span> để đánh dấu <strong>Có / Đã chọn</strong> và số <span class="highlight">0</span> để đánh dấu <strong>Không / Chưa chọn</strong>. Nhờ mã hóa bằng số <code>1</code> và <code>0</code>, ở cuối mỗi cột ta chỉ cần dùng phép cộng thông thường (ví dụ <code>=E11+E12+E13+E14+E15</code>) là đếm ngay được tổng số món hàng cần mua hoặc đã mua!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHẦN 2: 10 BÀI THỰC HÀNH SÁT VỚI BÀI HỌC -->
+  <div id="tab-practice" class="section-panel">
+    <div class="card">
+      <h2>🛠️ Chuẩn bị & Bài 1: Nhập giá trị Ngân sách dự kiến (Budget)</h2>
+      <p><strong>Bước chuẩn bị:</strong> Mở tệp <code>Back to School Planner (Part 3)</code> ➔ Chọn <code>File ➔ Save As</code> lưu thành tên mới <code>Back to School Planner (Part 4)</code>.</p>
+      <div class="example-box">
+        <div class="example-title">📋 Bài 1 – Nhập ngân sách ban đầu:</div>
+        <ol class="styled-list">
+          <li>Nháy chuột chọn ô <code>B5</code> (nằm ở cột B, hàng 5, ngay bên cạnh chữ <em>Budget</em>).</li>
+          <li>Gõ số <code>1500</code> từ bàn phím (lưu ý chỉ gõ số thuần túy, không gõ ký hiệu tiền tệ hay dấu chấm).</li>
+          <li>Nhấn phím <span class="kbd">Enter</span> để hoàn tất.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Bài 2 & Bài 3: Tính Thành tiền (Phép nhân *) và Tổng cộng (Phép cộng +)</h2>
+      <div class="example-box">
+        <div class="example-title">📋 Bài 2 – Tính Thành tiền cho 5 món hàng (Cột D, từ D11 đến D15):</div>
+        <ol class="styled-list">
+          <li>Bấm chọn ô <code>D11</code> (cột Thành tiền của món <em>Ba lô đi học</em>).</li>
+          <li>Gõ dấu bằng <span class="kbd">=</span> ➔ bấm chuột vào ô <code>B11</code> (Đơn giá 350) ➔ gõ dấu nhân <span class="kbd">*</span> ➔ bấm chuột vào ô <code>C11</code> (Số lượng 1) ➔ nhấn <span class="kbd">Enter</span> (Kết quả: <code>350</code>).</li>
+          <li>Thực hiện tương tự cho 4 dòng còn lại:
+            <br>• Ô <code>D12</code>: gõ <span class="formula-pill">=B12*C12</span> ➔ <span class="kbd">Enter</span> (ra <code>280</code>).
+            <br>• Ô <code>D13</code>: gõ <span class="formula-pill">=B13*C13</span> ➔ <span class="kbd">Enter</span> (ra <code>150</code>).
+            <br>• Ô <code>D14</code>: gõ <span class="formula-pill">=B14*C14</span> ➔ <span class="kbd">Enter</span> (ra <code>90</code>).
+            <br>• Ô <code>D15</code>: gõ <span class="formula-pill">=B15*C15</span> ➔ <span class="kbd">Enter</span> (ra <code>360</code>).
+          </li>
+        </ol>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">📋 Bài 3 – Tính Tổng cột Thành tiền tại ô D16:</div>
+        <ol class="styled-list">
+          <li>Bấm chuột chọn ô <code>D16</code> (hàng TỔNG CỘNG, cột D).</li>
+          <li>Gõ dấu <span class="kbd">=</span>, lần lượt bấm các ô từ <code>D11</code> đến <code>D15</code> ngăn cách bởi dấu <span class="kbd">+</span> để được công thức: <span class="formula-pill">=D11+D12+D13+D14+D15</span>.</li>
+          <li>Nhấn <span class="kbd">Enter</span>. Kết quả hiện ra là <code>1230</code>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Bài 4 & Bài 5: Tham chiếu Tổng chi phí và Tính Tiền còn thừa (Phép trừ -)</h2>
+      <div class="example-box">
+        <div class="example-title">📋 Bài 4 – Đưa Tổng chi phí mua sắm lên bảng Tổng kết (Ô B6):</div>
+        <ol class="styled-list">
+          <li>Bấm chuột chọn ô <code>B6</code> (bên cạnh chữ <em>Shopping List Total</em>).</li>
+          <li>Gõ dấu <span class="kbd">=</span> ➔ đưa chuột bấm thẳng vào ô <code>D16</code> (ô vừa tính ra <code>1230</code> ở Bài 3) ➔ nhấn <span class="kbd">Enter</span>.</li>
+          <li>Ô <code>B6</code> sẽ tự động hiển thị kết quả tham chiếu là <code>1230</code>.</li>
+        </ol>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">📋 Bài 5 – Tính Số tiền còn thừa tại ô B7 (Remaining Cash):</div>
+        <ol class="styled-list">
+          <li>Bấm chuột chọn ô <code>B7</code> (bên cạnh chữ <em>Remaining Cash</em>).</li>
+          <li>Gõ dấu <span class="kbd">=</span> ➔ bấm vào ô <code>B5</code> (Budget: 1500) ➔ gõ dấu trừ <span class="kbd">-</span> ➔ bấm vào ô <code>B6</code> (Shopping List Total: 1230).</li>
+          <li>Kiểm tra công thức <span class="formula-pill">=B5-B6</span> và nhấn <span class="kbd">Enter</span>. Kết quả hiện ra là <code>270</code>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Bài 6, Bài 7 & Bài 8: Thống kê cột "To Buy", "Bought" và Tính trung bình (Phép chia /)</h2>
+      <div class="example-box">
+        <div class="example-title">📋 Bài 6 & 7 – Đếm tổng số món hàng Cần mua (E16) và Đã mua (F16):</div>
+        <ol class="styled-list">
+          <li><strong>Bài 6 (Cột To Buy):</strong> Bấm chọn ô <code>E16</code> ➔ nhập công thức <span class="formula-pill">=E11+E12+E13+E14+E15</span> ➔ nhấn <span class="kbd">Enter</span> (Kết quả: <code>3</code> món cần mua).</li>
+          <li><strong>Bài 7 (Cột Bought):</strong> Bấm chọn ô <code>F16</code> ➔ nhập công thức <span class="formula-pill">=F11+F12+F13+F14+F15</span> ➔ nhấn <span class="kbd">Enter</span> (Kết quả: <code>2</code> món đã mua).</li>
+        </ol>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">📋 Bài 8 – Tính trung bình chi phí mỗi loại mặt hàng (Ô A18 và B18):</div>
+        <ol class="styled-list">
+          <li>Bấm vào ô <code>A18</code>, gõ chữ <code>Trung bình mỗi món:</code> rồi nhấn phím <span class="kbd">Tab</span> để nhảy sang ô <code>B18</code>.</li>
+          <li>Tại ô <code>B18</code>, gõ dấu <span class="kbd">=</span> ➔ bấm vào ô <code>D16</code> (Tổng cộng 1230) ➔ gõ dấu chia <span class="kbd">/</span> ➔ gõ số <code>5</code>.</li>
+          <li>Kiểm tra công thức <span class="formula-pill">=D16/5</span> và nhấn <span class="kbd">Enter</span>. Kết quả hiện ra là <code>246</code>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Bài 9 & Bài 10: Kiểm tra tính tự động cập nhật & Hoàn thiện lưu tệp</h2>
+      <div class="notebook-box">
+        <div class="notebook-title">📋 Bài 9 – Thử nghiệm sức mạnh của Tham chiếu ô:</div>
+        <ol class="styled-list">
+          <li>Bấm chọn ô <code>C13</code> (Số lượng <em>Vở 200 trang</em> đang là <code>10</code>), gõ đè số <code>20</code> rồi nhấn <span class="kbd">Enter</span>.</li>
+          <li>Quan sát 4 sự thay đổi dây chuyền tự động trên màn hình:
+            <br>• Ô <code>D13</code> (Thành tiền vở) tự nhảy từ <code>150</code> lên <code>300</code>.
+            <br>• Ô <code>D16</code> (Tổng cộng) và ô <code>B6</code> (Shopping List Total) tự nhảy từ <code>1230</code> lên <code>1380</code>.
+            <br>• Ô <code>B7</code> (Remaining Cash) tự giảm từ <code>270</code> xuống còn <code>120</code>.
+            <br>• Ô <code>B18</code> (Trung bình mỗi món) tự nhảy từ <code>246</code> lên <code>276</code>.
+          </li>
+        </ol>
+      </div>
+
+      <div class="notebook-box">
+        <div class="notebook-title">📋 Bài 10 – Cập nhật trạng thái mua sắm và Lưu tệp:</div>
+        <ol class="styled-list">
+          <li>Giả sử em vừa mua xong <em>Ba lô đi học</em> (hàng 11): Bấm ô <code>E11</code> (To Buy) sửa thành <code>0</code>; bấm ô <code>F11</code> (Bought) sửa thành <code>1</code>. Quan sát ô <code>E16</code> giảm xuống <code>2</code> và ô <code>F16</code> tăng lên <code>3</code>.</li>
+          <li><strong>Lưu tệp hoàn chỉnh:</strong> Chọn <code>File ➔ Save As</code> ➔ đặt tên tệp <code>Back to School Planner (Part 4) - HoTenHS</code> ➔ bấm <strong>Save</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHẦN 3: 20 CÂU HỎI TRẮC NGHIỆM ĐA DẠNG TƯƠNG TÁC -->
+  <div id="tab-quiz" class="section-panel">
+    <div class="quiz-header-bar">
+      <div>
+        <h2 style="color:var(--primary); font-size:1.35em;">🎯 LUYỆN TẬP TƯƠNG TÁC (20 CÂU HỎI)</h2>
+        <p style="font-size:0.9em; color:#475569;">Đáp án được tự động đảo ngẫu nhiên. Chọn hoặc hoàn thành từng câu để xem kết quả ngay!</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div class="score-badge" id="scoreBoard">Điểm: 0 / 20</div>
+        <button class="btn-tool" style="background:#d97706; border-color:#f59e0b;" onclick="initAllQuestions()">🔀 Làm lại & Đảo đáp án</button>
+      </div>
+    </div>
+
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<script>
+  /* ================= QUẢN LÝ GIAO DIỆN TIVI & TABS ================= */
+  let currentFontSize = 20;
+  let boardFontSize = 26;
+
+  function changeFontSize(delta) {
+    currentFontSize = Math.min(34, Math.max(16, currentFontSize + delta));
+    document.documentElement.style.setProperty('--base-size', currentFontSize + 'px');
+    setTimeout(redrawAllSVGs, 100);
+  }
+
+  function changeBoardFont(delta) {
+    boardFontSize = Math.min(42, Math.max(20, boardFontSize + delta));
+    document.getElementById('boardContent').style.fontSize = boardFontSize + 'px';
+  }
+
+  function toggleBoard(show) {
+    const overlay = document.getElementById('boardOverlay');
+    if (show) {
+      overlay.classList.add('open');
+      document.getElementById('boardContent').style.fontSize = boardFontSize + 'px';
+    } else {
+      overlay.classList.remove('open');
+    }
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    setTimeout(redrawAllSVGs, 100);
+  }
+
+  /* ================= TIỆN ÍCH XÁO TRỘN MẢNG ================= */
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  /* ================= DỮ LIỆU 20 CÂU HỎI ĐA DẠNG ================= */
+  const questionsData = [
+    // --- DẠNG 1: TRẮC NGHIỆM 4 ĐÁP ÁN CHỌN 1 (8 CÂU) ---
+    {
+      id: 1,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Trong phần mềm bảng tính, mọi công thức tính toán đều bắt buộc phải bắt đầu bằng ký tự nào?',
+      options: [
+        { text: 'Dấu bằng (=)', correct: true },
+        { text: 'Dấu cộng (+)', correct: false },
+        { text: 'Dấu hai chấm (:)', correct: false },
+        { text: 'Dấu thăng (#)', correct: false }
+      ],
+      explanation: 'Mọi công thức trong bảng tính phải bắt đầu bằng dấu bằng (=) để phần mềm nhận biết và thực hiện phép tính.'
+    },
+    {
+      id: 2,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Ký hiệu nào trên bàn phím được dùng để biểu diễn phép NHÂN và phép CHIA trong công thức bảng tính?',
+      options: [
+        { text: 'Dấu sao (*) cho phép nhân và dấu gạch chéo (/) cho phép chia.', correct: true },
+        { text: 'Chữ cái (x) cho phép nhân và dấu hai chấm (:) cho phép chia.', correct: false },
+        { text: 'Dấu mũ (^) cho phép nhân và dấu gạch ngang (-) cho phép chia.', correct: false },
+        { text: 'Dấu chấm (.) cho phép nhân và dấu phần trăm (%) cho phép chia.', correct: false }
+      ],
+      explanation: 'Trong bảng tính, phép nhân dùng ký hiệu * (Shift + 8) và phép chia dùng ký hiệu /.'
+    },
+    {
+      id: 3,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Tham chiếu ô (Cell Reference) trong công thức bảng tính có nghĩa là gì?',
+      options: [
+        { text: 'Sử dụng địa chỉ của ô (ví dụ: B5, C11) thay cho việc nhập các con số cố định.', correct: true },
+        { text: 'Tô màu nền vàng cho tất cả các ô chứa dữ liệu chữ.', correct: false },
+        { text: 'Khóa chặt trang tính không cho phép ai chỉnh sửa số liệu.', correct: false },
+        { text: 'Xóa toàn bộ nội dung của cột bên cạnh.', correct: false }
+      ],
+      explanation: 'Tham chiếu ô là đưa tọa độ/địa chỉ ô vào công thức để lấy giá trị tại ô đó tính toán.'
+    },
+    {
+      id: 4,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Tại hàng 11 của bảng mua sắm, ô B11 chứa Đơn giá (350) và ô C11 chứa Số lượng (1). Công thức đúng tại ô D11 để tính Thành tiền là gì?',
+      options: [
+        { text: '=B11*C11', correct: true },
+        { text: '=B11+C11', correct: false },
+        { text: 'B11*C11', correct: false },
+        { text: '=350x1', correct: false }
+      ],
+      explanation: 'Công thức chuẩn bắt đầu bằng dấu =, dùng địa chỉ ô B11, C11 và toán tử nhân *: =B11*C11.'
+    },
+    {
+      id: 5,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Trong bảng tổng kết chi tiêu, ô B5 chứa Ngân sách (Budget) và ô B6 chứa Tổng chi phí (Shopping List Total). Công thức tính Số tiền còn thừa (Remaining Cash) tại ô B7 là gì?',
+      options: [
+        { text: '=B5-B6', correct: true },
+        { text: '=B6-B5', correct: false },
+        { text: '=B5+B6', correct: false },
+        { text: '=B5/B6', correct: false }
+      ],
+      explanation: 'Tiền còn thừa bằng Ngân sách ban đầu (B5) trừ đi Tổng chi phí đã mua sắm (B6), tức là =B5-B6.'
+    },
+    {
+      id: 6,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Ô D16 đã tính được Tổng cộng thành tiền của 5 loại mặt hàng là 1230. Để đưa con số tổng này lên ô B6 (Shopping List Total) mà không phải gõ tay lại, ta nhập công thức nào vào ô B6?',
+      options: [
+        { text: '=D16', correct: true },
+        { text: '1230', correct: false },
+        { text: '=B6+D16', correct: false },
+        { text: '=D16*0', correct: false }
+      ],
+      explanation: 'Nhập =D16 tại ô B6 là thao tác tham chiếu trực tiếp giá trị từ ô D16 sang ô B6.'
+    },
+    {
+      id: 7,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Tại ô D16 đang chứa tổng tiền của cả 5 loại đồ dùng học tập. Để tính chi phí trung bình của mỗi loại mặt hàng tại ô B18, công thức nào sau đây là đúng?',
+      options: [
+        { text: '=D16/5', correct: true },
+        { text: '=D16*5', correct: false },
+        { text: '=D16-5', correct: false },
+        { text: '=5/D16', correct: false }
+      ],
+      explanation: 'Lấy tổng chi phí (D16) chia cho số lượng loại mặt hàng (5) bằng toán tử chia /: =D16/5.'
+    },
+    {
+      id: 8,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Ưu điểm lớn nhất của việc dùng địa chỉ ô trong công thức so với gõ trực tiếp con số cố định là gì?',
+      options: [
+        { text: 'Khi giá trị ở ô dữ liệu gốc thay đổi, kết quả của công thức sẽ tự động tính toán lại chính xác.', correct: true },
+        { text: 'Giúp tệp bảng tính có dung lượng nhỏ hơn 10 lần.', correct: false },
+        { text: 'Tự động đổi phông chữ sang màu xanh dương.', correct: false },
+        { text: 'Không cần nhấn phím Enter sau khi gõ xong công thức.', correct: false }
+      ],
+      explanation: 'Nhờ tham chiếu địa chỉ ô, bảng tính tự động cập nhật mọi kết quả liên quan mỗi khi số liệu gốc được chỉnh sửa.'
+    },
+
+    // --- DẠNG 2: KÉO THẢ TỪ / CỤM TỪ VÀO Ô TRỐNG (3 CÂU) ---
+    {
+      id: 9,
+      type: 'drag',
+      typeLabel: '🔹 Kéo thả từ/cụm từ vào ô trống (hoặc chạm thẻ từ rồi chạm ô trống)',
+      question: 'Hoàn thiện quy tắc và các toán tử số học cơ bản trong bảng tính:',
+      chips: [
+        { id: 'c1', text: '🟰 dấu bằng (=)', icon: '🟰' },
+        { id: 'c2', text: '✖️ dấu sao (*)', icon: '✖️' },
+        { id: 'c3', text: '➗ dấu gạch chéo (/)', icon: '➗' },
+        { id: 'c4', text: '❓ dấu chấm hỏi (?)', icon: '❓' }
+      ],
+      segments: [
+        'Mọi công thức trong bảng tính đều phải bắt đầu bằng ',
+        { slotId: 's1', answer: '🟰 dấu bằng (=)' },
+        '. Để thực hiện phép nhân hai địa chỉ ô, ta sử dụng ',
+        { slotId: 's2', answer: '✖️ dấu sao (*)' },
+        '. Để thực hiện phép chia, ta sử dụng ',
+        { slotId: 's3', answer: '➗ dấu gạch chéo (/)' },
+        '.'
+      ],
+      explanation: 'Công thức bắt đầu bằng dấu =; phép nhân dùng * và phép chia dùng /.'
+    },
+    {
+      id: 10,
+      type: 'drag',
+      typeLabel: '🔹 Kéo thả từ/cụm từ vào ô trống',
+      question: 'Hoàn thiện các công thức tính toán trong bảng kế hoạch "Back To School Planner (Part 4)":',
+      chips: [
+        { id: 'b1', text: '📐 =B11*C11', icon: '📐' },
+        { id: 'b2', text: '🔗 =D16', icon: '🔗' },
+        { id: 'b3', text: '💰 =B5-B6', icon: '💰' },
+        { id: 'b4', text: '🚫 =B5+B6', icon: '🚫' }
+      ],
+      segments: [
+        'Để tính Thành tiền của món Ba lô đi học tại ô D11, ta nhập ',
+        { slotId: 's1', answer: '📐 =B11*C11' },
+        '. Để đưa tổng cộng từ ô D16 lên ô B6 (Shopping List Total), ta nhập ',
+        { slotId: 's2', answer: '🔗 =D16' },
+        '. Để tính Số tiền còn thừa tại ô B7, ta nhập ',
+        { slotId: 's3', answer: '💰 =B5-B6' },
+        '.'
+      ],
+      explanation: 'Thành tiền =B11*C11; Tổng chi phí tham chiếu =D16; Tiền còn thừa =B5-B6.'
+    },
+    {
+      id: 11,
+      type: 'drag',
+      typeLabel: '🔹 Kéo thả từ/cụm từ vào ô trống',
+      question: 'Hoàn thiện quy ước đánh dấu trạng thái mua hàng ở hai cột "To Buy" và "Bought":',
+      chips: [
+        { id: 'w1', text: '1️⃣ số 1', icon: '1️⃣' },
+        { id: 'w2', text: '0️⃣ số 0', icon: '0️⃣' },
+        { id: 'w3', text: '➕ phép cộng (+)', icon: '➕' },
+        { id: 'w4', text: '➖ phép trừ (-)', icon: '➖' }
+      ],
+      segments: [
+        'Trong bảng theo dõi mua sắm, ta dùng ',
+        { slotId: 's1', answer: '1️⃣ số 1' },
+        ' để đánh dấu món hàng đã chọn và dùng ',
+        { slotId: 's2', answer: '0️⃣ số 0' },
+        ' để đánh dấu món hàng không chọn. Nhờ vậy, ở cuối cột ta chỉ cần sử dụng ',
+        { slotId: 's3', answer: '➕ phép cộng (+)' },
+        ' các ô phía trên để đếm tổng số món.'
+      ],
+      explanation: 'Mã hóa trạng thái bằng số 1 (Có) và số 0 (Không) giúp dùng phép cộng (+) dễ dàng đếm tổng số món hàng.'
+    },
+
+    // --- DẠNG 3: NỐI CỘT A VỚI CỘT B BẰNG ĐƯỜNG NỐI TRỰC QUAN (3 CÂU) ---
+    {
+      id: 12,
+      type: 'match',
+      typeLabel: '🔹 Nối cột A với cột B bằng đường nối trực quan (Chạm 1 mục bên trái rồi chạm 1 mục bên phải)',
+      question: 'Nối tên toán tử số học ở Cột A với ví dụ công thức tương ứng ở Cột B:',
+      leftItems: [
+        { id: 'L1', text: '1. Phép cộng (+)' },
+        { id: 'L2', text: '2. Phép trừ (-)' },
+        { id: 'L3', text: '3. Phép nhân (*)' },
+        { id: 'L4', text: '4. Phép chia (/)' }
+      ],
+      rightItems: [
+        { id: 'R1', text: '=D11+D12+D13+D14+D15', matchWith: 'L1' },
+        { id: 'R2', text: '=B5-B6', matchWith: 'L2' },
+        { id: 'R3', text: '=B11*C11', matchWith: 'L3' },
+        { id: 'R4', text: '=D16/5', matchWith: 'L4' }
+      ],
+      explanation: 'Mỗi toán tử (+, -, *, /) gắn với công thức tính tổng, tiền thừa, thành tiền và trung bình.'
+    },
+    {
+      id: 13,
+      type: 'match',
+      typeLabel: '🔹 Nối cột A với cột B bằng đường nối trực quan',
+      question: 'Nối địa chỉ ô trong bài "Back To School Planner (Part 4)" ở Cột A với ý nghĩa dữ liệu ở Cột B:',
+      leftItems: [
+        { id: 'L1', text: '1. Ô B5 (Budget)' },
+        { id: 'L2', text: '2. Ô B6 (Shopping List Total)' },
+        { id: 'L3', text: '3. Ô B7 (Remaining Cash)' },
+        { id: 'L4', text: '4. Ô E16 (Cuối cột To Buy)' }
+      ],
+      rightItems: [
+        { id: 'R1', text: 'Chứa số tiền ngân sách dự kiến ban đầu (1500).', matchWith: 'L1' },
+        { id: 'R2', text: 'Hiển thị tổng chi phí mua sắm tham chiếu từ ô D16.', matchWith: 'L2' },
+        { id: 'R3', text: 'Hiển thị số tiền còn thừa sau khi trừ tổng chi phí.', matchWith: 'L3' },
+        { id: 'R4', text: 'Hiển thị tổng số món hàng vẫn còn cần phải mua.', matchWith: 'L4' }
+      ],
+      explanation: 'B5 là ngân sách; B6 là tổng chi phí; B7 là tiền còn thừa; E16 là tổng số món cần mua.'
+    },
+    {
+      id: 14,
+      type: 'match',
+      typeLabel: '🔹 Nối cột A với cột B bằng đường nối trực quan',
+      question: 'Nối tình huống thao tác trên bảng tính ở Cột A với kết quả xảy ra ở Cột B:',
+      leftItems: [
+        { id: 'L1', text: '1. Gõ B11*C11 mà quên gõ dấu bằng (=) ở đầu' },
+        { id: 'L2', text: '2. Tăng số lượng ở ô C13 từ 10 lên 20' },
+        { id: 'L3', text: '3. Đổi ô E11 thành 0 và ô F11 thành 1' },
+        { id: 'L4', text: '4. Nhập số 1500 vào ô B5 thay vì gõ "$ 1.500"' }
+      ],
+      rightItems: [
+        { id: 'R1', text: 'Ô tính chỉ hiển thị chuỗi chữ "B11*C11", không ra kết quả.', matchWith: 'L1' },
+        { id: 'R2', text: 'Thành tiền D13, Tổng D16 và Tiền thừa B7 tự cập nhật.', matchWith: 'L2' },
+        { id: 'R3', text: 'Cập nhật trạng thái món hàng từ Cần mua sang Đã mua.', matchWith: 'L3' },
+        { id: 'R4', text: 'Đảm bảo dữ liệu là số thuần túy để công thức tính chính xác.', matchWith: 'L4' }
+      ],
+      explanation: 'Hiểu đúng bản chất dữ liệu số và tham chiếu giúp tránh các lỗi phổ biến khi lập bảng tính.'
+    },
+
+    // --- DẠNG 4: XỬ LÝ TÌNH HUỐNG (3 CÂU) ---
+    {
+      id: 15,
+      type: 'mcq',
+      typeLabel: '🔹 Xử lý tình huống thực tế',
+      question: 'Tình huống 1: Khi lập công thức tính Thành tiền tại ô D11, bạn Hùng gõ =350*1 thay vì gõ =B11*C11. Sau đó giáo viên yêu cầu tăng số lượng ở ô C11 từ 1 lên 3. Điều gì sẽ xảy ra ở ô D11 của bạn Hùng?',
+      options: [
+        { text: 'Ô D11 vẫn giữ nguyên số 350 mà không tự động cập nhật thành 1050 vì Hùng đã dùng số cố định thay vì tham chiếu ô.', correct: true },
+        { text: 'Ô D11 tự động cập nhật thành 1050 giống như các bạn dùng địa chỉ ô.', correct: false },
+        { text: 'Phần mềm bảng tính tự động xóa luôn hàng số 11.', correct: false },
+        { text: 'Ô D11 tự động đổi thành số 3.', correct: false }
+      ],
+      explanation: 'Vì dùng hằng số cố định (350*1) thay vì địa chỉ ô (B11*C11), công thức không liên kết với ô C11 nên không thể tự cập nhật.'
+    },
+    {
+      id: 16,
+      type: 'mcq',
+      typeLabel: '🔹 Xử lý tình huống thực tế',
+      question: 'Tình huống 2: Bạn Mai nhập công thức tính tổng cột Thành tiền tại ô D16 là D11+D12+D13+D14+D15 rồi nhấn Enter. Tuy nhiên ô D16 không hiện ra kết quả 1230 mà chỉ hiện nguyên dòng chữ "D11+D12+D13+D14+D15". Bạn Mai đã mắc lỗi gì?',
+      options: [
+        { text: 'Quên gõ dấu bằng (=) ở đầu công thức. Cần sửa lại thành =D11+D12+D13+D14+D15.', correct: true },
+        { text: 'Dùng sai dấu cộng (+), phải đổi thành dấu nhân (*).', correct: false },
+        { text: 'Viết chữ D in hoa thay vì chữ d viết thường.', correct: false },
+        { text: 'Quên lưu tệp tin trước khi nhập công thức.', correct: false }
+      ],
+      explanation: 'Thiếu dấu bằng (=) ở đầu khiến Excel coi nội dung nhập vào là chuỗi văn bản thông thường thay vì công thức.'
+    },
+    {
+      id: 17,
+      type: 'mcq',
+      typeLabel: '🔹 Xử lý tình huống thực tế',
+      question: 'Tình huống 3: Trong kế hoạch mua sắm, ngân sách ban đầu ở ô B5 là 1500. Khi bạn An thêm nhiều món đồ khiến Tổng chi phí ở ô B6 tăng lên 1650, ô B7 (Remaining Cash với công thức =B5-B6) hiển thị kết quả là -150. Con số -150 này có ý nghĩa thực tế gì?',
+      options: [
+        { text: 'Chi phí mua sắm đã vượt quá ngân sách dự kiến 150 (bị thiếu hụt 150), An cần giảm bớt số lượng hoặc chọn món đồ rẻ hơn.', correct: true },
+        { text: 'An vẫn còn dư 150 để mua thêm đồ dùng học tập.', correct: false },
+        { text: 'Công thức bị lỗi cú pháp nên máy tính hiện dấu trừ.', correct: false },
+        { text: 'Tổng số món hàng đã mua là 150 món.', correct: false }
+      ],
+      explanation: 'Kết quả âm (-150) khi lấy Ngân sách trừ Tổng chi báo hiệu kế hoạch chi tiêu đang bị bội chi (vượt ngân sách 150).'
+    },
+
+    // --- DẠNG 5: TRẮC NGHIỆM ĐÚNG – SAI (3 CÂU) ---
+    {
+      id: 18,
+      type: 'tf',
+      typeLabel: '🔹 Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng phát biểu)',
+      question: 'Đánh giá tính Đúng / Sai của các phát biểu sau về Tham chiếu ô và Công thức bảng tính:',
+      statements: [
+        { id: 'st1', text: 'a) Địa chỉ của một ô được tạo thành từ tên cột đứng trước và số hàng đứng sau (ví dụ: B5, D16).', answer: true },
+        { id: 'st2', text: 'b) Trong bảng tính, dấu chấm (.) được dùng để thực hiện phép nhân hai số.', answer: false },
+        { id: 'st3', text: 'c) Khi thay đổi giá trị ở ô gốc, kết quả của các công thức tham chiếu đến ô đó sẽ tự động cập nhật.', answer: true },
+        { id: 'st4', text: 'd) Ta có thể dùng công thức =D16 tại ô B6 để lấy trực tiếp kết quả từ ô D16 sang ô B6.', answer: true }
+      ],
+      explanation: 'a, c, d) Đều đúng; b) Sai (phép nhân trong bảng tính phải dùng dấu sao *).'
+    },
+    {
+      id: 19,
+      type: 'tf',
+      typeLabel: '🔹 Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng phát biểu)',
+      question: 'Đánh giá tính Đúng / Sai về các công thức trong bài thực hành "Back To School Planner (Part 4)":',
+      statements: [
+        { id: 'st1', text: 'a) Công thức tính Thành tiền của một món hàng là = Đơn giá * Số lượng.', answer: true },
+        { id: 'st2', text: 'b) Để tính Số tiền còn thừa (Remaining Cash), ta lấy Tổng chi phí trừ đi Ngân sách (=B6-B5).', answer: false },
+        { id: 'st3', text: 'c) Khi nhập số tiền ngân sách 1500 vào ô B5, ta nên gõ số thuần túy là 1500 thay vì gõ kèm chữ cái.', answer: true },
+        { id: 'st4', text: 'd) Công thức =D16/5 dùng để tính chi phí trung bình của 5 loại mặt hàng.', answer: true }
+      ],
+      explanation: 'a, c, d) Đều đúng; b) Sai (tiền còn thừa phải lấy Ngân sách trừ Tổng chi phí: =B5-B6).'
+    },
+    {
+      id: 20,
+      type: 'tf',
+      typeLabel: '🔹 Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng phát biểu)',
+      question: 'Đánh giá tính Đúng / Sai về cách quản lý danh sách mua sắm "To Buy" và "Bought":',
+      statements: [
+        { id: 'st1', text: 'a) Cột "To Buy" dùng để theo dõi các món hàng cần mua, còn cột "Bought" theo dõi các món hàng đã mua.', answer: true },
+        { id: 'st2', text: 'b) Khi đã mua xong một món hàng ở hàng 11, ta đổi giá trị ở cột To Buy (E11) thành 0 và cột Bought (F11) thành 1.', answer: true },
+        { id: 'st3', text: 'c) Nếu đổi trạng thái một món từ Cần mua sang Đã mua, tổng số món ở cuối cột To Buy sẽ tự động tăng lên.', answer: false },
+        { id: 'st4', text: 'd) Sau khi hoàn thành bài thực hành, cần lưu tệp tin (File ➔ Save As) đúng tên quy định trước khi đóng phần mềm.', answer: true }
+      ],
+      explanation: 'a, b, d) Đều đúng; c) Sai (tổng số món ở cột To Buy sẽ tự động giảm xuống, còn cột Bought tăng lên).'
+    }
+  ];
+
+  /* ================= TRẠNG THÁI CHẤM ĐIỂM & TƯƠNG TÁC ================= */
+  let scores = {};
+  let activeDragChip = null;
+  let activeMatchLeft = null;
+  let matchConnections = {};
+
+  function updateScoreBoard() {
+    const total = Object.values(scores).reduce((sum, v) => sum + (v ? 1 : 0), 0);
+    document.getElementById('scoreBoard').textContent = `Điểm: ${total} / ${questionsData.length}`;
+  }
+
+  function initAllQuestions() {
+    scores = {};
+    activeDragChip = null;
+    activeMatchLeft = null;
+    matchConnections = {};
+    updateScoreBoard();
+
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+
+    questionsData.forEach((q, idx) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.id = `q-card-${q.id}`;
+
+      let html = `
+        <div class="q-type-tag">${q.typeLabel}</div>
+        <div class="q-title">Câu ${idx + 1}: ${q.question}</div>
+      `;
+
+      if (q.type === 'mcq') {
+        const shuffledOpts = shuffleArray(q.options);
+        const letters = ['A', 'B', 'C', 'D'];
+        html += `<div class="options-grid" id="opts-${q.id}">`;
+        shuffledOpts.forEach((opt, i) => {
+          html += `
+            <button class="opt-btn" data-correct="${opt.correct}" onclick="handleMCQ(${q.id}, this)">
+              <span class="opt-letter">${letters[i]}</span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } 
+      else if (q.type === 'drag') {
+        const shuffledChips = shuffleArray(q.chips);
+        html += `<div class="drag-bank" id="bank-${q.id}">`;
+        shuffledChips.forEach(chip => {
+          html += `
+            <div class="drag-chip" draggable="true" data-qid="${q.id}" data-text="${chip.text}"
+                 ondragstart="onDragStart(event)" onclick="onChipClick(this)">
+              ${chip.text}
+            </div>
+          `;
+        });
+        html += `</div><div class="drop-sentence" id="sentence-${q.id}">`;
+        q.segments.forEach(seg => {
+          if (typeof seg === 'string') {
+            html += `<span>${seg}</span>`;
+          } else {
+            html += `<span class="drop-zone" data-qid="${q.id}" data-answer="${seg.answer}"
+                          ondragover="onDragOver(event)" ondragleave="onDragLeave(event)"
+                          ondrop="onDrop(event)" onclick="onZoneClick(this)">[ Thả vào đây ]</span>`;
+          }
+        });
+        html += `</div>
+          <div>
+            <button class="btn-check" onclick="checkDragQuestion(${q.id})">✅ Kiểm tra kết quả</button>
+            <button class="btn-reset-sm" onclick="resetDragQuestion(${q.id})">🔄 Đặt lại câu này</button>
+          </div>
+        `;
+      } 
+      else if (q.type === 'match') {
+        matchConnections[q.id] = {};
+        const shuffledLeft = shuffleArray(q.leftItems);
+        const shuffledRight = shuffleArray(q.rightItems);
+
+        html += `
+          <div class="match-container" id="match-box-${q.id}">
+            <svg class="match-svg" id="svg-${q.id}"></svg>
+            <div class="match-col">
+              ${shuffledLeft.map(item => `
+                <div class="match-item" id="node-${q.id}-${item.id}" data-qid="${q.id}" data-side="left" data-id="${item.id}" onclick="onMatchClick(this)">
+                  <span>${item.text}</span>
+                  <span class="dot-anchor"></span>
+                </div>
+              `).join('')}
+            </div>
+            <div></div>
+            <div class="match-col">
+              ${shuffledRight.map(item => `
+                <div class="match-item" id="node-${q.id}-${item.id}" data-qid="${q.id}" data-side="right" data-id="${item.id}" data-matchwith="${item.matchWith}" onclick="onMatchClick(this)">
+                  <span class="dot-anchor"></span>
+                  <span>${item.text}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div>
+            <button class="btn-check" onclick="checkMatchQuestion(${q.id})">✅ Kiểm tra đường nối</button>
+            <button class="btn-reset-sm" onclick="resetMatchQuestion(${q.id})">🔄 Xóa đường nối</button>
+          </div>
+        `;
+      } 
+      else if (q.type === 'tf') {
+        const shuffledStmts = shuffleArray(q.statements);
+        html += `<div id="tf-list-${q.id}">`;
+        shuffledStmts.forEach((st, sIdx) => {
+          html += `
+            <div class="tf-row" data-answer="${st.answer}" id="tf-row-${q.id}-${sIdx}">
+              <div class="tf-text">${st.text}</div>
+              <div class="tf-btns">
+                <button class="tf-choice" data-val="true" onclick="selectTF(this)">✔️ Đúng</button>
+                <button class="tf-choice" data-val="false" onclick="selectTF(this)">❌ Sai</button>
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>
+          <div>
+            <button class="btn-check" onclick="checkTFQuestion(${q.id})">✅ Kiểm tra Đúng/Sai</button>
+          </div>
+        `;
+      }
+
+      html += `<div class="feedback-box" id="fb-${q.id}"></div>`;
+      card.innerHTML = html;
+      container.appendChild(card);
+    });
+  }
+
+  /* ================= XỬ LÝ DẠNG 1 & 4: CHỌN 1 ĐÁP ÁN ================= */
+  function handleMCQ(qId, btn) {
+    const optsContainer = document.getElementById(`opts-${qId}`);
+    const buttons = optsContainer.querySelectorAll('.opt-btn');
+    const isCorrect = btn.dataset.correct === 'true';
+    const qObj = questionsData.find(x => x.id === qId);
+
+    buttons.forEach(b => {
+      b.disabled = true;
+      if (b.dataset.correct === 'true') {
+        b.classList.add('correct');
+      }
+    });
+
+    if (!isCorrect) {
+      btn.classList.add('wrong');
+    }
+
+    scores[qId] = isCorrect;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${isCorrect ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${isCorrect ? '🎉 Chính xác! ' : '❌ Chưa chính xác! '} ${qObj.explanation}`;
+  }
+
+  /* ================= XỬ LÝ DẠNG 2: KÉO THẢ & CHẠM-CHỌN ================= */
+  function onDragStart(e) {
+    e.dataTransfer.setData('text/plain', e.target.dataset.text);
+    e.dataTransfer.setData('qid', e.target.dataset.qid);
+  }
+
+  function onDragOver(e) {
+    e.preventDefault();
+    e.currentTarget.classList.add('drag-over');
+  }
+
+  function onDragLeave(e) {
+    e.currentTarget.classList.remove('drag-over');
+  }
+
+  function onDrop(e) {
+    e.preventDefault();
+    const zone = e.currentTarget;
+    zone.classList.remove('drag-over');
+    const text = e.dataTransfer.getData('text/plain');
+    const srcQid = e.dataTransfer.getData('qid');
+    if (srcQid !== zone.dataset.qid) return;
+    fillDropZone(zone, text);
+  }
+
+  function onChipClick(chip) {
+    document.querySelectorAll('.drag-chip').forEach(c => c.classList.remove('selected-chip'));
+    if (activeDragChip === chip) {
+      activeDragChip = null;
+    } else {
+      activeDragChip = chip;
+      chip.classList.add('selected-chip');
+    }
+  }
+
+  function onZoneClick(zone) {
+    if (activeDragChip && activeDragChip.dataset.qid === zone.dataset.qid) {
+      fillDropZone(zone, activeDragChip.dataset.text);
+      activeDragChip.classList.remove('selected-chip');
+      activeDragChip = null;
+    } else if (zone.dataset.filled === 'true') {
+      zone.textContent = '[ Thả vào đây ]';
+      zone.dataset.filled = 'false';
+      zone.classList.remove('filled', 'correct-slot', 'wrong-slot');
+    }
+  }
+
+  function fillDropZone(zone, text) {
+    zone.textContent = text;
+    zone.dataset.filled = 'true';
+    zone.classList.add('filled');
+    zone.classList.remove('correct-slot', 'wrong-slot');
+  }
+
+  function resetDragQuestion(qId) {
+    const sentence = document.getElementById(`sentence-${qId}`);
+    sentence.querySelectorAll('.drop-zone').forEach(z => {
+      z.textContent = '[ Thả vào đây ]';
+      z.dataset.filled = 'false';
+      z.classList.remove('filled', 'correct-slot', 'wrong-slot');
+    });
+    document.getElementById(`fb-${qId}`).className = 'feedback-box';
+    scores[qId] = false;
+    updateScoreBoard();
+  }
+
+  function checkDragQuestion(qId) {
+    const sentence = document.getElementById(`sentence-${qId}`);
+    const zones = sentence.querySelectorAll('.drop-zone');
+    const qObj = questionsData.find(x => x.id === qId);
+    let allRight = true;
+
+    zones.forEach(z => {
+      const val = z.textContent.trim();
+      const ans = z.dataset.answer.trim();
+      z.classList.remove('correct-slot', 'wrong-slot');
+      if (val === ans) {
+        z.classList.add('correct-slot');
+      } else {
+        z.classList.add('wrong-slot');
+        allRight = false;
+      }
+    });
+
+    scores[qId] = allRight;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${allRight ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${allRight ? '🎉 Tuyệt vời! Em đã điền đúng tất cả các ô trống.' : '❌ Có ô trống chưa chính xác (màu đỏ). Hãy sửa lại nhé!'}<br>💡 Giải thích: ${qObj.explanation}`;
+  }
+
+  /* ================= XỬ LÝ DẠNG 3: NỐI CỘT TRỰC QUAN SVG ================= */
+  function onMatchClick(node) {
+    const qId = parseInt(node.dataset.qid);
+    const side = node.dataset.side;
+    const id = node.dataset.id;
+
+    if (side === 'left') {
+      document.querySelectorAll(`#match-box-${qId} .match-item`).forEach(el => el.classList.remove('active-node'));
+      node.classList.add('active-node');
+      activeMatchLeft = { qId, id };
+    } else if (side === 'right' && activeMatchLeft && activeMatchLeft.qId === qId) {
+      for (const lKey in matchConnections[qId]) {
+        if (matchConnections[qId][lKey] === id) {
+          delete matchConnections[qId][lKey];
+        }
+      }
+      matchConnections[qId][activeMatchLeft.id] = id;
+      document.querySelectorAll(`#match-box-${qId} .match-item`).forEach(el => el.classList.remove('active-node', 'correct-node', 'wrong-node'));
+      activeMatchLeft = null;
+      drawSVGForQuestion(qId, false);
+    }
+  }
+
+  function drawSVGForQuestion(qId, showValidation) {
+    const box = document.getElementById(`match-box-${qId}`);
+    if (!box) return;
+    const svg = document.getElementById(`svg-${qId}`);
+    const boxRect = box.getBoundingClientRect();
+    svg.innerHTML = '';
+
+    box.querySelectorAll('.match-item').forEach(el => el.classList.remove('matched-node', 'correct-node', 'wrong-node'));
+
+    const conns = matchConnections[qId] || {};
+    for (const [lId, rId] of Object.entries(conns)) {
+      const lEl = document.getElementById(`node-${qId}-${lId}`);
+      const rEl = document.getElementById(`node-${qId}-${rId}`);
+      if (!lEl || !rEl) continue;
+
+      const lDot = lEl.querySelector('.dot-anchor').getBoundingClientRect();
+      const rDot = rEl.querySelector('.dot-anchor').getBoundingClientRect();
+
+      const x1 = lDot.left + lDot.width / 2 - boxRect.left;
+      const y1 = lDot.top + lDot.height / 2 - boxRect.top;
+      const x2 = rDot.left + rDot.width / 2 - boxRect.left;
+      const y2 = rDot.top + rDot.height / 2 - boxRect.top;
+
+      let strokeColor = '#2563eb';
+      if (showValidation) {
+        const isPairRight = rEl.dataset.matchwith === lId;
+        strokeColor = isPairRight ? '#15803d' : '#b91c1c';
+        lEl.classList.add(isPairRight ? 'correct-node' : 'wrong-node');
+        rEl.classList.add(isPairRight ? 'correct-node' : 'wrong-node');
+      } else {
+        lEl.classList.add('matched-node');
+        rEl.classList.add('matched-node');
+      }
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const cx1 = x1 + (x2 - x1) * 0.4;
+      const cx2 = x2 - (x2 - x1) * 0.4;
+      path.setAttribute('d', `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}`);
+      path.setAttribute('stroke', strokeColor);
+      path.setAttribute('stroke-width', '5');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(path);
+    }
+  }
+
+  function redrawAllSVGs() {
+    questionsData.filter(q => q.type === 'match').forEach(q => drawSVGForQuestion(q.id, false));
+  }
+
+  window.addEventListener('resize', redrawAllSVGs);
+
+  function resetMatchQuestion(qId) {
+    matchConnections[qId] = {};
+    activeMatchLeft = null;
+    drawSVGForQuestion(qId, false);
+    document.getElementById(`fb-${qId}`).className = 'feedback-box';
+    scores[qId] = false;
+    updateScoreBoard();
+  }
+
+  function checkMatchQuestion(qId) {
+    const qObj = questionsData.find(x => x.id === qId);
+    const conns = matchConnections[qId] || {};
+    const totalNeeded = qObj.leftItems.length;
+    let rightCount = 0;
+
+    for (const [lId, rId] of Object.entries(conns)) {
+      const rEl = document.getElementById(`node-${qId}-${rId}`);
+      if (rEl && rEl.dataset.matchwith === lId) {
+        rightCount++;
+      }
+    }
+
+    drawSVGForQuestion(qId, true);
+    const allRight = (rightCount === totalNeeded);
+    scores[qId] = allRight;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${allRight ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${allRight ? '🎉 Xuất sắc! Tất cả các đường nối đều chính xác.' : `❌ Em đã nối đúng ${rightCount}/${totalNeeded} cặp. Các đường màu đỏ chưa đúng, hãy thử nối lại nhé!`}<br>💡 Giải thích: ${qObj.explanation}`;
+  }
+
+  /* ================= XỬ LÝ DẠNG 5: ĐÚNG – SAI ================= */
+  function selectTF(btn) {
+    const row = btn.closest('.tf-row');
+    row.querySelectorAll('.tf-choice').forEach(b => b.classList.remove('selected', 'tf-correct', 'tf-wrong'));
+    btn.classList.add('selected');
+  }
+
+  function checkTFQuestion(qId) {
+    const list = document.getElementById(`tf-list-${qId}`);
+    const rows = list.querySelectorAll('.tf-row');
+    const qObj = questionsData.find(x => x.id === qId);
+    let rightCount = 0;
+
+    rows.forEach(row => {
+      const ans = row.dataset.answer;
+      const selected = row.querySelector('.tf-choice.selected');
+      row.querySelectorAll('.tf-choice').forEach(b => b.classList.remove('tf-correct', 'tf-wrong'));
+
+      if (selected) {
+        if (selected.dataset.val === ans) {
+          selected.classList.add('tf-correct');
+          rightCount++;
+        } else {
+          selected.classList.add('tf-wrong');
+        }
+      }
+    });
+
+    const allRight = (rightCount === rows.length);
+    scores[qId] = allRight;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${allRight ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${allRight ? '🎉 Chính xác 100% cả 4 ý!' : `❌ Em trả lời đúng ${rightCount}/${rows.length} ý.`}<br>💡 Giải thích: ${qObj.explanation}`;
+  }
+
+  window.addEventListener('DOMContentLoaded', initAllQuestions);
+</script>
+
+</body>
+</html>

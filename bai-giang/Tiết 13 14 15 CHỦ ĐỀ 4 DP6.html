@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDĐP Lớp 6 - Chủ đề 4: Phong tục tập quán ở TP. Hồ Chí Minh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --base-font-size: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+    body {
+      font-size: var(--base-font-size);
+      background-color: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.25s ease;
+    }
+
+    /* Chế độ Bảng Xanh Phấn Trắng */
+    .board-chalk {
+      background-color: #143628;
+      color: #f8fafc;
+      border: 12px solid #78350f;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45), 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .board-chalk .copy-box {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-left: 8px solid #fde047;
+      color: #ffffff;
+    }
+
+    .board-chalk .chalk-yellow {
+      color: #fde047;
+    }
+
+    .board-chalk .chalk-cyan {
+      color: #67e8f9;
+    }
+
+    .board-chalk .chalk-pink {
+      color: #f9a8d4;
+    }
+
+    .board-chalk .example-box {
+      background-color: #fffbeb;
+      color: #1e293b;
+      border: 3px solid #f59e0b;
+    }
+
+    .board-chalk .compare-card {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(253, 224, 71, 0.4);
+    }
+
+    /* Chế độ Bảng Trắng Chữ Đậm */
+    .board-white {
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 10px solid #cbd5e1;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .board-white .copy-box {
+      background-color: #eff6ff;
+      border-left: 8px solid #1d4ed8;
+      color: #0f172a;
+    }
+
+    .board-white .chalk-yellow {
+      color: #b45309;
+    }
+
+    .board-white .chalk-cyan {
+      color: #0369a1;
+    }
+
+    .board-white .chalk-pink {
+      color: #be185d;
+    }
+
+    .board-white .example-box {
+      background-color: #fefce8;
+      color: #1e293b;
+      border: 3px solid #eab308;
+    }
+
+    .board-white .compare-card {
+      background-color: #f8fafc;
+      border: 2px solid #cbd5e1;
+    }
+
+    /* Chế độ BẢNG CHÉP BÀI TO (Toàn màn hình TV) */
+    body.fullscreen-board {
+      overflow: hidden;
+    }
+
+    body.fullscreen-board #top-navbar {
+      display: none;
+    }
+
+    body.fullscreen-board #fullscreen-toolbar {
+      display: flex;
+    }
+
+    body.fullscreen-board #main-container {
+      max-width: 100%;
+      padding: 76px 16px 20px 16px;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    body.fullscreen-board #board-wrapper {
+      min-height: calc(100vh - 96px);
+      border-radius: 16px;
+    }
+
+    /* Tùy chỉnh thanh cuộn cho TV */
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #64748b;
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Nút bấm lớn thân thiện TV */
+    .tv-btn {
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .tv-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Hiệu ứng thẻ kéo thả & chọn từ */
+    .word-chip {
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .word-chip:hover:not(.used) {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .word-chip.used {
+      opacity: 0.35;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+    .word-chip.selected-chip {
+      ring: 4px;
+      background-color: #1d4ed8 !important;
+      color: #ffffff !important;
+      border-color: #1e3a8a !important;
+      transform: scale(1.05);
+    }
+
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 170px;
+      min-height: 44px;
+      padding: 2px 14px;
+      margin: 2px 6px;
+      border-bottom: 4px dashed #2563eb;
+      background-color: #eff6ff;
+      color: #1e40af;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.2s ease;
+    }
+    .blank-slot:hover {
+      background-color: #dbeafe;
+    }
+    .blank-slot.filled {
+      border-bottom-style: solid;
+      background-color: #dbeafe;
+    }
+    .blank-slot.correct {
+      background-color: #dcfce7;
+      border-color: #16a34a;
+      color: #15803d;
+    }
+    .blank-slot.wrong {
+      background-color: #fee2e2;
+      border-color: #dc2626;
+      color: #b91c1c;
+    }
+
+    /* Nối cột */
+    .match-item {
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      z-index: 10;
+    }
+    .match-item.active-left {
+      border-color: #2563eb !important;
+      background-color: #dbeafe !important;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
+    }
+    .match-item.paired {
+      border-color: #0284c7;
+      background-color: #f0f9ff;
+    }
+    .match-item.correct-pair {
+      border-color: #16a34a !important;
+      background-color: #dcfce7 !important;
+    }
+    .match-item.wrong-pair {
+      border-color: #dc2626 !important;
+      background-color: #fee2e2 !important;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH CÔNG CỤ NỔI KHI BẬT CHẾ ĐỘ BẢNG CHÉP BÀI TO -->
+  <div id="fullscreen-toolbar" class="hidden fixed top-0 left-0 right-0 z-50 bg-slate-900 text-white px-5 py-2.5 shadow-xl items-center justify-between border-b-2 border-amber-400">
+    <div class="flex items-center gap-3">
+      <span class="bg-amber-400 text-slate-900 font-extrabold px-3 py-1 rounded-lg text-base">CHẾ ĐỘ BẢNG CHÉP BÀI TO</span>
+      <span class="font-bold text-amber-200 hidden md:inline text-base">Chủ đề 4: Phong tục tập quán ở TP. Hồ Chí Minh</span>
+    </div>
+    <div class="flex items-center gap-2.5 flex-wrap">
+      <button onclick="toggleBoardTheme()" class="tv-btn bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-3.5 py-1.5 rounded-lg text-base border border-emerald-400">
+        🎨 Đổi màu bảng
+      </button>
+      <button onclick="toggleExamplesVisibility()" class="tv-btn bg-indigo-700 hover:bg-indigo-600 text-white font-bold px-3.5 py-1.5 rounded-lg text-base border border-indigo-400">
+        👁️ Ẩn/Hiện ví dụ
+      </button>
+      <div class="flex items-center bg-slate-800 rounded-lg border border-slate-600 overflow-hidden">
+        <button onclick="changeFontSize(-2)" class="tv-btn px-3.5 py-1.5 hover:bg-slate-700 font-extrabold text-base" title="Giảm cỡ chữ">A-</button>
+        <span id="fs-font-label" class="px-2.5 text-sm font-bold text-amber-300">22px</span>
+        <button onclick="changeFontSize(2)" class="tv-btn px-3.5 py-1.5 hover:bg-slate-700 font-extrabold text-base" title="Tăng cỡ chữ">A+</button>
+      </div>
+      <button onclick="toggleFullscreenBoard()" class="tv-btn bg-rose-600 hover:bg-rose-500 text-white font-extrabold px-4 py-1.5 rounded-lg text-base shadow">
+        ✖ Thoát bảng to
+      </button>
+    </div>
+  </div>
+
+  <!-- THANH ĐIỀU HƯỚNG TRÊN CÙNG & ĐIỀU KHIỂN TV -->
+  <header id="top-navbar" class="sticky top-0 z-40 bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-xl border-b-4 border-amber-400">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+      <!-- Hàng 1: Thông tin bài học + Điều khiển TV -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-700/80">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="bg-amber-400 text-slate-950 font-extrabold px-3.5 py-1 rounded-xl text-base tracking-wide shadow">
+            GDĐP LỚP 6
+          </span>
+          <span class="bg-emerald-600/90 text-white font-bold px-3 py-1 rounded-xl text-base">
+            Chủ đề 4 (Tiết 13–15)
+          </span>
+          <h1 class="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+            PHONG TỤC TẬP QUÁN Ở TP. HỒ CHÍ MINH
+          </h1>
+        </div>
+
+        <!-- Bộ điều khiển TV -->
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <!-- Nút âm thanh -->
+          <button id="sound-toggle-btn" onclick="toggleSound()" class="tv-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 font-bold px-3 py-2 rounded-xl text-base" title="Bật/Tắt âm thanh">
+            🔊 Âm thanh: Bật
+          </button>
+
+          <!-- Chỉnh cỡ chữ -->
+          <div class="flex items-center bg-slate-800 rounded-xl border-2 border-slate-600 overflow-hidden shadow">
+            <button onclick="changeFontSize(-2)" class="tv-btn px-3.5 py-1.5 hover:bg-slate-700 font-extrabold text-lg text-cyan-300" title="Thu nhỏ chữ">
+              A-
+            </button>
+            <span id="font-size-display" class="px-3 py-1.5 font-extrabold text-base text-white bg-slate-900/60">
+              22px
+            </span>
+            <button onclick="changeFontSize(2)" class="tv-btn px-3.5 py-1.5 hover:bg-slate-700 font-extrabold text-lg text-amber-300" title="Phóng to chữ">
+              A+
+            </button>
+          </div>
+
+          <!-- Nút BẢNG CHÉP BÀI TO -->
+          <button onclick="toggleFullscreenBoard()" class="tv-btn bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-base shadow-lg flex items-center gap-2">
+            <span>🖥️</span>
+            <span>BẢNG CHÉP BÀI TO</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hàng 2: 3 Tab điều hướng chính -->
+      <nav class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-3">
+        <button id="tab-btn-1" onclick="switchTab(1)" class="tv-btn py-3 px-4 rounded-xl font-extrabold text-lg flex items-center justify-center gap-2.5 bg-amber-400 text-slate-950 shadow-lg ring-2 ring-amber-200">
+          <span>✍️</span>
+          <span>1. LÝ THUYẾT & CHÉP BÀI</span>
+        </button>
+        <button id="tab-btn-2" onclick="switchTab(2)" class="tv-btn py-3 px-4 rounded-xl font-extrabold text-lg flex items-center justify-center gap-2.5 bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-600">
+          <span>🏮</span>
+          <span>2. THỰC HÀNH TRÊN LỚP</span>
+        </button>
+        <button id="tab-btn-3" onclick="switchTab(3)" class="tv-btn py-3 px-4 rounded-xl font-extrabold text-lg flex items-center justify-center gap-2.5 bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-600">
+          <span>🎯</span>
+          <span>3. LUYỆN TẬP 20 CÂU HỎI</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main id="main-container" class="max-w-7xl mx-auto px-4 py-6">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: LÝ THUYẾT & CHÉP BÀI                               -->
+    <!-- ========================================================= -->
+    <section id="tab-1" class="block">
+      <!-- Thanh công cụ bảng viết -->
+      <div class="bg-white rounded-2xl p-4 mb-5 shadow-md border-2 border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="font-extrabold text-slate-700">Chế độ bảng trình chiếu:</span>
+          <button id="btn-chalk-theme" onclick="setBoardTheme('chalk')" class="tv-btn px-4 py-2 rounded-xl font-bold text-base bg-emerald-900 text-yellow-300 border-2 border-amber-700 shadow">
+            🟩 Bảng Xanh Phấn Trắng
+          </button>
+          <button id="btn-white-theme" onclick="setBoardTheme('white')" class="tv-btn px-4 py-2 rounded-xl font-bold text-base bg-slate-100 text-slate-800 border-2 border-slate-300 hover:bg-slate-200">
+            ⬜ Bảng Trắng Chữ Đậm
+          </button>
+        </div>
+
+        <button id="btn-toggle-examples" onclick="toggleExamplesVisibility()" class="tv-btn px-4 py-2 rounded-xl font-bold text-base bg-indigo-600 hover:bg-indigo-700 text-white shadow flex items-center gap-2">
+          <span>👁️</span>
+          <span id="toggle-examples-text">Chỉ hiện phần Ghi Bài (Ẩn ví dụ)</span>
+        </button>
+      </div>
+
+      <!-- KHUNG BẢNG VIẾT CHÍNH -->
+      <div id="board-wrapper" class="board-chalk rounded-3xl p-6 md:p-10 transition-all duration-300">
+        <!-- Tiêu đề trên bảng -->
+        <div class="text-center border-b-2 border-dashed border-amber-300/50 pb-5 mb-8">
+          <p class="uppercase tracking-widest font-bold chalk-cyan text-base mb-1">Giáo dục địa phương Thành phố Hồ Chí Minh – Lớp 6</p>
+          <h2 class="text-2xl md:text-4xl font-extrabold chalk-yellow uppercase">
+            CHỦ ĐỀ 4: PHONG TỤC TẬP QUÁN Ở THÀNH PHỐ HỒ CHÍ MINH
+          </h2>
+        </div>
+
+        <!-- MỤC I -->
+        <div class="mb-10">
+          <h3 class="text-xl md:text-3xl font-extrabold chalk-yellow mb-4 flex items-center gap-3">
+            <span class="bg-amber-400 text-slate-950 px-3 py-0.5 rounded-lg">I</span>
+            <span>NHẬN DIỆN VỀ PHONG TỤC TẬP QUÁN Ở VIỆT NAM</span>
+          </h3>
+
+          <!-- 1. Khái niệm -->
+          <div class="mb-6">
+            <h4 class="text-lg md:text-2xl font-bold chalk-cyan mb-3">1. Khái niệm về phong tục tập quán</h4>
+
+            <!-- Bảng so sánh dẫn dắt trực quan -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 example-section">
+              <div class="compare-card rounded-2xl p-4">
+                <div class="font-extrabold chalk-yellow mb-1">✨ Điểm giống nhau:</div>
+                <p>Đều là những thói quen tốt đẹp hình thành lâu đời, được cộng đồng thừa nhận, gìn giữ và tự giác làm theo.</p>
+              </div>
+              <div class="compare-card rounded-2xl p-4">
+                <div class="font-extrabold chalk-pink mb-1">🔍 Điểm khác biệt trọng tâm:</div>
+                <p><strong>Phong tục</strong> thiên về nếp sống, lễ nghi văn hóa – tinh thần; <strong>Tập quán</strong> gắn chặt với nếp sinh hoạt, lao động sản xuất hằng ngày.</p>
+              </div>
+            </div>
+
+            <!-- Khung ghi bài -->
+            <div class="copy-box rounded-2xl p-5 md:p-6 mb-4">
+              <div class="inline-block bg-amber-400 text-slate-950 font-extrabold px-3 py-1 rounded-lg text-sm uppercase tracking-wider mb-3">
+                ✍️ Nội dung ghi bài vào vở
+              </div>
+              <ul class="space-y-3 list-disc pl-6 font-medium">
+                <li>
+                  <strong class="chalk-yellow">Phong tục:</strong> Là thói quen đã ăn sâu vào đời sống xã hội, được mọi người công nhận và làm theo.
+                </li>
+                <li>
+                  <strong class="chalk-yellow">Tập quán:</strong> Là thói quen đã thành nếp trong đời sống xã hội, trong sản xuất và trong đời sống hằng ngày, được mọi người công nhận và làm theo.
+                </li>
+              </ul>
+            </div>
+
+            <!-- Ví dụ thực tế -->
+            <div class="example-section example-box rounded-2xl p-5 shadow-md">
+              <div class="flex items-center gap-2 font-extrabold text-amber-800 mb-2">
+                <span>💡 VÍ DỤ THỰC TẾ GẦN GŨI:</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white p-4 rounded-xl border border-amber-200">
+                  <p class="font-bold text-emerald-800 mb-1">🏮 Ví dụ về Phong tục:</p>
+                  <p>Dịp Tết Nguyên đán, gia đình ở TP.HCM dọn dẹp bàn thờ, bày mâm ngũ quả <em>"Cầu – Dừa – Đủ – Xoài – Sung"</em>, con cháu chúc Tết và nhận bao lì xì đỏ từ ông bà, cha mẹ.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-amber-200">
+                  <p class="font-bold text-blue-800 mb-1">🌾 Ví dụ về Tập quán:</p>
+                  <p>Người dân vùng ngoại thành Củ Chi, Bình Chánh quen xem con nước thủy triều lên xuống để gieo sạ lúa, trồng rau; hay thói quen mời nước, chào hỏi khi khách đến chơi nhà.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Các nhóm phong tục tập quán chủ yếu -->
+          <div>
+            <h4 class="text-lg md:text-2xl font-bold chalk-cyan mb-3">2. Các nhóm phong tục tập quán chủ yếu ở Việt Nam</h4>
+
+            <div class="copy-box rounded-2xl p-5 md:p-6 mb-4">
+              <div class="inline-block bg-amber-400 text-slate-950 font-extrabold px-3 py-1 rounded-lg text-sm uppercase tracking-wider mb-3">
+                ✍️ Nội dung ghi bài vào vở
+              </div>
+              <p class="mb-2 font-semibold">Phong tục tập quán ở Việt Nam rất đa dạng và phong phú, chia thành 5 nhóm chủ yếu:</p>
+              <ul class="space-y-2.5 list-disc pl-6 font-medium">
+                <li><strong class="chalk-yellow">Các phong tục lễ tết:</strong> Tết Nguyên đán, Tết Trung thu, Tết Hàn thực, Tết Đoan ngọ...</li>
+                <li><strong class="chalk-yellow">Các phong tục liên quan đến đời người:</strong> Thai sản (đầy tháng, thôi nôi), hôn nhân (dạm ngõ, ăn hỏi, cưới), tang ma...</li>
+                <li><strong class="chalk-yellow">Các phong tục liên quan đến tín ngưỡng, tôn giáo:</strong> Thờ cúng tổ tiên, cúng ông Công – ông Táo, ăn chay, lễ chùa đầu năm...</li>
+                <li><strong class="chalk-yellow">Các phong tục trong làng xã:</strong> Lễ hội Kỳ yên ở đình làng, giỗ Tổ nghề, hương ước cộng đồng...</li>
+                <li><strong class="chalk-yellow">Các phong tục trong đời sống văn hóa:</strong> Văn hóa ăn, mặc, ở, giao tiếp ứng xử (ăn trầu, chào hỏi người lớn, mặc áo dài...).</li>
+              </ul>
+            </div>
+
+            <!-- Ví dụ thực tế + SVG minh họa -->
+            <div class="example-section example-box rounded-2xl p-5 shadow-md">
+              <div class="font-extrabold text-amber-800 mb-3">📌 PHÂN BIỆT NHANH QUA TÌNH HUỐNG THỰC TẾ (TRÁNH NHẦM LẪN):</div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-base">
+                <div class="bg-white p-3.5 rounded-xl border border-amber-200 flex items-start gap-3">
+                  <span class="text-3xl">👶</span>
+                  <div>
+                    <p class="font-bold text-slate-900">Cúng Đầy tháng, Thôi nôi</p>
+                    <p class="text-slate-700">Thuộc nhóm <strong>Phong tục vòng đời người</strong> (mừng em bé tròn 1 tháng / 1 tuổi, bốc đồ vật đoán nghề nghiệp).</p>
+                  </div>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-amber-200 flex items-start gap-3">
+                  <span class="text-3xl">🥬</span>
+                  <div>
+                    <p class="font-bold text-slate-900">Ăn chay ngày Rằm, mùng 1</p>
+                    <p class="text-slate-700">Thuộc nhóm <strong>Tín ngưỡng, tôn giáo</strong> (hướng thiện, cầu bình an).</p>
+                  </div>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-amber-200 flex items-start gap-3">
+                  <span class="text-3xl">🙏</span>
+                  <div>
+                    <p class="font-bold text-slate-900">Khoanh tay chào người lớn</p>
+                    <p class="text-slate-700">Thuộc nhóm <strong>Đời sống văn hóa ứng xử</strong> (kính trên nhường dưới).</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-3 bg-rose-50 border-l-4 border-rose-500 p-3 rounded-r-xl text-rose-900 text-base">
+                <strong>⚠️ Lưu ý lỗi thường gặp:</strong> Các việc như <em>"đi lề đường bên phải"</em> là <strong>Luật giao thông</strong>, <em>"trả giá khi mua hàng"</em> hay <em>"quét nhà hằng ngày"</em> chỉ là thói quen sinh hoạt cá nhân, <strong>không phải</strong> phong tục tập quán!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MỤC II -->
+        <div class="mb-10">
+          <h3 class="text-xl md:text-3xl font-extrabold chalk-yellow mb-4 flex items-center gap-3">
+            <span class="bg-amber-400 text-slate-950 px-3 py-0.5 rounded-lg">II</span>
+            <span>PHONG TỤC TẬP QUÁN Ở THÀNH PHỐ HỒ CHÍ MINH</span>
+          </h3>
+
+          <div class="copy-box rounded-2xl p-5 md:p-6 mb-4">
+            <div class="inline-block bg-amber-400 text-slate-950 font-extrabold px-3 py-1 rounded-lg text-sm uppercase tracking-wider mb-3">
+              ✍️ Nội dung ghi bài vào vở
+            </div>
+            <ul class="space-y-3 list-disc pl-6 font-medium">
+              <li>
+                Thành phố Hồ Chí Minh là nơi hội tụ cư dân từ nhiều vùng miền và dân tộc (Kinh, Hoa, Khmer, Chăm...), tạo nên bản sắc văn hóa phong phú, vừa giữ gìn nét truyền thống vừa cởi mở, hiện đại.
+              </li>
+              <li>
+                <strong class="chalk-yellow">Các phong tục phổ biến tiêu biểu ở TP. Hồ Chí Minh gồm:</strong>
+                <ul class="list-circle pl-6 mt-2 space-y-1.5">
+                  <li><strong>Phong tục lễ tết:</strong> Tết Nguyên đán (chợ hoa xuân, đường hoa Nguyễn Huệ, xin chữ ông đồ, cúng tổ tiên), Tết Trung thu (phố lồng đèn Lương Nhữ Học, múa lân sư rồng), Tết Nguyên tiêu...</li>
+                  <li><strong>Phong tục cưới hỏi:</strong> Lễ dạm ngõ, lễ ăn hỏi (bê tráp), lễ cưới (rước dâu, cúng gia tiên, uống rượu giao bôi).</li>
+                  <li><strong>Phong tục tang ma:</strong> Tổ chức trang nghiêm, thể hiện lòng hiếu thảo và sự sẻ chia của xóm giềng (viếng hương, hỏa táng/an táng, cúng 49/50 ngày, giỗ hằng năm).</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="example-section example-box rounded-2xl p-5 shadow-md">
+            <div class="font-extrabold text-amber-800 mb-2">🏙️ DẤU ẤN ĐẶC TRƯNG TẠI TP. HỒ CHÍ MINH:</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-base">
+              <div class="bg-white p-4 rounded-xl border border-amber-200">
+                <div class="text-3xl mb-1">🖌️</div>
+                <p class="font-bold text-slate-900">Xin chữ Ông Đồ đầu năm</p>
+                <p class="text-slate-700">Nét đẹp văn hóa tại Phố Ông Đồ (Nhà Văn hóa Thanh Niên, Quận 1) mỗi dịp giáp Tết, gửi gắm ước vọng <em>"Tâm – Đức – Trí – An"</em>.</p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-amber-200">
+                <div class="text-3xl mb-1">🍍</div>
+                <p class="font-bold text-slate-900">Mâm ngũ quả phương Nam</p>
+                <p class="text-slate-700">Người dân TP.HCM thường chọn <strong>Mãng cầu – Dừa – Đu đủ – Xoài – Sung</strong> với mong ước <em>"Cầu vừa đủ xài sung túc"</em>, tránh chuối, cam, lê theo quan niệm phát âm địa phương.</p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-amber-200">
+                <div class="text-3xl mb-1">🏮</div>
+                <p class="font-bold text-slate-900">Tết Trung thu & Nguyên tiêu</p>
+                <p class="text-slate-700">Sôi động ở khu vực Chợ Lớn (Quận 5, Quận 6) với múa Lân – Sư – Rồng, rước đèn ông sao và lễ hội diễu hành đường phố.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MỤC III -->
+        <div>
+          <h3 class="text-xl md:text-3xl font-extrabold chalk-yellow mb-4 flex items-center gap-3">
+            <span class="bg-amber-400 text-slate-950 px-3 py-0.5 rounded-lg">III</span>
+            <span>NHỮNG HOẠT ĐỘNG TRONG PHONG TỤC TẬP QUÁN Ở TP. HỒ CHÍ MINH</span>
+          </h3>
+
+          <div class="copy-box rounded-2xl p-5 md:p-6 mb-4">
+            <div class="inline-block bg-amber-400 text-slate-950 font-extrabold px-3 py-1 rounded-lg text-sm uppercase tracking-wider mb-3">
+              ✍️ Nội dung ghi bài vào vở (Bảng tổng hợp)
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-left rounded-xl overflow-hidden">
+                <thead>
+                  <tr class="bg-amber-400 text-slate-950 font-extrabold">
+                    <th class="p-3.5 border border-amber-500 w-1/3">Phong tục tiêu biểu</th>
+                    <th class="p-3.5 border border-amber-500 w-2/3">Các hoạt động gắn liền đặc trưng</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-400/30">
+                    <td class="p-3.5 border border-slate-400/30 font-bold chalk-yellow">1. Tết Nguyên đán</td>
+                    <td class="p-3.5 border border-slate-400/30">
+                      <strong>Trước Tết:</strong> Cúng ông Công – ông Táo (23 tháng Chạp), tảo mộ, lau dọn nhà cửa, gói bánh tét/bánh chưng, chưng hoa mai/cúc, bày mâm ngũ quả.<br/>
+                      <strong>Trong Tết:</strong> Đón giao thừa, cúng gia tiên, đi chúc Tết, lì xì mừng tuổi, xin chữ đầu năm.
+                    </td>
+                  </tr>
+                  <tr class="border-b border-slate-400/30">
+                    <td class="p-3.5 border border-slate-400/30 font-bold chalk-yellow">2. Tết Trung thu</td>
+                    <td class="p-3.5 border border-slate-400/30">Rước đèn ông sao, múa lân sư rồng, bày mâm cỗ trông trăng và phá cỗ, thưởng thức bánh Trung thu.</td>
+                  </tr>
+                  <tr class="border-b border-slate-400/30">
+                    <td class="p-3.5 border border-slate-400/30 font-bold chalk-yellow">3. Phong tục Cưới hỏi</td>
+                    <td class="p-3.5 border border-slate-400/30">Lễ ăn hỏi, đội hình bưng quả (bê tráp), rước dâu, thắp hương cúng gia tiên hai họ, nghi thức uống rượu giao bôi, tiệc mừng.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 border border-slate-400/30 font-bold chalk-yellow">4. Phong tục Tang ma</td>
+                    <td class="p-3.5 border border-slate-400/30">Thắp hương phúng viếng chia buồn cùng gia quyến, lễ đưa tang (hỏa táng hoặc chôn cất), cúng tuần (lễ 49/50 ngày), làm đám giỗ hằng năm.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="example-section example-box rounded-2xl p-5 shadow-md">
+            <div class="font-extrabold text-amber-800 mb-2">📜 CA DAO – TỤC NGỮ VIỆT NAM VỀ PHONG TỤC TẬP QUÁN:</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-base italic font-semibold text-slate-800">
+              <div class="bg-white p-3.5 rounded-xl border border-amber-200">
+                “Miếng trầu là đầu câu chuyện.”
+                <span class="block not-italic font-normal text-sm text-slate-600 mt-1">→ Phong tục ăn trầu và giao tiếp mến khách.</span>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-amber-200">
+                “Thịt mỡ, dưa hành, câu đối đỏ / Cây nêu, tràng pháo, bánh chưng xanh.”
+                <span class="block not-italic font-normal text-sm text-slate-600 mt-1">→ Phong tục đón Tết cổ truyền dân tộc.</span>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-amber-200">
+                “Dù ai đi ngược về xuôi / Nhớ ngày giỗ Tổ mùng Mười tháng Ba.”
+                <span class="block not-italic font-normal text-sm text-slate-600 mt-1">→ Tín ngưỡng thờ cúng tổ tiên, uống nước nhớ nguồn.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: THỰC HÀNH TRÊN LỚP                                 -->
+    <!-- ========================================================= -->
+    <section id="tab-2" class="hidden">
+      <!-- Thanh theo dõi tiến độ -->
+      <div class="bg-white rounded-2xl p-5 mb-6 shadow-md border-2 border-blue-200 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">🛠️ HOẠT ĐỘNG THỰC HÀNH & TRẢI NGHIỆM TRÊN LỚP</h2>
+          <p class="text-slate-600 text-base">Bấm khám phá mô hình bên dưới và tích chọn hoàn thành từng nhiệm vụ nhóm/cá nhân.</p>
+        </div>
+        <div class="flex items-center gap-3 flex-wrap">
+          <div class="bg-blue-50 border-2 border-blue-300 px-4 py-2 rounded-xl font-extrabold text-blue-900">
+            Đã hoàn thành: <span id="practice-progress-text" class="text-emerald-600 text-xl">0 / 5</span> nhiệm vụ
+          </div>
+          <button onclick="resetPractice()" class="tv-btn bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-2.5 rounded-xl text-base">
+            🔄 Đặt lại
+          </button>
+        </div>
+      </div>
+
+      <!-- Khối mô phỏng trực quan tương tác -->
+      <div class="bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 rounded-3xl p-6 mb-6 border-2 border-amber-300 shadow-md">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <h3 class="text-xl font-extrabold text-amber-900 flex items-center gap-2">
+            <span>🎛️</span>
+            <span>MÔ PHỎNG TƯƠNG TÁC: KHÁM PHÁ HOẠT ĐỘNG PHONG TỤC TẠI TP. HỒ CHÍ MINH</span>
+          </h3>
+          <span class="text-sm font-bold bg-amber-200 text-amber-900 px-3 py-1 rounded-full">Bấm vào từng thẻ để xem ý nghĩa</span>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-4">
+          <button onclick="showSimDetail(0)" class="sim-btn tv-btn bg-white hover:bg-amber-100 border-2 border-amber-300 rounded-2xl p-3.5 text-center shadow-sm flex flex-col items-center gap-1.5">
+            <span class="text-4xl">🐟</span>
+            <span class="font-extrabold text-slate-900 text-base">Cúng Ông Táo</span>
+            <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">Trước Tết</span>
+          </button>
+          <button onclick="showSimDetail(1)" class="sim-btn tv-btn bg-white hover:bg-amber-100 border-2 border-amber-300 rounded-2xl p-3.5 text-center shadow-sm flex flex-col items-center gap-1.5">
+            <span class="text-4xl">🎍</span>
+            <span class="font-extrabold text-slate-900 text-base">Bánh Tét & Ngũ Quả</span>
+            <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">Trước Tết</span>
+          </button>
+          <button onclick="showSimDetail(2)" class="sim-btn tv-btn bg-white hover:bg-amber-100 border-2 border-amber-300 rounded-2xl p-3.5 text-center shadow-sm flex flex-col items-center gap-1.5">
+            <span class="text-4xl">🧧</span>
+            <span class="font-extrabold text-slate-900 text-base">Chúc Tết & Lì Xì</span>
+            <span class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">Trong Tết</span>
+          </button>
+          <button onclick="showSimDetail(3)" class="sim-btn tv-btn bg-white hover:bg-amber-100 border-2 border-amber-300 rounded-2xl p-3.5 text-center shadow-sm flex flex-col items-center gap-1.5">
+            <span class="text-4xl">🖌️</span>
+            <span class="font-extrabold text-slate-900 text-base">Xin Chữ Ông Đồ</span>
+            <span class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">Đầu Xuân</span>
+          </button>
+          <button onclick="showSimDetail(4)" class="sim-btn tv-btn bg-white hover:bg-amber-100 border-2 border-amber-300 rounded-2xl p-3.5 text-center shadow-sm flex flex-col items-center gap-1.5">
+            <span class="text-4xl">🦁</span>
+            <span class="font-extrabold text-slate-900 text-base">Múa Lân Phá Cỗ</span>
+            <span class="text-xs font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">Trung Thu</span>
+          </button>
+          <button onclick="showSimDetail(5)" class="sim-btn tv-btn bg-white hover:bg-amber-100 border-2 border-amber-300 rounded-2xl p-3.5 text-center shadow-sm flex flex-col items-center gap-1.5">
+            <span class="text-4xl">💍</span>
+            <span class="font-extrabold text-slate-900 text-base">Bê Tráp Ăn Hỏi</span>
+            <span class="text-xs font-bold text-pink-700 bg-pink-100 px-2 py-0.5 rounded">Cưới Hỏi</span>
+          </button>
+        </div>
+
+        <!-- Khung hiển thị giải thích mô phỏng -->
+        <div id="sim-output" class="bg-white rounded-2xl p-5 border-2 border-amber-400 shadow-inner">
+          <div class="flex items-start gap-4">
+            <div id="sim-icon" class="text-5xl">🐟</div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <h4 id="sim-title" class="text-xl font-extrabold text-slate-900">Cúng ông Công, ông Táo (23 tháng Chạp)</h4>
+                <span id="sim-badge" class="bg-amber-100 text-amber-900 font-bold px-3 py-0.5 rounded-full text-sm">Hoạt động Trước Tết</span>
+              </div>
+              <p id="sim-desc" class="text-slate-700">
+                Diễn ra vào ngày 23 tháng Chạp âm lịch hằng năm để tiễn Táo Quân về trời báo cáo việc bếp núc, sinh hoạt của gia đình trong suốt năm qua. Tại TP.HCM, người dân thường cúng chè trôi nước, xôi gấc và phóng sinh cá chép đúng nơi quy định để bảo vệ môi trường kênh rạch.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danh sách 5 nhiệm vụ thực hành có checkbox -->
+      <div class="space-y-4" id="practice-list">
+        <!-- Nhiệm vụ 1 -->
+        <label class="practice-card block bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm cursor-pointer transition-all hover:border-blue-400">
+          <div class="flex items-start gap-4">
+            <input type="checkbox" onchange="togglePracticeTask(this)" class="w-8 h-8 mt-1 accent-emerald-600 rounded-lg cursor-pointer shrink-0" />
+            <div class="flex-1">
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <span class="bg-blue-600 text-white font-extrabold px-3 py-0.5 rounded-lg text-sm">NHIỆM VỤ 1 (NHÓM 4)</span>
+                <h4 class="font-extrabold text-slate-900">Phân loại chuỗi hoạt động Trước Tết và Trong Tết Nguyên đán</h4>
+              </div>
+              <p class="text-slate-700 mb-2">
+                Sắp xếp 9 hoạt động sau vào 2 cột <strong>Trước Tết</strong> và <strong>Trong Tết</strong>: <em>Cúng ông Công ông Táo; Gói bánh chưng/bánh tét; Bày mâm ngũ quả; Lau dọn nhà cửa; Đón giao thừa; Chúc Tết; Lì xì mừng tuổi; Tảo mộ; Chưng hoa ngày Tết.</em>
+              </p>
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-base text-slate-700">
+                <strong>Gợi ý thảo luận:</strong> Giải thích vì sao các hoạt động dọn dẹp, tảo mộ, cúng ông Táo phải diễn ra trước thời khắc Giao thừa?
+              </div>
+            </div>
+          </div>
+        </label>
+
+        <!-- Nhiệm vụ 2 -->
+        <label class="practice-card block bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm cursor-pointer transition-all hover:border-blue-400">
+          <div class="flex items-start gap-4">
+            <input type="checkbox" onchange="togglePracticeTask(this)" class="w-8 h-8 mt-1 accent-emerald-600 rounded-lg cursor-pointer shrink-0" />
+            <div class="flex-1">
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <span class="bg-emerald-600 text-white font-extrabold px-3 py-0.5 rounded-lg text-sm">NHIỆM VỤ 2 (NHÓM ĐÔI)</span>
+                <h4 class="font-extrabold text-slate-900">Nhận diện và phân nhóm phong tục tập quán Việt Nam</h4>
+              </div>
+              <p class="text-slate-700">
+                Quan sát các hoạt động: <em>Bê tráp đám cưới, Tảo mộ, Cúng Thôi nôi, Xin chữ đầu năm, Cúng gia tiên, Ăn chay, Chào hỏi người lớn</em>. Xác định mỗi hoạt động thuộc nhóm nào trong 5 nhóm phong tục tập quán đã học.
+              </p>
+            </div>
+          </div>
+        </label>
+
+        <!-- Nhiệm vụ 3 -->
+        <label class="practice-card block bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm cursor-pointer transition-all hover:border-blue-400">
+          <div class="flex items-start gap-4">
+            <input type="checkbox" onchange="togglePracticeTask(this)" class="w-8 h-8 mt-1 accent-emerald-600 rounded-lg cursor-pointer shrink-0" />
+            <div class="flex-1">
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <span class="bg-amber-600 text-white font-extrabold px-3 py-0.5 rounded-lg text-sm">NHIỆM VỤ 3 (TRẢI NGHIỆM ĐỊA PHƯƠNG)</span>
+                <h4 class="font-extrabold text-slate-900">Hoàn thiện bảng các hoạt động gắn liền với phong tục tại TP.HCM</h4>
+              </div>
+              <p class="text-slate-700">
+                Bằng trải nghiệm của bản thân tại gia đình và khu phố ở TP. Hồ Chí Minh, liệt kê ít nhất <strong>3 hoạt động tiêu biểu</strong> cho mỗi phong tục: <em>Tết Trung thu, Cưới hỏi, Tang ma</em>.
+              </p>
+            </div>
+          </div>
+        </label>
+
+        <!-- Nhiệm vụ 4 -->
+        <label class="practice-card block bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm cursor-pointer transition-all hover:border-blue-400">
+          <div class="flex items-start gap-4">
+            <input type="checkbox" onchange="togglePracticeTask(this)" class="w-8 h-8 mt-1 accent-emerald-600 rounded-lg cursor-pointer shrink-0" />
+            <div class="flex-1">
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <span class="bg-purple-600 text-white font-extrabold px-3 py-0.5 rounded-lg text-sm">NHIỆM VỤ 4 (SƯU TẦM VĂN HÓA)</span>
+                <h4 class="font-extrabold text-slate-900">Đọc và giải nghĩa ca dao, tục ngữ về phong tục tập quán</h4>
+              </div>
+              <p class="text-slate-700">
+                Mỗi nhóm giới thiệu 1 câu ca dao hoặc tục ngữ nói về phong tục tập quán của người Việt (ví dụ: <em>“Miếng trầu là đầu câu chuyện”</em>) và nêu bài học ứng xử rút ra cho học sinh lớp 6.
+              </p>
+            </div>
+          </div>
+        </label>
+
+        <!-- Nhiệm vụ 5 -->
+        <label class="practice-card block bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm cursor-pointer transition-all hover:border-blue-400">
+          <div class="flex items-start gap-4">
+            <input type="checkbox" onchange="togglePracticeTask(this)" class="w-8 h-8 mt-1 accent-emerald-600 rounded-lg cursor-pointer shrink-0" />
+            <div class="flex-1">
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <span class="bg-rose-600 text-white font-extrabold px-3 py-0.5 rounded-lg text-sm">NHIỆM VỤ 5 (VẬN DỤNG CÁ NHÂN)</span>
+                <h4 class="font-extrabold text-slate-900">Viết đoạn văn ngắn kể lại trải nghiệm dịp Tết Nguyên đán tại TP.HCM</h4>
+              </div>
+              <p class="text-slate-700">
+                Viết một đoạn văn (5–7 câu) mô tả lại một hoạt động phong tục mà em ấn tượng nhất trong dịp Tết Nguyên đán cùng gia đình (như gói bánh tét, đi đường hoa Nguyễn Huệ, chúc Tết ông bà...).
+              </p>
+            </div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: LUYỆN TẬP 20 CÂU HỎI TƯƠNG TÁC ĐA DẠNG             -->
+    <!-- ========================================================= -->
+    <section id="tab-3" class="hidden">
+      <!-- Thanh điều khiển Quiz trên TV -->
+      <div class="bg-white rounded-2xl p-4 md:p-5 mb-5 shadow-md border-2 border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+          <div class="flex items-center gap-3 flex-wrap">
+            <div class="bg-emerald-600 text-white px-4 py-2 rounded-xl font-extrabold text-lg shadow">
+              🏆 ĐIỂM SỐ: <span id="quiz-score">0</span> / 20
+            </div>
+            <div class="bg-blue-100 text-blue-900 px-4 py-2 rounded-xl font-bold text-base">
+              Đã làm: <span id="quiz-answered-count">0</span> / 20 câu
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <button id="btn-view-mode" onclick="toggleQuizViewMode()" class="tv-btn bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2.5 rounded-xl text-base shadow">
+              📋 Xem tất cả 20 câu
+            </button>
+            <button onclick="initQuiz(true)" class="tv-btn bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-base shadow">
+              🔀 Đảo câu hỏi & Đảo đáp án (Làm lại)
+            </button>
+          </div>
+        </div>
+
+        <!-- Dãy số câu hỏi 1 - 20 -->
+        <div class="pt-3">
+          <div class="text-sm font-bold text-slate-500 mb-2">Chọn nhanh câu hỏi (Xanh: Đúng | Đỏ: Sai | Xám: Chưa làm):</div>
+          <div id="question-nav-grid" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5">
+            <!-- Render bằng JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Vùng hiển thị câu hỏi -->
+      <div id="quiz-container" class="space-y-6">
+        <!-- Render bằng JS -->
+      </div>
+
+      <!-- Thanh điều hướng Trước / Sau cho chế độ Từng câu lớn -->
+      <div id="single-nav-controls" class="mt-6 flex items-center justify-between gap-4 bg-white p-4 rounded-2xl shadow-md border-2 border-slate-200">
+        <button id="btn-prev-q" onclick="navigateQuestion(-1)" class="tv-btn bg-slate-200 hover:bg-slate-300 disabled:opacity-40 text-slate-900 font-extrabold px-6 py-3 rounded-xl text-lg flex items-center gap-2">
+          <span>⬅️</span>
+          <span>Câu trước</span>
+        </button>
+        <span id="single-q-indicator" class="font-extrabold text-slate-700 text-lg">Câu 1 / 20</span>
+        <button id="btn-next-q" onclick="navigateQuestion(1)" class="tv-btn bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white font-extrabold px-6 py-3 rounded-xl text-lg flex items-center gap-2">
+          <span>Câu tiếp theo</span>
+          <span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================
+    // 1. HỆ THỐNG ÂM THANH PHẢN HỒI (WEB AUDIO API)
+    // =========================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+
+        if (type === 'click') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === 'correct') {
+          const notes = [523.25, 659.25, 783.99]; // C5 - E5 - G5
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.18, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.25);
+          });
+        } else if (type === 'wrong') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.28);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+            gain.gain.setValueAtTime(0.22, now + idx * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.11);
+            osc.stop(now + idx * 0.11 + 0.45);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('sound-toggle-btn');
+      btn.textContent = soundEnabled ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+      if (soundEnabled) playTone('click');
+    }
+
+    // =========================================================
+    // 2. ĐIỀU KHIỂN TV: CỠ CHỮ, BẢNG TO, TAB, GIAO DIỆN BẢNG
+    // =========================================================
+    let currentFontSize = 22;
+    let boardTheme = 'chalk';
+    let examplesVisible = true;
+
+    function changeFontSize(delta) {
+      currentFontSize = Math.min(36, Math.max(16, currentFontSize + delta));
+      document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+      document.getElementById('font-size-display').textContent = currentFontSize + 'px';
+      document.getElementById('fs-font-label').textContent = currentFontSize + 'px';
+      playTone('click');
+      // Cập nhật lại đường nối SVG nếu đang ở Tab 3
+      setTimeout(redrawAllMatchLines, 60);
+    }
+
+    function toggleFullscreenBoard() {
+      // Đảm bảo chuyển sang Tab 1 khi bật bảng chép bài to
+      if (!document.body.classList.contains('fullscreen-board')) {
+        switchTab(1, false);
+      }
+      document.body.classList.toggle('fullscreen-board');
+      playTone('click');
+    }
+
+    function setBoardTheme(theme) {
+      boardTheme = theme;
+      const wrapper = document.getElementById('board-wrapper');
+      const btnChalk = document.getElementById('btn-chalk-theme');
+      const btnWhite = document.getElementById('btn-white-theme');
+
+      if (theme === 'chalk') {
+        wrapper.classList.remove('board-white');
+        wrapper.classList.add('board-chalk');
+        btnChalk.className = 'tv-btn px-4 py-2 rounded-xl font-bold text-base bg-emerald-900 text-yellow-300 border-2 border-amber-700 shadow';
+        btnWhite.className = 'tv-btn px-4 py-2 rounded-xl font-bold text-base bg-slate-100 text-slate-800 border-2 border-slate-300 hover:bg-slate-200';
+      } else {
+        wrapper.classList.remove('board-chalk');
+        wrapper.classList.add('board-white');
+        btnWhite.className = 'tv-btn px-4 py-2 rounded-xl font-bold text-base bg-blue-700 text-white border-2 border-blue-900 shadow';
+        btnChalk.className = 'tv-btn px-4 py-2 rounded-xl font-bold text-base bg-slate-100 text-slate-800 border-2 border-slate-300 hover:bg-slate-200';
+      }
+      playTone('click');
+    }
+
+    function toggleBoardTheme() {
+      setBoardTheme(boardTheme === 'chalk' ? 'white' : 'chalk');
+    }
+
+    function toggleExamplesVisibility() {
+      examplesVisible = !examplesVisible;
+      const sections = document.querySelectorAll('.example-section');
+      sections.forEach(el => {
+        el.style.display = examplesVisible ? '' : 'none';
+      });
+      const label = document.getElementById('toggle-examples-text');
+      if (label) {
+        label.textContent = examplesVisible
+          ? 'Chỉ hiện phần Ghi Bài (Ẩn ví dụ)'
+          : 'Hiện đầy đủ Ghi Bài & Ví dụ';
+      }
+      playTone('click');
+    }
+
+    function switchTab(tabIndex, withSound = true) {
+      for (let i = 1; i <= 3; i++) {
+        const sec = document.getElementById('tab-' + i);
+        const btn = document.getElementById('tab-btn-' + i);
+        if (i === tabIndex) {
+          sec.classList.remove('hidden');
+          sec.classList.add('block');
+          btn.className = 'tv-btn py-3 px-4 rounded-xl font-extrabold text-lg flex items-center justify-center gap-2.5 bg-amber-400 text-slate-950 shadow-lg ring-2 ring-amber-200';
+        } else {
+          sec.classList.remove('block');
+          sec.classList.add('hidden');
+          btn.className = 'tv-btn py-3 px-4 rounded-xl font-extrabold text-lg flex items-center justify-center gap-2.5 bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-600';
+        }
+      }
+      if (withSound) playTone('click');
+      if (tabIndex === 3) {
+        setTimeout(redrawAllMatchLines, 80);
+      }
+    }
+
+    // =========================================================
+    // 3. TAB 2: MÔ PHỎNG & TIẾN ĐỘ THỰC HÀNH
+    // =========================================================
+    const simItems = [
+      {
+        icon: '🐟',
+        title: 'Cúng ông Công, ông Táo (23 tháng Chạp)',
+        badge: 'Hoạt động Trước Tết',
+        desc: 'Diễn ra vào ngày 23 tháng Chạp âm lịch hằng năm để tiễn Táo Quân về trời báo cáo việc bếp núc, sinh hoạt của gia đình trong suốt năm qua. Tại TP.HCM, người dân thường cúng chè trôi nước, xôi gấc và phóng sinh cá chép đúng nơi quy định để bảo vệ môi trường kênh rạch.'
+      },
+      {
+        icon: '🎍',
+        title: 'Gói bánh tét & Bày mâm ngũ quả',
+        badge: 'Hoạt động Trước Tết',
+        desc: 'Gia đình quây quần gói bánh tét nhân đậu xanh thịt mỡ hoặc chuối, dọn dẹp nhà cửa khang trang, chưng hoa mai vàng và bày mâm ngũ quả "Cầu – Dừa – Đủ – Xoài – Sung" thể hiện lòng thành kính dâng lên tổ tiên.'
+      },
+      {
+        icon: '🧧',
+        title: 'Chúc Tết & Lì xì mừng tuổi đầu năm',
+        badge: 'Hoạt động Trong Tết',
+        desc: 'Từ sáng mùng 1 Tết, con cháu mặc trang phục lịch sự chúc sức khỏe ông bà, cha mẹ và nhận bao lì xì đỏ tượng trưng cho may mắn, bình an và sự chăm ngoan, học giỏi trong năm mới.'
+      },
+      {
+        icon: '🖌️',
+        title: 'Xin chữ Ông Đồ đầu xuân',
+        badge: 'Văn hóa Lễ Tết TP.HCM',
+        desc: 'Nét đẹp truyền thống thu hút đông đảo người dân và học sinh TP.HCM tại Phố Ông Đồ mỗi dịp đầu năm, thể hiện truyền thống hiếu học, tôn sư trọng đạo và ước mong một năm mới nhiều thành công.'
+      },
+      {
+        icon: '🦁',
+        title: 'Múa Lân Sư Rồng & Phá cỗ Trung thu',
+        badge: 'Phong tục Tết Trung thu',
+        desc: 'Vào Rằm tháng Tám âm lịch, thiếu nhi TP.HCM nô nức rước đèn ông sao, xem múa lân sư rồng rộn ràng tiếng trống và cùng gia đình phá cỗ trông trăng, thưởng thức bánh nướng, bánh dẻo.'
+      },
+      {
+        icon: '💍',
+        title: 'Lễ Ăn hỏi (Bê tráp) & Cúng gia tiên',
+        badge: 'Phong tục Cưới hỏi',
+        desc: 'Đội hình nam thanh nữ tú bưng mâm quả sính lễ (trầu cau, trà rượu, bánh phu thê...), cô dâu chú rể thắp hương báo cáo tổ tiên và thực hiện nghi thức uống rượu giao bôi gắn kết tình nghĩa hai gia đình.'
+      }
+    ];
+
+    function showSimDetail(idx) {
+      const item = simItems[idx];
+      document.getElementById('sim-icon').textContent = item.icon;
+      document.getElementById('sim-title').textContent = item.title;
+      document.getElementById('sim-badge').textContent = item.badge;
+      document.getElementById('sim-desc').textContent = item.desc;
+
+      document.querySelectorAll('.sim-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.classList.add('ring-4', 'ring-amber-400', 'bg-amber-100');
+        } else {
+          btn.classList.remove('ring-4', 'ring-amber-400', 'bg-amber-100');
+        }
+      });
+      playTone('click');
+    }
+
+    function togglePracticeTask(checkbox) {
+      const card = checkbox.closest('.practice-card');
+      if (checkbox.checked) {
+        card.classList.remove('bg-white', 'border-slate-200');
+        card.classList.add('bg-emerald-50', 'border-emerald-500');
+        playTone('correct');
+      } else {
+        card.classList.add('bg-white', 'border-slate-200');
+        card.classList.remove('bg-emerald-50', 'border-emerald-500');
+        playTone('click');
+      }
+      updatePracticeProgress();
+    }
+
+    function updatePracticeProgress() {
+      const all = document.querySelectorAll('#practice-list input[type="checkbox"]');
+      const checked = Array.from(all).filter(cb => cb.checked).length;
+      document.getElementById('practice-progress-text').textContent = `${checked} / ${all.length}`;
+      if (checked === all.length && all.length > 0) {
+        playTone('fanfare');
+      }
+    }
+
+    function resetPractice() {
+      const all = document.querySelectorAll('#practice-list input[type="checkbox"]');
+      all.forEach(cb => {
+        cb.checked = false;
+        const card = cb.closest('.practice-card');
+        card.classList.add('bg-white', 'border-slate-200');
+        card.classList.remove('bg-emerald-50', 'border-emerald-500');
+      });
+      updatePracticeProgress();
+      playTone('click');
+    }
+
+    // =========================================================
+    // 4. NGÂN HÀNG 20 CÂU HỎI TƯƠNG TÁC (ĐỦ 5 DẠNG BÀI)
+    //    - 6 câu mcq (Trắc nghiệm 4 chọn 1)
+    //    - 4 câu fill (Kéo thả / bấm chọn thẻ từ vào chỗ trống)
+    //    - 3 câu match (Nối cột A - B bằng đường nối SVG)
+    //    - 4 câu situation (Xử lý tình huống thực tế)
+    //    - 3 câu tf (Đúng - Sai 4 ý a, b, c, d)
+    // =========================================================
+    const rawQuestions = [
+      // --- DẠNG 1: 6 CÂU TRẮC NGHIỆM 4 CHỌN 1 (mcq) ---
+      {
+        id: 'q1',
+        type: 'mcq',
+        typeName: 'Trắc nghiệm 4 lựa chọn',
+        question: 'Theo bài học, khái niệm nào dùng để chỉ "thói quen đã ăn sâu vào đời sống xã hội, được mọi người công nhận và làm theo"?',
+        options: [
+          'Phong tục.',
+          'Pháp luật nhà nước.',
+          'Quy định giao thông.',
+          'Sở thích cá nhân.'
+        ],
+        correctOption: 'Phong tục.',
+        explanation: 'Phong tục là thói quen đã ăn sâu vào đời sống xã hội, mang giá trị văn hóa – tinh thần, được cộng đồng công nhận và tự giác làm theo.'
+      },
+      {
+        id: 'q2',
+        type: 'mcq',
+        typeName: 'Trắc nghiệm 4 lựa chọn',
+        question: 'Điểm nhấn đặc trưng trong khái niệm "Tập quán" so với "Phong tục" là thói quen đã thành nếp trong lĩnh vực nào?',
+        options: [
+          'Trong đời sống xã hội, trong sản xuất và trong đời sống hằng ngày.',
+          'Chỉ diễn ra trong các lễ hội cung đình thời xưa.',
+          'Chỉ áp dụng cho khách du lịch khi đến tham quan thành phố.',
+          'Chỉ xuất hiện trong các văn bản hành chính của cơ quan.'
+        ],
+        correctOption: 'Trong đời sống xã hội, trong sản xuất và trong đời sống hằng ngày.',
+        explanation: 'Tập quán là thói quen đã thành nếp trong đời sống xã hội, trong sản xuất (như xem thời tiết, con nước làm nông) và sinh hoạt hằng ngày.'
+      },
+      {
+        id: 'q3',
+        type: 'mcq',
+        typeName: 'Trắc nghiệm 4 lựa chọn',
+        question: 'Phong tục tập quán ở Việt Nam được chia thành mấy nhóm chủ yếu?',
+        options: [
+          '5 nhóm chủ yếu.',
+          '2 nhóm chủ yếu.',
+          '3 nhóm chủ yếu.',
+          '7 nhóm chủ yếu.'
+        ],
+        correctOption: '5 nhóm chủ yếu.',
+        explanation: 'Gồm 5 nhóm: (1) Lễ tết, (2) Đời người, (3) Tín ngưỡng – tôn giáo, (4) Làng xã, (5) Đời sống văn hóa (ăn, mặc, ở, ứng xử).'
+      },
+      {
+        id: 'q4',
+        type: 'mcq',
+        typeName: 'Trắc nghiệm 4 lựa chọn',
+        question: 'Hoạt động nào sau đây thường diễn ra TRƯỚC Tết Nguyên đán tại các gia đình ở Thành phố Hồ Chí Minh?',
+        options: [
+          'Cúng ông Công, ông Táo (23 tháng Chạp) và tảo mộ tổ tiên.',
+          'Đi chúc Tết họ hàng và nhận bao lì xì mừng tuổi.',
+          'Đón thời khắc Giao thừa bước sang năm mới.',
+          'Khai bút đầu xuân và du xuân ngày mùng 2 Tết.'
+        ],
+        correctOption: 'Cúng ông Công, ông Táo (23 tháng Chạp) và tảo mộ tổ tiên.',
+        explanation: 'Cúng ông Công ông Táo, tảo mộ, lau dọn nhà cửa, gói bánh tét, bày mâm ngũ quả đều là hoạt động chuẩn bị trước Tết.'
+      },
+      {
+        id: 'q5',
+        type: 'mcq',
+        typeName: 'Trắc nghiệm 4 lựa chọn',
+        question: 'Cụm từ nào dưới đây KHÔNG phải là phong tục tập quán truyền thống của người Việt?',
+        options: [
+          'Đi lề đường bên phải và trả giá khi mua hàng.',
+          'Ăn trầu và nhuộm răng.',
+          'Chào hỏi lễ phép với người lớn tuổi.',
+          'Ăn chay vào ngày Rằm, mùng Một.'
+        ],
+        correctOption: 'Đi lề đường bên phải và trả giá khi mua hàng.',
+        explanation: 'Đi lề đường bên phải là quy định của Luật Giao thông đường bộ; trả giá (mặc cả) là hành vi thương mại thông thường, không phải phong tục tập quán.'
+      },
+      {
+        id: 'q6',
+        type: 'mcq',
+        typeName: 'Trắc nghiệm 4 lựa chọn',
+        question: 'Câu ca dao “Miếng trầu là đầu câu chuyện” phản ánh nhóm phong tục tập quán nào của người Việt?',
+        options: [
+          'Phong tục trong đời sống văn hóa (giao tiếp, ứng xử).',
+          'Phong tục tang ma và giỗ chạp.',
+          'Phong tục trong sản xuất nông nghiệp.',
+          'Phong tục liên quan đến thai sản.'
+        ],
+        correctOption: 'Phong tục trong đời sống văn hóa (giao tiếp, ứng xử).',
+        explanation: 'Mời trầu thể hiện sự hiếu khách, cởi mở, kính trọng khi bắt đầu cuộc trò chuyện – thuộc nhóm phong tục đời sống văn hóa.'
+      },
+
+      // --- DẠNG 2: 4 CÂU KÉO THẢ / CHỌN THẺ TỪ VÀO Ô TRỐNG (fill) ---
+      {
+        id: 'q7',
+        type: 'fill',
+        typeName: 'Kéo thả / Bấm chọn từ vào chỗ trống',
+        question: 'Hoàn thành khái niệm về Phong tục và Tập quán bằng cách kéo thả (hoặc bấm chọn) các cụm từ phù hợp vào ô trống:',
+        segments: [
+          'Phong tục là ',
+          ' đã ăn sâu vào đời sống xã hội, được mọi người ',
+          ' và làm theo. Còn tập quán là thói quen đã thành nếp trong đời sống xã hội, trong ',
+          ' và trong đời sống hằng ngày.'
+        ],
+        answers: ['thói quen', 'công nhận', 'sản xuất'],
+        distractors: ['luật định', 'bắt buộc', 'du lịch'],
+        explanation: 'Phong tục là thói quen đã ăn sâu vào đời sống xã hội, được mọi người công nhận và làm theo; Tập quán gắn liền với đời sống xã hội, sản xuất và sinh hoạt hằng ngày.'
+      },
+      {
+        id: 'q8',
+        type: 'fill',
+        typeName: 'Kéo thả / Bấm chọn từ vào chỗ trống',
+        question: 'Sắp xếp đúng thời điểm diễn ra các hoạt động Tết Nguyên đán ở Thành phố Hồ Chí Minh:',
+        segments: [
+          'Trước Tết Nguyên đán, các gia đình thường cúng ',
+          ' vào ngày 23 tháng Chạp và bày ',
+          ' lên bàn thờ gia tiên. Trong những ngày đầu năm mới, mọi người đi chúc Tết và trao nhau bao ',
+          ' đỏ may mắn.'
+        ],
+        answers: ['ông Công, ông Táo', 'mâm ngũ quả', 'lì xì'],
+        distractors: ['Tết Trung thu', 'đèn ông sao', 'bánh trung thu'],
+        explanation: 'Cúng ông Công ông Táo và bày mâm ngũ quả là hoạt động trước Tết; lì xì mừng tuổi diễn ra trong những ngày Tết.'
+      },
+      {
+        id: 'q9',
+        type: 'fill',
+        typeName: 'Kéo thả / Bấm chọn từ vào chỗ trống',
+        question: 'Điền đúng tên các hoạt động đặc trưng trong phong tục Cưới hỏi và Tết Trung thu ở TP. Hồ Chí Minh:',
+        segments: [
+          'Trong phong tục cưới hỏi truyền thống có nghi thức ',
+          ' mâm quả sính lễ và cô dâu chú rể uống rượu ',
+          '. Còn vào dịp Tết Trung thu, thiếu nhi thường tham gia rước đèn và ',
+          ' cùng gia đình.'
+        ],
+        answers: ['bê tráp', 'giao bôi', 'phá cỗ'],
+        distractors: ['tảo mộ', 'xin chữ', 'phúng viếng'],
+        explanation: 'Bê tráp và uống rượu giao bôi gắn với phong tục cưới hỏi; rước đèn và phá cỗ trông trăng gắn với Tết Trung thu.'
+      },
+      {
+        id: 'q10',
+        type: 'fill',
+        typeName: 'Kéo thả / Bấm chọn từ vào chỗ trống',
+        question: 'Hoàn thiện nhận định về bản sắc phong tục tập quán tại Thành phố Hồ Chí Minh:',
+        segments: [
+          'Phong tục tập quán ở Việt Nam rất ',
+          ' và phong phú. Tại Thành phố Hồ Chí Minh, ba nhóm phong tục phổ biến tiêu biểu nhất gồm: phong tục cưới hỏi, phong tục ',
+          ' và phong tục ',
+          '.'
+        ],
+        answers: ['đa dạng', 'lễ tết', 'tang ma'],
+        distractors: ['đơn điệu', 'săn bắt', 'du mục'],
+        explanation: 'Phong tục tập quán Việt Nam đa dạng và phong phú; ở TP.HCM tiêu biểu là phong tục cưới hỏi, lễ tết và tang ma.'
+      },
+
+      // --- DẠNG 3: 3 CÂU NỐI CỘT A VỚI CỘT B BẰNG ĐƯỜNG NỐI TRỰC QUAN (match) ---
+      {
+        id: 'q11',
+        type: 'match',
+        typeName: 'Nối cột A với cột B bằng đường nối trực quan',
+        question: 'Bấm chọn một hoạt động ở Cột A, sau đó bấm chọn nhóm phong tục tập quán tương ứng ở Cột B để nối:',
+        leftItems: [
+          { id: 'L1', text: '1. Cúng Thôi nôi, đầy tháng' },
+          { id: 'L2', text: '2. Ăn chay ngày Rằm, mùng 1' },
+          { id: 'L3', text: '3. Chào hỏi người lớn, ăn trầu' },
+          { id: 'L4', text: '4. Gói bánh tét, bày mâm ngũ quả' }
+        ],
+        rightItems: [
+          { id: 'R1', text: 'Phong tục liên quan đến đời người' },
+          { id: 'R2', text: 'Phong tục tín ngưỡng, tôn giáo' },
+          { id: 'R3', text: 'Phong tục trong đời sống văn hóa' },
+          { id: 'R4', text: 'Phong tục lễ tết' }
+        ],
+        pairs: { L1: 'R1', L2: 'R2', L3: 'R3', L4: 'R4' },
+        explanation: 'Thôi nôi thuộc vòng đời người; Ăn chay thuộc tín ngưỡng – tôn giáo; Chào hỏi/ăn trầu thuộc đời sống văn hóa; Gói bánh tét/ngũ quả thuộc phong tục lễ tết.'
+      },
+      {
+        id: 'q12',
+        type: 'match',
+        typeName: 'Nối cột A với cột B bằng đường nối trực quan',
+        question: 'Nối tên phong tục ở Cột A với chuỗi hoạt động gắn liền tương ứng tại TP. Hồ Chí Minh ở Cột B:',
+        leftItems: [
+          { id: 'L1', text: '1. Tết Trung thu' },
+          { id: 'L2', text: '2. Phong tục Cưới hỏi' },
+          { id: 'L3', text: '3. Phong tục Tang ma' },
+          { id: 'L4', text: '4. Tết Nguyên đán' }
+        ],
+        rightItems: [
+          { id: 'R1', text: 'Múa lân, rước đèn ông sao, phá cỗ' },
+          { id: 'R2', text: 'Lễ ăn hỏi, bê tráp, uống rượu giao bôi' },
+          { id: 'R3', text: 'Thắp hương viếng, hỏa táng/chôn cất, lễ 50 ngày' },
+          { id: 'R4', text: 'Tảo mộ, đón giao thừa, xin chữ ông đồ' }
+        ],
+        pairs: { L1: 'R1', L2: 'R2', L3: 'R3', L4: 'R4' },
+        explanation: 'Mỗi phong tục có chuỗi nghi thức đặc trưng: Trung thu (múa lân, phá cỗ); Cưới hỏi (bê tráp, giao bôi); Tang ma (viếng hương, lễ 50 ngày); Tết Nguyên đán (tảo mộ, xin chữ).'
+      },
+      {
+        id: 'q13',
+        type: 'match',
+        typeName: 'Nối cột A với cột B bằng đường nối trực quan',
+        question: 'Nối các câu ca dao, tục ngữ ở Cột A với ý nghĩa phong tục tập quán ở Cột B:',
+        leftItems: [
+          { id: 'L1', text: '1. “Miếng trầu là đầu câu chuyện”' },
+          { id: 'L2', text: '2. “Nhất tự vi sư, bán tự vi sư”' },
+          { id: 'L3', text: '3. “Dù ai đi ngược về xuôi / Nhớ ngày giỗ Tổ mùng Mười tháng Ba”' },
+          { id: 'L4', text: '4. “Cây nêu, tràng pháo, bánh chưng xanh”' }
+        ],
+        rightItems: [
+          { id: 'R1', text: 'Phong tục mời trầu mở đầu giao tiếp hiếu khách' },
+          { id: 'R2', text: 'Truyền thống tôn sư trọng đạo trong ứng xử' },
+          { id: 'R3', text: 'Tín ngưỡng thờ cúng tổ tiên, hướng về cội nguồn' },
+          { id: 'R4', text: 'Phong tục đón Tết Nguyên đán cổ truyền' }
+        ],
+        pairs: { L1: 'R1', L2: 'R2', L3: 'R3', L4: 'R4' },
+        explanation: 'Ca dao tục ngữ Việt Nam lưu giữ trọn vẹn các giá trị phong tục giao tiếp, tôn sư trọng đạo, giỗ Tổ và lễ Tết truyền thống.'
+      },
+
+      // --- DẠNG 4: 4 CÂU XỬ LÝ TÌNH HUỐNG THỰC TẾ (situation) ---
+      {
+        id: 'q14',
+        type: 'situation',
+        typeName: 'Xử lý tình huống thực tế',
+        scenario: 'Ngày 23 tháng Chạp, gia đình bạn Nam ở Quận Bình Thạnh (TP.HCM) làm lễ cúng tiễn ông Công, ông Táo. Sau khi cúng xong, mẹ nhờ Nam mang túi cá chép ra kênh Nhiêu Lộc – Thị Nghè để phóng sinh. Tới bờ kênh, Nam thấy có người thả cả túi ni-lông chứa cá xuống nước.',
+        question: 'Nếu là Nam, em sẽ hành động như thế nào để vừa giữ đúng phong tục đẹp vừa bảo vệ môi trường thành phố?',
+        options: [
+          'Nhẹ nhàng mở miệng túi, thả từ từ cá chép xuống nước và mang túi ni-lông bỏ vào thùng rác đúng nơi quy định.',
+          'Thả nguyên cả túi ni-lông xuống kênh cho nhanh để kịp về nhà xem tivi.',
+          'Mang cá chép về lại nhà vì cho rằng phong tục cúng ông Táo đã lỗi thời.',
+          'Đổ hết tro vàng mã đang cháy âm ỉ trực tiếp xuống dòng kênh.'
+        ],
+        correctOption: 'Nhẹ nhàng mở miệng túi, thả từ từ cá chép xuống nước và mang túi ni-lông bỏ vào thùng rác đúng nơi quy định.',
+        explanation: 'Gìn giữ phong tục tập quán cần gắn với nếp sống văn minh đô thị: thả cá nhẹ nhàng không xả túi ni-lông hay tro bụi gây ô nhiễm kênh rạch TP.HCM.'
+      },
+      {
+        id: 'q15',
+        type: 'situation',
+        typeName: 'Xử lý tình huống thực tế',
+        scenario: 'Sáng mùng 1 Tết, khi họ hàng đến chúc Tết gia đình, em họ của Lan (học lớp 3) vừa nhận bao lì xì từ bác liền mở ngay trước mặt khách và chê: "Sao lì xì ít tiền thế ạ?".',
+        question: 'Trong tình huống này, Lan nên khuyên em họ điều gì để đúng với phong tục ứng xử văn hóa ngày Tết?',
+        options: [
+          'Khuyên em nói lời cảm ơn, chúc Tết lại bác và giải thích bao lì xì mang ý nghĩa chúc may mắn chứ không đặt nặng giá trị tiền bên trong.',
+          'Đồng tình với em và nhắc bác lần sau nên lì xì tờ tiền mệnh giá lớn hơn.',
+          'Giật lại bao lì xì của em ngay trước mặt mọi người và mắng em thật to.',
+          'Bảo em cứ mở tất cả bao lì xì của các khách khác để so sánh.'
+        ],
+        correctOption: 'Khuyên em nói lời cảm ơn, chúc Tết lại bác và giải thích bao lì xì mang ý nghĩa chúc may mắn chứ không đặt nặng giá trị tiền bên trong.',
+        explanation: 'Lì xì đầu năm là phong tục trao gửi lời chúc bình an, may mắn. Trẻ em cần nhận bằng hai tay, lễ phép cảm ơn và không mở phong bao trước mặt người tặng.'
+      },
+      {
+        id: 'q16',
+        type: 'situation',
+        typeName: 'Xử lý tình huống thực tế',
+        scenario: 'Trong giờ thảo luận nhóm môn Giáo dục địa phương lớp 6, bạn Hùng cho rằng: "Ở Thành phố Hồ Chí Minh hiện đại ngày nay, các phong tục như xin chữ ông đồ hay gói bánh tét ngày Tết không còn cần thiết nữa vì siêu thị bán sẵn hết rồi".',
+        question: 'Em sẽ dùng lí lẽ nào dưới đây để góp ý thuyết phục bạn Hùng?',
+        options: [
+          'Các hoạt động ấy không chỉ tạo ra sản phẩm vật chất mà còn gắn kết tình cảm gia đình, lưu giữ cội nguồn và bản sắc văn hóa dân tộc.',
+          'Ý kiến của Hùng hoàn toàn đúng, học sinh thành phố không cần tìm hiểu phong tục truyền thống.',
+          'Chỉ người lớn tuổi mới cần quan tâm đến phong tục tập quán, học sinh chỉ cần học Toán và Tiếng Anh.',
+          'Chúng ta nên cấm bán bánh tét ở siêu thị để bắt buộc mọi nhà phải tự gói.'
+        ],
+        correctOption: 'Các hoạt động ấy không chỉ tạo ra sản phẩm vật chất mà còn gắn kết tình cảm gia đình, lưu giữ cội nguồn và bản sắc văn hóa dân tộc.',
+        explanation: 'Giá trị cốt lõi của phong tục tập quán nằm ở tinh thần sum vầy, lòng biết ơn tổ tiên và bản sắc văn hóa – điều không thể thay thế bằng hàng hóa mua sẵn.'
+      },
+      {
+        id: 'q17',
+        type: 'situation',
+        typeName: 'Xử lý tình huống thực tế',
+        scenario: 'Khu phố nhà Minh ở Thành phố Hồ Chí Minh có một gia đình hàng xóm vừa có người thân qua đời và đang tổ chức tang lễ tại nhà.',
+        question: 'Là học sinh sống trong khu phố, Minh và các bạn nên ứng xử như thế nào cho phù hợp với phong tục tang ma và tình làng nghĩa xóm?',
+        options: [
+          'Giữ trật tự, không mở nhạc lớn hay đùa giỡn ồn ào trước cửa nhà tang lễ; ăn mặc lịch sự, nghiêm túc nếu cùng gia đình sang thắp hương chia buồn.',
+          'Tụ tập trước rạp tang lễ để quay phim, chụp ảnh đăng lên mạng xã hội câu lượt thích.',
+          'Tổ chức hát karaoke và đá bóng ngay sát nhà đang có tang lễ.',
+          'Mặc quần áo sặc sỡ, cười đùa lớn tiếng khi đi ngang qua khu vực viếng.'
+        ],
+        correctOption: 'Giữ trật tự, không mở nhạc lớn hay đùa giỡn ồn ào trước cửa nhà tang lễ; ăn mặc lịch sự, nghiêm túc nếu cùng gia đình sang thắp hương chia buồn.',
+        explanation: 'Phong tục tang ma đề cao sự trang nghiêm, tôn trọng và sẻ chia nỗi buồn với gia quyến trong cộng đồng khu phố.'
+      },
+
+      // --- DẠNG 5: 3 CÂU TRẮC NGHIỆM ĐÚNG - SAI GỒM 4 Ý a, b, c, d (tf) ---
+      {
+        id: 'q18',
+        type: 'tf',
+        typeName: 'Trắc nghiệm Đúng – Sai (4 ý)',
+        question: 'Đọc các nhận định sau về khái niệm và phân loại phong tục tập quán ở Việt Nam. Chọn Đúng hoặc Sai cho mỗi ý:',
+        statements: [
+          { key: 'a', text: 'Phong tục và tập quán đều là những thói quen tốt đẹp được cộng đồng công nhận và làm theo.', answer: true },
+          { key: 'b', text: 'Tập quán chỉ tồn tại trong các nghi lễ tôn giáo, không liên quan đến lao động sản xuất hằng ngày.', answer: false },
+          { key: 'c', text: 'Cúng thôi nôi, lễ ăn hỏi và tang ma thuộc nhóm phong tục liên quan đến đời người.', answer: true },
+          { key: 'd', text: 'Việc chấp hành đi lề đường bên phải là một phong tục tập quán cổ truyền của làng xã.', answer: false }
+        ],
+        explanation: 'Ý a Đúng; Ý b Sai (tập quán gắn với đời sống xã hội, sản xuất và sinh hoạt hằng ngày); Ý c Đúng; Ý d Sai (đi bên phải là quy định của Luật Giao thông).'
+      },
+      {
+        id: 'q19',
+        type: 'tf',
+        typeName: 'Trắc nghiệm Đúng – Sai (4 ý)',
+        question: 'Xét các hoạt động diễn ra trong dịp Tết Nguyên đán ở Thành phố Hồ Chí Minh. Chọn Đúng hoặc Sai cho mỗi ý:',
+        statements: [
+          { key: 'a', text: 'Cúng ông Công, ông Táo và lau dọn nhà cửa là những hoạt động diễn ra trước Tết Nguyên đán.', answer: true },
+          { key: 'b', text: 'Hoạt động tảo mộ tổ tiên thường được thực hiện sau khi hết kỳ nghỉ Tết Nguyên đán.', answer: false },
+          { key: 'c', text: 'Đón giao thừa, chúc Tết ông bà và lì xì mừng tuổi là các hoạt động diễn ra trong dịp Tết.', answer: true },
+          { key: 'd', text: 'Xin chữ ông đồ đầu năm thể hiện truyền thống hiếu học và ước vọng tốt đẹp của người dân thành phố.', answer: true }
+        ],
+        explanation: 'Ý a, c, d Đúng; Ý b Sai vì tảo mộ (chạp mả) là hoạt động mời tổ tiên về ăn Tết nên diễn ra vào những ngày cuối năm trước Tết.'
+      },
+      {
+        id: 'q20',
+        type: 'tf',
+        typeName: 'Trắc nghiệm Đúng – Sai (4 ý)',
+        question: 'Đánh giá các phát biểu sau về phong tục tập quán tiêu biểu tại Thành phố Hồ Chí Minh. Chọn Đúng hoặc Sai cho mỗi ý:',
+        statements: [
+          { key: 'a', text: 'Ba phong tục phổ biến tiêu biểu ở Thành phố Hồ Chí Minh là phong tục cưới hỏi, lễ tết và tang ma.', answer: true },
+          { key: 'b', text: 'Múa lân sư rồng, rước đèn ông sao và phá cỗ là các hoạt động gắn với Tết Trung thu.', answer: true },
+          { key: 'c', text: 'Lễ ăn hỏi, bê tráp và uống rượu giao bôi là nghi thức thuộc phong tục tang ma.', answer: false },
+          { key: 'd', text: 'Học sinh lớp 6 có thể góp phần giữ gìn phong tục địa phương bằng cách tìm hiểu, trân trọng và thực hành nếp sống văn minh trong lễ tết.', answer: true }
+        ],
+        explanation: 'Ý a, b, d Đúng; Ý c Sai vì lễ ăn hỏi, bê tráp và uống rượu giao bôi thuộc phong tục cưới hỏi.'
+      }
+    ];
+
+    // =========================================================
+    // 5. TRẠNG THÁI & LOGIC XỬ LÝ QUIZ TƯƠNG TÁC
+    // =========================================================
+    let quizQuestions = [];
+    let quizState = {}; // Lưu trạng thái làm bài của từng câu
+    let viewAllMode = false;
+    let currentQuestionIdx = 0;
+    let selectedFillChip = null; // { qId, chipIdx, word }
+    let selectedMatchLeft = null; // { qId, leftId }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initQuiz(withSound = false) {
+      // Đảo thứ tự câu hỏi và đảo toàn bộ phương án / thẻ từ / cột nối
+      const shuffledQs = shuffleArray(rawQuestions);
+      quizQuestions = shuffledQs.map(q => {
+        const clone = JSON.parse(JSON.stringify(q));
+        if (clone.type === 'mcq' || clone.type === 'situation') {
+          clone.shuffledOptions = shuffleArray(clone.options);
+        } else if (clone.type === 'fill') {
+          clone.wordBank = shuffleArray([...clone.answers, ...clone.distractors]);
+        } else if (clone.type === 'match') {
+          clone.shuffledLeft = shuffleArray(clone.leftItems);
+          clone.shuffledRight = shuffleArray(clone.rightItems);
+        }
+        return clone;
+      });
+
+      quizState = {};
+      quizQuestions.forEach(q => {
+        if (q.type === 'mcq' || q.type === 'situation') {
+          quizState[q.id] = { answered: false, chosen: null, isCorrect: false };
+        } else if (q.type === 'fill') {
+          quizState[q.id] = {
+            answered: false,
+            slots: new Array(q.answers.length).fill(null), // lưu index trong wordBank
+            isCorrect: false
+          };
+        } else if (q.type === 'match') {
+          quizState[q.id] = {
+            answered: false,
+            userPairs: {}, // { L1: 'R2', ... }
+            isCorrect: false
+          };
+        } else if (q.type === 'tf') {
+          quizState[q.id] = {
+            answered: false,
+            choices: {}, // { a: true, b: false, ... }
+            isCorrect: false
+          };
+        }
+      });
+
+      currentQuestionIdx = 0;
+      selectedFillChip = null;
+      selectedMatchLeft = null;
+      updateQuizHeader();
+      renderQuiz();
+      if (withSound) playTone('click');
+    }
+
+    function updateQuizHeader() {
+      let score = 0;
+      let answeredCount = 0;
+      quizQuestions.forEach(q => {
+        const st = quizState[q.id];
+        if (st && st.answered) {
+          answeredCount++;
+          if (st.isCorrect) score++;
+        }
+      });
+      document.getElementById('quiz-score').textContent = score;
+      document.getElementById('quiz-answered-count').textContent = answeredCount;
+
+      // Cập nhật dãy số 1-20
+      const navGrid = document.getElementById('question-nav-grid');
+      navGrid.innerHTML = quizQuestions.map((q, idx) => {
+        const st = quizState[q.id];
+        let colorClass = 'bg-slate-200 text-slate-800 hover:bg-slate-300';
+        if (st.answered) {
+          colorClass = st.isCorrect
+            ? 'bg-emerald-600 text-white'
+            : 'bg-rose-600 text-white';
+        }
+        const activeRing = (!viewAllMode && idx === currentQuestionIdx)
+          ? 'ring-4 ring-amber-400 scale-105'
+          : '';
+        return `
+          <button onclick="jumpToQuestion(${idx})" class="tv-btn py-2 rounded-lg font-extrabold text-sm ${colorClass} ${activeRing}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function jumpToQuestion(idx) {
+      currentQuestionIdx = idx;
+      playTone('click');
+      if (viewAllMode) {
+        const el = document.getElementById('q-card-' + idx);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        renderQuiz();
+        updateQuizHeader();
+      }
+    }
+
+    function navigateQuestion(step) {
+      const next = currentQuestionIdx + step;
+      if (next >= 0 && next < quizQuestions.length) {
+        currentQuestionIdx = next;
+        playTone('click');
+        renderQuiz();
+        updateQuizHeader();
+      }
+    }
+
+    function toggleQuizViewMode() {
+      viewAllMode = !viewAllMode;
+      const btn = document.getElementById('btn-view-mode');
+      const singleNav = document.getElementById('single-nav-controls');
+      if (viewAllMode) {
+        btn.textContent = '🔍 Xem từng câu lớn';
+        singleNav.classList.add('hidden');
+      } else {
+        btn.textContent = '📋 Xem tất cả 20 câu';
+        singleNav.classList.remove('hidden');
+      }
+      playTone('click');
+      renderQuiz();
+      updateQuizHeader();
+    }
+
+    // =========================================================
+    // 6. RENDER GIAO DIỆN TỪNG DẠNG CÂU HỎI
+    // =========================================================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const listToRender = viewAllMode
+        ? quizQuestions.map((q, idx) => ({ q, idx }))
+        : [{ q: quizQuestions[currentQuestionIdx], idx: currentQuestionIdx }];
+
+      container.innerHTML = listToRender.map(({ q, idx }) => renderSingleQuestionCard(q, idx)).join('');
+
+      if (!viewAllMode) {
+        document.getElementById('single-q-indicator').textContent = `Câu ${currentQuestionIdx + 1} / ${quizQuestions.length}`;
+        document.getElementById('btn-prev-q').disabled = currentQuestionIdx === 0;
+        document.getElementById('btn-next-q').disabled = currentQuestionIdx === quizQuestions.length - 1;
+      }
+
+      setTimeout(redrawAllMatchLines, 50);
+    }
+
+    function renderSingleQuestionCard(q, idx) {
+      const st = quizState[q.id];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      let badgeColor = 'bg-blue-100 text-blue-900';
+      if (q.type === 'fill') badgeColor = 'bg-purple-100 text-purple-900';
+      if (q.type === 'match') badgeColor = 'bg-teal-100 text-teal-900';
+      if (q.type === 'situation') badgeColor = 'bg-amber-100 text-amber-900';
+      if (q.type === 'tf') badgeColor = 'bg-pink-100 text-pink-900';
+
+      let bodyHtml = '';
+
+      // 1. Dạng MCQ & Situation
+      if (q.type === 'mcq' || q.type === 'situation') {
+        const scenarioHtml = q.type === 'situation'
+          ? `<div class="bg-amber-50 border-l-8 border-amber-500 p-4 rounded-r-2xl mb-4 text-slate-800">
+               <div class="font-extrabold text-amber-800 text-sm uppercase tracking-wider mb-1">📌 Tình huống thực tế:</div>
+               <p class="font-medium">${q.scenario}</p>
+             </div>`
+          : '';
+
+        const optionsHtml = q.shuffledOptions.map((opt, oIdx) => {
+          let optStyle = 'bg-slate-50 hover:bg-blue-50 border-slate-300 text-slate-900';
+          let iconBadge = `<span class="w-10 h-10 rounded-xl bg-slate-200 text-slate-800 font-extrabold flex items-center justify-center shrink-0">${letters[oIdx]}</span>`;
+
+          if (st.answered) {
+            if (opt === q.correctOption) {
+              optStyle = 'bg-emerald-100 border-emerald-600 text-emerald-950 font-bold ring-2 ring-emerald-400';
+              iconBadge = `<span class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center shrink-0">✓</span>`;
+            } else if (opt === st.chosen && opt !== q.correctOption) {
+              optStyle = 'bg-rose-100 border-rose-600 text-rose-950 line-through opacity-90';
+              iconBadge = `<span class="w-10 h-10 rounded-xl bg-rose-600 text-white font-extrabold flex items-center justify-center shrink-0">✕</span>`;
+            } else {
+              optStyle = 'bg-slate-100 border-slate-200 text-slate-500 opacity-70';
+            }
+          }
+
+          return `
+            <button
+              onclick="handleMcqSelect('${q.id}', ${oIdx})"
+              ${st.answered ? 'disabled' : ''}
+              class="tv-btn w-full text-left p-4 rounded-2xl border-2 flex items-center gap-4 ${optStyle}">
+              ${iconBadge}
+              <span class="flex-1">${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        bodyHtml = `${scenarioHtml}<div class="grid grid-cols-1 gap-3">${optionsHtml}</div>`;
+      }
+
+      // 2. Dạng Fill (Kéo thả / Bấm chọn thẻ từ)
+      else if (q.type === 'fill') {
+        let sentenceHtml = '<div class="bg-slate-50 p-5 rounded-2xl border-2 border-slate-200 leading-loose mb-4 font-medium">';
+        q.segments.forEach((seg, sIdx) => {
+          sentenceHtml += `<span>${seg}</span>`;
+          if (sIdx < q.answers.length) {
+            const wordIdx = st.slots[sIdx];
+            const wordText = wordIdx !== null ? q.wordBank[wordIdx] : `(${sIdx + 1}) Kéo/chọn từ`;
+            let slotClass = 'blank-slot';
+            if (wordIdx !== null) slotClass += ' filled';
+            if (st.answered) {
+              const isSlotRight = wordIdx !== null && q.wordBank[wordIdx] === q.answers[sIdx];
+              slotClass += isSlotRight ? ' correct' : ' wrong';
+            }
+            sentenceHtml += `
+              <span
+                onclick="handleSlotClick('${q.id}', ${sIdx})"
+                ondragover="event.preventDefault()"
+                ondrop="handleSlotDrop(event, '${q.id}', ${sIdx})"
+                class="${slotClass}">
+                ${wordText}
+              </span>
+            `;
+          }
+        });
+        sentenceHtml += '</div>';
+
+        const chipsHtml = q.wordBank.map((word, wIdx) => {
+          const isUsed = st.slots.includes(wIdx);
+          const isSelected = selectedFillChip && selectedFillChip.qId === q.id && selectedFillChip.chipIdx === wIdx;
+          return `
+            <span
+              draggable="${!st.answered && !isUsed}"
+              ondragstart="handleChipDragStart(event, '${q.id}', ${wIdx})"
+              onclick="handleChipClick('${q.id}', ${wIdx})"
+              class="word-chip inline-block px-4 py-2 rounded-xl font-bold border-2 border-blue-400 bg-white text-blue-900 shadow-sm ${isUsed ? 'used' : ''} ${isSelected ? 'selected-chip' : ''}">
+              🏷️ ${word}
+            </span>
+          `;
+        }).join('');
+
+        const actionBar = !st.answered
+          ? `<div class="mt-4 flex items-center gap-3 flex-wrap">
+               <button onclick="checkFillAnswer('${q.id}')" class="tv-btn bg-blue-600 hover:bg-blue-700 text-white font-extrabold px-6 py-2.5 rounded-xl shadow">
+                 ✅ Kiểm tra đáp án
+               </button>
+               <button onclick="clearFillSlots('${q.id}')" class="tv-btn bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-2.5 rounded-xl">
+                 🔄 Xóa ô trống
+               </button>
+               <span class="text-sm text-slate-500 italic">Mẹo: Kéo thả thẻ từ hoặc bấm chọn thẻ từ rồi bấm vào ô trống (bấm vào ô đã điền để gỡ ra).</span>
+             </div>`
+          : '';
+
+        bodyHtml = `
+          ${sentenceHtml}
+          <div class="bg-blue-50/70 p-4 rounded-2xl border border-blue-200">
+            <div class="text-sm font-extrabold text-blue-900 uppercase mb-2.5">Kho thẻ từ (gồm cả từ nhiễu):</div>
+            <div class="flex flex-wrap gap-2.5">${chipsHtml}</div>
+          </div>
+          ${actionBar}
+        `;
+      }
+
+      // 3. Dạng Match (Nối cột A - B bằng đường nối SVG)
+      else if (q.type === 'match') {
+        const leftHtml = q.shuffledLeft.map(item => {
+          const pairedRightId = st.userPairs[item.id];
+          const isActive = selectedMatchLeft && selectedMatchLeft.qId === q.id && selectedMatchLeft.leftId === item.id;
+          let cls = 'match-item bg-white border-2 border-slate-300 p-3.5 rounded-2xl font-bold text-slate-900 shadow-sm flex items-center justify-between gap-2';
+          if (isActive) cls += ' active-left';
+          else if (pairedRightId) cls += ' paired';
+
+          if (st.answered) {
+            cls += (pairedRightId === q.pairs[item.id]) ? ' correct-pair' : ' wrong-pair';
+          }
+
+          return `
+            <div id="match-${q.id}-${item.id}" onclick="handleMatchLeftClick('${q.id}', '${item.id}')" class="${cls}">
+              <span>${item.text}</span>
+              <span class="w-4 h-4 rounded-full bg-blue-600 shrink-0"></span>
+            </div>
+          `;
+        }).join('');
+
+        const rightHtml = q.shuffledRight.map(item => {
+          const isPaired = Object.values(st.userPairs).includes(item.id);
+          let cls = 'match-item bg-white border-2 border-slate-300 p-3.5 rounded-2xl font-medium text-slate-900 shadow-sm flex items-center gap-2';
+          if (isPaired) cls += ' paired';
+
+          if (st.answered) {
+            const matchedLeft = Object.keys(st.userPairs).find(k => st.userPairs[k] === item.id);
+            if (matchedLeft && q.pairs[matchedLeft] === item.id) {
+              cls += ' correct-pair';
+            } else {
+              cls += ' wrong-pair';
+            }
+          }
+
+          return `
+            <div id="match-${q.id}-${item.id}" onclick="handleMatchRightClick('${q.id}', '${item.id}')" class="${cls}">
+              <span class="w-4 h-4 rounded-full bg-amber-500 shrink-0"></span>
+              <span>${item.text}</span>
+            </div>
+          `;
+        }).join('');
+
+        const matchAction = !st.answered
+          ? `<div class="mt-4 flex items-center gap-3 flex-wrap">
+               <button onclick="checkMatchAnswer('${q.id}')" class="tv-btn bg-blue-600 hover:bg-blue-700 text-white font-extrabold px-6 py-2.5 rounded-xl shadow">
+                 ✅ Kiểm tra đường nối
+               </button>
+               <button onclick="resetMatchPairs('${q.id}')" class="tv-btn bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-2.5 rounded-xl">
+                 🔄 Xóa đường nối
+               </button>
+               <span class="text-sm text-slate-500 italic">Bấm 1 mục bên Cột A rồi bấm 1 mục bên Cột B để nối.</span>
+             </div>`
+          : '';
+
+        bodyHtml = `
+          <div id="match-area-${q.id}" class="relative grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-slate-50 p-4 rounded-2xl border-2 border-slate-200">
+            <svg id="svg-${q.id}" class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+            <div class="md:col-span-5 space-y-3 z-10">
+              <div class="font-extrabold text-blue-900 text-center bg-blue-100 py-1.5 rounded-xl">CỘT A</div>
+              ${leftHtml}
+            </div>
+            <div class="hidden md:block md:col-span-2"></div>
+            <div class="md:col-span-5 space-y-3 z-10">
+              <div class="font-extrabold text-amber-900 text-center bg-amber-100 py-1.5 rounded-xl">CỘT B</div>
+              ${rightHtml}
+            </div>
+          </div>
+          ${matchAction}
+        `;
+      }
+
+      // 4. Dạng True/False (Đúng - Sai 4 ý)
+      else if (q.type === 'tf') {
+        const rowsHtml = q.statements.map(stmt => {
+          const chosen = st.choices[stmt.key];
+          let rowBg = 'bg-slate-50 border-slate-200';
+          if (st.answered) {
+            rowBg = (chosen === stmt.answer)
+              ? 'bg-emerald-50 border-emerald-500'
+              : 'bg-rose-50 border-rose-500';
+          }
+
+          const trueBtnClass = chosen === true
+            ? 'bg-blue-600 text-white border-blue-800 ring-2 ring-blue-300'
+            : 'bg-white text-slate-800 border-slate-300 hover:bg-blue-50';
+
+          const falseBtnClass = chosen === false
+            ? 'bg-amber-600 text-white border-amber-800 ring-2 ring-amber-300'
+            : 'bg-white text-slate-800 border-slate-300 hover:bg-amber-50';
+
+          const resultTag = st.answered
+            ? `<span class="ml-2 font-extrabold text-sm px-2.5 py-1 rounded-lg ${chosen === stmt.answer ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                 Đáp án: ${stmt.answer ? 'ĐÚNG' : 'SAI'}
+               </span>`
+            : '';
+
+          return `
+            <div class="p-4 rounded-2xl border-2 flex flex-col md:flex-row md:items-center justify-between gap-3 ${rowBg}">
+              <div class="flex-1 font-medium text-slate-900">
+                <span class="font-extrabold text-blue-800 uppercase mr-1">${stmt.key})</span>
+                <span>${stmt.text}</span>
+                ${resultTag}
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <button
+                  onclick="handleTfChoice('${q.id}', '${stmt.key}', true)"
+                  ${st.answered ? 'disabled' : ''}
+                  class="tv-btn px-5 py-2 rounded-xl font-extrabold border-2 ${trueBtnClass}">
+                  ĐÚNG
+                </button>
+                <button
+                  onclick="handleTfChoice('${q.id}', '${stmt.key}', false)"
+                  ${st.answered ? 'disabled' : ''}
+                  class="tv-btn px-5 py-2 rounded-xl font-extrabold border-2 ${falseBtnClass}">
+                  SAI
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const tfAction = !st.answered
+          ? `<div class="mt-4">
+               <button onclick="checkTfAnswer('${q.id}')" class="tv-btn bg-blue-600 hover:bg-blue-700 text-white font-extrabold px-6 py-2.5 rounded-xl shadow">
+                 ✅ Chấm điểm câu Đúng – Sai
+               </button>
+             </div>`
+          : '';
+
+        bodyHtml = `<div class="space-y-3">${rowsHtml}</div>${tfAction}`;
+      }
+
+      // Khung kết quả & giải thích tức thì sau khi làm xong câu đó
+      let feedbackHtml = '';
+      if (st.answered) {
+        feedbackHtml = st.isCorrect
+          ? `<div class="animate-pop mt-5 bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-4 text-emerald-950">
+               <div class="font-extrabold text-emerald-700 text-lg mb-1">🎉 CHÍNH XÁC! (+1 điểm)</div>
+               <p><strong>Giải thích:</strong> ${q.explanation}</p>
+             </div>`
+          : `<div class="animate-pop mt-5 bg-rose-50 border-2 border-rose-500 rounded-2xl p-4 text-rose-950">
+               <div class="font-extrabold text-rose-700 text-lg mb-1">💡 CHƯA CHÍNH XÁC!</div>
+               <p><strong>Giải thích:</strong> ${q.explanation}</p>
+             </div>`;
+      }
+
+      return `
+        <article id="q-card-${idx}" class="bg-white rounded-3xl p-6 md:p-7 shadow-lg border-2 ${st.answered ? (st.isCorrect ? 'border-emerald-400' : 'border-rose-400') : 'border-slate-200'}">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="bg-slate-900 text-amber-300 font-extrabold px-3.5 py-1 rounded-xl text-base">CÂU ${idx + 1}</span>
+              <span class="font-bold px-3 py-1 rounded-xl text-sm ${badgeColor}">${q.typeName}</span>
+            </div>
+            ${st.answered ? `<span class="font-extrabold text-sm px-3 py-1 rounded-full ${st.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${st.isCorrect ? 'Đã đạt điểm' : 'Cần lưu ý'}</span>` : ''}
+          </div>
+          <h3 class="font-extrabold text-slate-900 mb-4">${q.question}</h3>
+          ${bodyHtml}
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    // =========================================================
+    // 7. XỬ LÝ TƯƠNG TÁC CHO TỪNG DẠNG CÂU HỎI
+    // =========================================================
+
+    // --- Dạng 1 & 4: MCQ & Situation ---
+    function handleMcqSelect(qId, optionIdx) {
+      const q = quizQuestions.find(item => item.id === qId);
+      const st = quizState[qId];
+      if (!q || st.answered) return;
+
+      const chosen = q.shuffledOptions[optionIdx];
+      st.answered = true;
+      st.chosen = chosen;
+      st.isCorrect = (chosen === q.correctOption);
+
+      playTone(st.isCorrect ? 'correct' : 'wrong');
+      checkAllCompletedFanfare();
+      updateQuizHeader();
+      renderQuiz();
+    }
+
+    // --- Dạng 2: Fill (Kéo thả & Bấm chọn thẻ từ) ---
+    function handleChipClick(qId, chipIdx) {
+      const st = quizState[qId];
+      if (st.answered || st.slots.includes(chipIdx)) return;
+
+      // Nếu đang chọn chính thẻ này -> bỏ chọn
+      if (selectedFillChip && selectedFillChip.qId === qId && selectedFillChip.chipIdx === chipIdx) {
+        selectedFillChip = null;
+      } else {
+        selectedFillChip = { qId, chipIdx };
+        // Tự động điền vào ô trống đầu tiên còn rỗng để thao tác trên TV cực nhanh
+        const firstEmpty = st.slots.indexOf(null);
+        if (firstEmpty !== -1) {
+          st.slots[firstEmpty] = chipIdx;
+          selectedFillChip = null;
+        }
+      }
+      playTone('click');
+      renderQuiz();
+    }
+
+    function handleChipDragStart(event, qId, chipIdx) {
+      event.dataTransfer.setData('text/plain', JSON.stringify({ qId, chipIdx }));
+    }
+
+    function handleSlotDrop(event, qId, slotIdx) {
+      event.preventDefault();
+      const st = quizState[qId];
+      if (st.answered) return;
+      try {
+        const data = JSON.parse(event.dataTransfer.getData('text/plain'));
+        if (data.qId === qId && !st.slots.includes(data.chipIdx)) {
+          st.slots[slotIdx] = data.chipIdx;
+          selectedFillChip = null;
+          playTone('click');
+          renderQuiz();
+        }
+      } catch (e) {}
+    }
+
+    function handleSlotClick(qId, slotIdx) {
+      const st = quizState[qId];
+      if (st.answered) return;
+
+      // Nếu đang có thẻ được chọn -> điền vào ô này
+      if (selectedFillChip && selectedFillChip.qId === qId) {
+        st.slots[slotIdx] = selectedFillChip.chipIdx;
+        selectedFillChip = null;
+        playTone('click');
+        renderQuiz();
+        return;
+      }
+
+      // Nếu ô đã có từ -> gỡ từ đó trả về kho
+      if (st.slots[slotIdx] !== null) {
+        st.slots[slotIdx] = null;
+        playTone('click');
+        renderQuiz();
+      }
+    }
+
+    function clearFillSlots(qId) {
+      const st = quizState[qId];
+      if (st.answered) return;
+      st.slots = st.slots.map(() => null);
+      selectedFillChip = null;
+      playTone('click');
+      renderQuiz();
+    }
+
+    function checkFillAnswer(qId) {
+      const q = quizQuestions.find(item => item.id === qId);
+      const st = quizState[qId];
+      if (st.answered) return;
+
+      if (st.slots.includes(null)) {
+        alert('Em hãy điền đầy đủ tất cả các ô trống trước khi kiểm tra nhé!');
+        return;
+      }
+
+      const allRight = q.answers.every((ans, idx) => q.wordBank[st.slots[idx]] === ans);
+      st.answered = true;
+      st.isCorrect = allRight;
+
+      playTone(st.isCorrect ? 'correct' : 'wrong');
+      checkAllCompletedFanfare();
+      updateQuizHeader();
+      renderQuiz();
+    }
+
+    // --- Dạng 3: Match (Nối cột A - B bằng đường nối SVG) ---
+    function handleMatchLeftClick(qId, leftId) {
+      const st = quizState[qId];
+      if (st.answered) return;
+
+      if (selectedMatchLeft && selectedMatchLeft.qId === qId && selectedMatchLeft.leftId === leftId) {
+        selectedMatchLeft = null;
+      } else {
+        selectedMatchLeft = { qId, leftId };
+      }
+      playTone('click');
+      renderQuiz();
+    }
+
+    function handleMatchRightClick(qId, rightId) {
+      const st = quizState[qId];
+      if (st.answered) return;
+
+      if (!selectedMatchLeft || selectedMatchLeft.qId !== qId) {
+        alert('Em hãy bấm chọn một mục ở CỘT A trước, sau đó bấm chọn mục tương ứng ở CỘT B!');
+        return;
+      }
+
+      const leftId = selectedMatchLeft.leftId;
+      // Nếu rightId đã được nối với left khác -> gỡ nối cũ
+      Object.keys(st.userPairs).forEach(k => {
+        if (st.userPairs[k] === rightId) {
+          delete st.userPairs[k];
+        }
+      });
+
+      st.userPairs[leftId] = rightId;
+      selectedMatchLeft = null;
+      playTone('click');
+      renderQuiz();
+    }
+
+    function resetMatchPairs(qId) {
+      const st = quizState[qId];
+      if (st.answered) return;
+      st.userPairs = {};
+      selectedMatchLeft = null;
+      playTone('click');
+      renderQuiz();
+    }
+
+    function checkMatchAnswer(qId) {
+      const q = quizQuestions.find(item => item.id === qId);
+      const st = quizState[qId];
+      if (st.answered) return;
+
+      if (Object.keys(st.userPairs).length < q.leftItems.length) {
+        alert('Em hãy nối đủ tất cả 4 cặp ở Cột A và Cột B trước khi kiểm tra nhé!');
+        return;
+      }
+
+      const allRight = Object.keys(q.pairs).every(lKey => st.userPairs[lKey] === q.pairs[lKey]);
+      st.answered = true;
+      st.isCorrect = allRight;
+
+      playTone(st.isCorrect ? 'correct' : 'wrong');
+      checkAllCompletedFanfare();
+      updateQuizHeader();
+      renderQuiz();
+    }
+
+    function redrawAllMatchLines() {
+      quizQuestions.forEach(q => {
+        if (q.type !== 'match') return;
+        const area = document.getElementById('match-area-' + q.id);
+        const svg = document.getElementById('svg-' + q.id);
+        if (!area || !svg) return;
+
+        const areaRect = area.getBoundingClientRect();
+        if (areaRect.width === 0) return;
+
+        svg.setAttribute('width', areaRect.width);
+        svg.setAttribute('height', areaRect.height);
+        svg.innerHTML = '';
+
+        const st = quizState[q.id];
+        const lineColors = ['#2563eb', '#d97706', '#7c3aed', '#0891b2'];
+
+        Object.keys(st.userPairs).forEach((leftId, idx) => {
+          const rightId = st.userPairs[leftId];
+          const leftEl = document.getElementById(`match-${q.id}-${leftId}`);
+          const rightEl = document.getElementById(`match-${q.id}-${rightId}`);
+          if (!leftEl || !rightEl) return;
+
+          const lRect = leftEl.getBoundingClientRect();
+          const rRect = rightEl.getBoundingClientRect();
+
+          const x1 = lRect.right - areaRect.left;
+          const y1 = lRect.top + lRect.height / 2 - areaRect.top;
+          const x2 = rRect.left - areaRect.left;
+          const y2 = rRect.top + rRect.height / 2 - areaRect.top;
+
+          let strokeColor = lineColors[idx % lineColors.length];
+          if (st.answered) {
+            strokeColor = (q.pairs[leftId] === rightId) ? '#16a34a' : '#dc2626';
+          }
+
+          const ctrlOffset = Math.abs(x2 - x1) * 0.45;
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', `M ${x1} ${y1} C ${x1 + ctrlOffset} ${y1}, ${x2 - ctrlOffset} ${y2}, ${x2} ${y2}`);
+          path.setAttribute('stroke', strokeColor);
+          path.setAttribute('stroke-width', '4.5');
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke-linecap', 'round');
+          svg.appendChild(path);
+        });
+      });
+    }
+
+    // --- Dạng 5: True/False (Đúng - Sai 4 ý) ---
+    function handleTfChoice(qId, stmtKey, val) {
+      const st = quizState[qId];
+      if (st.answered) return;
+      st.choices[stmtKey] = val;
+      playTone('click');
+      renderQuiz();
+    }
+
+    function checkTfAnswer(qId) {
+      const q = quizQuestions.find(item => item.id === qId);
+      const st = quizState[qId];
+      if (st.answered) return;
+
+      if (Object.keys(st.choices).length < q.statements.length) {
+        alert('Em hãy chọn Đúng hoặc Sai cho cả 4 ý (a, b, c, d) trước khi chấm điểm nhé!');
+        return;
+      }
+
+      const allRight = q.statements.every(s => st.choices[s.key] === s.answer);
+      st.answered = true;
+      st.isCorrect = allRight;
+
+      playTone(st.isCorrect ? 'correct' : 'wrong');
+      checkAllCompletedFanfare();
+      updateQuizHeader();
+      renderQuiz();
+    }
+
+    function checkAllCompletedFanfare() {
+      const allDone = quizQuestions.every(q => quizState[q.id].answered);
+      if (allDone) {
+        setTimeout(() => playTone('fanfare'), 350);
+      }
+    }
+
+    // Tự động vẽ lại đường nối SVG khi thay đổi kích thước cửa sổ / TV
+    window.addEventListener('resize', redrawAllMatchLines);
+
+    // Khởi tạo bài quiz ngay khi tải trang
+    window.addEventListener('DOMContentLoaded', () => {
+      initQuiz(false);
+    });
+  </script>
+</body>
+</html>
