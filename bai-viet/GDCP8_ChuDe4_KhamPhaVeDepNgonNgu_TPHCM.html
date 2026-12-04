@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GDĐP 8 - Chủ đề 4: Khám phá vẻ đẹp của ngôn ngữ địa phương ở TP.HCM</title>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --primary-light: #e0f2fe;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --success: #059669;
+    --success-light: #d1fae5;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --font-scale: 1;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: calc(19px * var(--font-scale));
+    padding-bottom: 80px;
+  }
+
+  /* Thanh điều khiển trên cùng tối ưu cho Tivi lớp học */
+  .tv-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+
+  .tv-title {
+    font-weight: 800;
+    font-size: 1.12rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tv-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-tv {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.35);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-tv:hover, .btn-tv.active {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #0f172a;
+    transform: translateY(-1px);
+  }
+
+  .btn-board {
+    background: #10b981;
+    border-color: #10b981;
+    color: #fff;
+  }
+  .btn-board:hover {
+    background: #059669;
+    color: #fff;
+  }
+
+  /* Tabs điều hướng chính */
+  .nav-tabs {
+    max-width: 1340px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 250px;
+    padding: 18px 24px;
+    font-size: calc(1.15rem * var(--font-scale));
+    font-weight: 800;
+    border: 3px solid var(--border);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--primary);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(15, 76, 129, 0.3);
+  }
+
+  .container {
+    max-width: 1340px;
+    margin: 24px auto;
+    padding: 0 20px;
+  }
+
+  .section-panel {
+    display: none;
+  }
+  .section-panel.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Thẻ nội dung lý thuyết */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 2px solid #e2e8f0;
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #0f4c81 0%, #1d4ed8 100%);
+    color: white;
+    border-radius: 22px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 25px rgba(15, 76, 129, 0.25);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: #fbbf24;
+    color: #0f172a;
+    font-weight: 800;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.9em;
+    margin-bottom: 12px;
+  }
+
+  .hero-banner h1 {
+    font-size: calc(2rem * var(--font-scale));
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .section-heading {
+    font-size: calc(1.55rem * var(--font-scale));
+    color: var(--primary);
+    border-left: 8px solid var(--accent);
+    padding-left: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .sub-heading {
+    font-size: calc(1.25rem * var(--font-scale));
+    color: #1e3a8a;
+    margin: 22px 0 12px;
+    font-weight: 800;
+  }
+
+  .btn-zoom-section {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 2px solid #7dd3fc;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-zoom-section:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* Khung ghi bài chuẩn cho học sinh chép */
+  .copy-notebook {
+    background: #fffbeb;
+    border: 3px dashed #f59e0b;
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+
+  .copy-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #d97706;
+    color: #fff;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    margin-bottom: 14px;
+  }
+
+  .copy-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .copy-list li {
+    position: relative;
+    padding-left: 32px;
+    margin-bottom: 14px;
+    font-size: calc(1.1rem * var(--font-scale));
+  }
+
+  .copy-list li::before {
+    content: "✍️";
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  /* Khung ví dụ thực tế */
+  .example-box {
+    background: #f0fdf4;
+    border-left: 6px solid #10b981;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 16px;
+  }
+
+  .example-title {
+    font-weight: 800;
+    color: #065f46;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: calc(1.12rem * var(--font-scale));
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 20px;
+    margin-top: 12px;
+  }
+
+  .sub-card {
+    background: #ffffff;
+    border: 2px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+
+  .sub-card h4 {
+    color: #047857;
+    margin-bottom: 8px;
+    font-size: calc(1.12rem * var(--font-scale));
+  }
+
+  /* Bảng tổng hợp cho Tivi */
+  .tv-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: calc(1.05rem * var(--font-scale));
+  }
+  .tv-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 16px;
+    text-align: left;
+  }
+  .tv-table td {
+    border: 2px solid #cbd5e1;
+    padding: 14px 16px;
+    background: #fff;
+    vertical-align: top;
+  }
+
+  /* CHẾ ĐỘ BẢNG TO TO CHIẾU TIVI (FULLSCREEN CHALKBOARD MODE) */
+  .board-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #0b291e; /* Bảng xanh chống lóa */
+    color: #f8fafc;
+    padding: 36px 48px;
+    overflow-y: auto;
+    flex-direction: column;
+  }
+  .board-modal.open {
+    display: flex;
+  }
+  .board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid rgba(255,255,255,0.25);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .board-header h2 {
+    color: #fde047;
+    font-size: 2.1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .board-nav {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .btn-chalk {
+    background: #fde047;
+    color: #0b291e;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-chalk-close {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .board-content {
+    flex: 1;
+    font-size: 2.1rem;
+    line-height: 1.75;
+    max-width: 1460px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .board-content h3 {
+    color: #7dd3fc;
+    font-size: 2.35rem;
+    margin-bottom: 20px;
+    border-left: 10px solid #fde047;
+    padding-left: 20px;
+  }
+  .board-content ul {
+    list-style: none;
+  }
+  .board-content li {
+    margin-bottom: 20px;
+    padding-left: 44px;
+    position: relative;
+  }
+  .board-content li::before {
+    content: "✦";
+    color: #fde047;
+    position: absolute;
+    left: 0;
+  }
+  .board-highlight {
+    color: #fde047;
+    font-weight: 800;
+  }
+
+  /* PHẦN THỰC HÀNH */
+  .practice-card {
+    border: 3px solid #93c5fd;
+    background: #eff6ff;
+    border-radius: 18px;
+    padding: 26px;
+    margin-bottom: 24px;
+  }
+  .practice-badge {
+    background: #2563eb;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 800;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .toggle-sample-btn {
+    background: #059669;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 14px;
+  }
+  .sample-answer {
+    display: none;
+    background: #fff;
+    border: 2px solid #10b981;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 14px;
+  }
+  .sample-answer.show {
+    display: block;
+  }
+
+  /* PHẦN TRẮC NGHIỆM 20 CÂU TƯƠNG TÁC */
+  .quiz-header-bar {
+    background: #fff;
+    border: 3px solid var(--primary);
+    border-radius: 18px;
+    padding: 20px 28px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .score-pill {
+    background: var(--primary);
+    color: #fff;
+    font-size: calc(1.25rem * var(--font-scale));
+    font-weight: 800;
+    padding: 12px 24px;
+    border-radius: 14px;
+  }
+
+  .quiz-item {
+    background: #fff;
+    border: 3px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 26px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    transition: border-color 0.3s;
+  }
+
+  .quiz-item.answered-correct {
+    border-color: var(--success);
+    background: #f0fdf4;
+  }
+  .quiz-item.answered-wrong {
+    border-color: var(--danger);
+    background: #fef2f2;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .q-num {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    padding: 6px 16px;
+    border-radius: 10px;
+    font-size: calc(1.05rem * var(--font-scale));
+  }
+
+  .q-type {
+    background: var(--accent-light);
+    color: #92400e;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+
+  .q-text {
+    font-size: calc(1.25rem * var(--font-scale));
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #0f172a;
+  }
+
+  /* Nút chọn trắc nghiệm to rõ cho màn hình cảm ứng / tivi */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .opt-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px 22px;
+    font-size: calc(1.15rem * var(--font-scale));
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: #e0f2fe;
+    border-color: #0284c7;
+    transform: translateX(4px);
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 800;
+  }
+
+  .opt-btn.correct {
+    background: #d1fae5 !important;
+    border-color: #059669 !important;
+    color: #064e3b !important;
+  }
+  .opt-btn.correct .opt-letter {
+    background: #059669;
+    color: #fff;
+  }
+
+  .opt-btn.wrong {
+    background: #fee2e2 !important;
+    border-color: #dc2626 !important;
+    color: #7f1d1d !important;
+  }
+  .opt-btn.wrong .opt-letter {
+    background: #dc2626;
+    color: #fff;
+  }
+
+  /* Kéo thả & Chạm thả trên Tivi */
+  .drag-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 14px;
+    border: 2px dashed #94a3b8;
+    margin-bottom: 18px;
+    min-height: 68px;
+  }
+
+  .drag-chip {
+    background: #fff;
+    border: 3px solid #2563eb;
+    color: #1e3a8a;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: calc(1.1rem * var(--font-scale));
+    cursor: grab;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+    transition: all 0.15s;
+  }
+
+  .drag-chip.selected-chip {
+    background: #fef08a;
+    border-color: #d97706;
+    transform: scale(1.05);
+  }
+
+  .drag-chip.used {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .blank-sentence {
+    font-size: calc(1.2rem * var(--font-scale));
+    line-height: 2.25;
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 14px;
+    border: 2px solid #e2e8f0;
+  }
+
+  .drop-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 195px;
+    min-height: 46px;
+    padding: 4px 14px;
+    margin: 0 6px;
+    border-bottom: 4px solid #2563eb;
+    background: #e0f2fe;
+    border-radius: 8px;
+    font-weight: 800;
+    color: #0f4c81;
+    cursor: pointer;
+    vertical-align: middle;
+  }
+
+  .drop-slot.filled {
+    background: #dbeafe;
+    border-color: #1d4ed8;
+  }
+  .drop-slot.slot-correct {
+    background: #d1fae5;
+    border-color: #059669;
+    color: #065f46;
+  }
+  .drop-slot.slot-wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #991b1b;
+  }
+
+  /* Nối cột A - B trực quan bằng SVG */
+  .match-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 16px 0;
+  }
+  .match-col {
+    width: 44%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 2;
+  }
+  .match-node {
+    background: #f8fafc;
+    border: 3px solid #94a3b8;
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: calc(1.1rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: all 0.2s;
+  }
+  .match-node.active-node {
+    background: #fef08a;
+    border-color: #d97706;
+    transform: scale(1.02);
+  }
+  .match-node.matched-node {
+    background: #e0f2fe;
+    border-color: #0284c7;
+  }
+  .match-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Đúng Sai nhiều mệnh đề */
+  .tf-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+  }
+  .tf-table th, .tf-table td {
+    border: 2px solid #cbd5e1;
+    padding: 14px 16px;
+    font-size: calc(1.1rem * var(--font-scale));
+  }
+  .tf-table th {
+    background: #f1f5f9;
+  }
+  .tf-btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 2px solid #94a3b8;
+    background: #fff;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 0 4px;
+  }
+  .tf-btn.selected {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+  .tf-btn.tf-ok {
+    background: #059669 !important;
+    color: #fff !important;
+    border-color: #059669 !important;
+  }
+  .tf-btn.tf-bad {
+    background: #dc2626 !important;
+    color: #fff !important;
+    border-color: #dc2626 !important;
+  }
+
+  .btn-check-q {
+    margin-top: 18px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: calc(1.1rem * var(--font-scale));
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-check-q:hover {
+    background: #1d4ed8;
+  }
+
+  /* Hộp hiển thị kết quả & giải thích ngay lập tức */
+  .feedback-banner {
+    display: none;
+    margin-top: 18px;
+    padding: 18px 22px;
+    border-radius: 14px;
+    font-size: calc(1.1rem * var(--font-scale));
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  .feedback-banner.show {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+  .feedback-banner.ok {
+    background: #d1fae5;
+    border: 2px solid #059669;
+    color: #064e3b;
+  }
+  .feedback-banner.bad {
+    background: #fee2e2;
+    border: 2px solid #dc2626;
+    color: #7f1d1d;
+  }
+
+  @media (max-width: 768px) {
+    .match-wrapper {
+      flex-direction: column;
+      gap: 20px;
+    }
+    .match-col {
+      width: 100%;
+    }
+    .match-svg {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Thanh công cụ Tivi lớp học -->
+<div class="tv-toolbar">
+  <div class="tv-title">
+    <span>📺</span>
+    <span>GDĐP 8 – CHỦ ĐỀ 4: KHÁM PHÁ VẺ ĐẸP CỦA NGÔN NGỮ ĐỊA PHƯƠNG Ở TP.HCM</span>
+  </div>
+  <div class="tv-controls">
+    <button class="btn-tv" onclick="changeFontSize(-0.1)" title="Thu nhỏ chữ">🔉 Chữ nhỏ</button>
+    <button class="btn-tv" onclick="changeFontSize(0.1)" title="Phóng to chữ cho Tivi">🔊 Chữ to Tivi</button>
+    <button class="btn-tv btn-board" onclick="openBoardModal(0)">🟩 CHẾ ĐỘ BẢNG TO CHÉP BÀI</button>
+  </div>
+</div>
+
+<!-- Tabs chuyển phần học -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('tab-theory', this)">📖 1. Lý thuyết & Ví dụ thực tế</button>
+  <button class="tab-btn" onclick="switchTab('tab-practice', this)">🛠️ 2. Bài thực hành sát bài học</button>
+  <button class="tab-btn" onclick="switchTab('tab-quiz', this)">🎯 3. 20 Câu trắc nghiệm tương tác</button>
+</div>
+
+<div class="container">
+
+  <!-- ==================== PHẦN 1: LÝ THUYẾT ==================== -->
+  <div id="tab-theory" class="section-panel active">
+    <div class="hero-banner">
+      <div class="hero-badge">CHỦ ĐỀ 4 • TIẾT 13 – 14 – 15 • GIÁO DỤC ĐỊA PHƯƠNG LỚP 8</div>
+      <h1>KHÁM PHÁ VẺ ĐẸP CỦA NGÔN NGỮ ĐỊA PHƯƠNG Ở THÀNH PHỐ HỒ CHÍ MINH</h1>
+      <p><strong>Trọng tâm bài học:</strong> Nhận diện được vị trí của ngôn ngữ TP.HCM trong hệ thống phương ngữ tiếng Việt; nắm vững đặc trưng ngữ âm – từ vựng – cách đại từ hóa; cảm nhận vẻ đẹp của ngôn ngữ địa phương trong văn học và biết cách sử dụng phù hợp trong đời sống.</p>
+    </div>
+
+    <!-- PHẦN I -->
+    <div class="card">
+      <div class="section-heading">
+        <span>I. Vẻ đẹp đặc trưng ngôn ngữ địa phương ở Thành phố Hồ Chí Minh</span>
+        <button class="btn-zoom-section" onclick="openBoardModal(0)">🟩 Chiếu bảng to phần I</button>
+      </div>
+
+      <div class="sub-heading">1. Ngôn ngữ địa phương ở TP.HCM trong hệ thống phương ngữ tiếng Việt</div>
+      <div class="copy-notebook">
+        <div class="copy-tag">✍️ NỘI DUNG GHI VỞ (HỌC SINH CHÉP BÀI)</div>
+        <ul class="copy-list">
+          <li><strong>Khái niệm phương ngữ:</strong> Là sự biểu hiện của ngôn ngữ toàn dân ở mỗi địa phương cụ thể với những nét khác biệt nhất định (về ngữ âm, từ vựng – ngữ nghĩa, ngữ pháp) so với ngôn ngữ toàn dân hoặc các phương ngữ khác.</li>
+          <li><strong>Ba vùng phương ngữ lớn của tiếng Việt:</strong>
+            <br>– <em>Phương ngữ Bắc:</em> Khu vực Bắc Bộ.
+            <br>– <em>Phương ngữ Trung:</em> Các tỉnh Bắc Trung Bộ, từ Thanh Hóa đến đèo Hải Vân.
+            <br>– <em>Phương ngữ Nam:</em> Từ đèo Hải Vân đến cực Nam Tổ quốc.
+          </li>
+          <li><strong>Vị trí ngôn ngữ TP.HCM:</strong> Ngôn ngữ địa phương ở Thành phố Hồ Chí Minh thuộc <strong>phương ngữ Nam</strong> và mang những đặc trưng tiêu biểu, năng động nhất của vùng phương ngữ này.</li>
+        </ul>
+      </div>
+
+      <div class="sub-heading">2. Một số đặc trưng của ngôn ngữ địa phương ở Thành phố Hồ Chí Minh</div>
+      <div class="copy-notebook">
+        <div class="copy-tag">✍️ NỘI DUNG GHI VỞ (HỌC SINH CHÉP BÀI)</div>
+        <ul class="copy-list">
+          <li><strong>a) Về ngữ âm (cách phát âm đặc trưng):</strong>
+            <br>– <em>Đồng nhất các vần:</em> Phát âm đồng nhất <strong>"-in", "-it"</strong> với <strong>"-inh", "-ich"</strong> (ví dụ: <em>tin tưởng</em> đọc gần <em>tinh tưởng</em>); đồng nhất <strong>"-un", "-ut"</strong> với <strong>"-ung", "-uc"</strong> (<em>con cún</em> đọc gần <em>con cúng</em>).
+            <br>– <em>Lẫn lộn một số phụ âm đầu:</em> Thường phát âm <strong>"s"</strong> thành <strong>"x"</strong> (<em>cây xanh / cây sanh</em>); <strong>"tr"</strong> thành <strong>"ch"</strong> (<em>con trâu / con châu</em>); các phụ âm <strong>"v", "d", "gi"</strong> đều phát âm thành <strong>"d"</strong> (<em>đi về / đi dề</em>).
+            <br>– <em>Âm đệm thường phát âm lướt hoặc lược bỏ:</em> Âm đệm <strong>"u"</strong> (<em>đường thủy</em> → <em>đường thỉ</em>), âm đệm <strong>"o"</strong> (<em>choáng váng</em> → <em>cháng dáng</em>).
+            <br>– <em>Thanh điệu:</em> Hai thanh <strong>hỏi ( ̉ )</strong> và <strong>ngã ( ̃ )</strong> trùng làm một, thường phát âm giống nhau (ví dụ: <em>nghỉ ngơi</em> và <em>nghĩ ngợi</em> phát âm gần như nhau).
+          </li>
+          <li><strong>b) Về từ ngữ & cách biểu đạt:</strong>
+            <br>– <em>Hiện tượng đại từ hóa danh từ bằng cách thêm thanh hỏi ( ̉ ):</em> Biến đổi danh từ thành đại từ nhân xưng, đại từ chỉ không gian hoặc thời gian bằng cách kết hợp danh từ + "ấy" thành một từ mang dấu hỏi (ví dụ: <em>anh + ấy → ảnh, bà + ấy → bả, trong + ấy → trỏng, hôm + ấy → hổm</em>).
+            <br>– <em>Giàu trợ từ, phó từ, tình thái từ biểu cảm:</em> Thường dùng các từ <em>nhen, nghen, hà, hén, chớ bộ, hổng...</em> tạo sắc thái thân tình, nhẹ nhàng, dễ mến.
+            <br>– <em>Hệ thống từ vựng đặc trưng:</em> Có nhiều từ ngữ riêng biệt so với vùng khác để gọi tên sự vật, hoạt động (ví dụ: <em>trái mận, trái khóm, cái mền, con heo, kẹt xe, bảnh bao...</em>).
+            <br>– <em>Tiếp nhận phổ biến từ ngữ vay mượn nước ngoài:</em> Được dùng tự nhiên trong giao tiếp, tên món ăn, tên đường, khu đô thị (ví dụ: <em>Cảng Nhà Rồng, Khánh Hội, Thảo Điền, An Phú – Cantavil, City Garden, đường Pasteur, xà bông, pa-tê...</em>) phản ánh đời sống đô thị cởi mở, giao lưu quốc tế mạnh mẽ.
+          </li>
+        </ul>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">🌟 VÍ DỤ THỰC TẾ GIÚP EM HIỂU RÕ HƠN:</div>
+        <div class="grid-2">
+          <div class="sub-card">
+            <h4>🗣️ Ví dụ 1: Phép "đại từ hóa" siêu gọn của người Sài Gòn</h4>
+            <p>Thay vì nói dài dòng: <em>"Hôm ấy anh ấy đi vào trong ấy tìm bà ấy"</em>, người TP.HCM chỉ cần nói ngắn gọn, tự nhiên: <strong>"Hổm ảnh đi vô trỏng tìm bả"</strong>. Cách nói này vừa tiết kiệm âm tiết vừa tạo cảm giác gần gũi như người nhà.</p>
+          </div>
+          <div class="sub-card">
+            <h4>🏙️ Ví dụ 2: Giao thoa văn hóa qua tên địa danh & đời sống</h4>
+            <p>Khi đi qua các tuyến đường hoặc khu đô thị ở TP.HCM, ta thấy sự hòa quyện giữa tên truyền thống và tên gốc ngoại ngữ như: <em>Cảng Nhà Rồng, Thảo Điền, An Phú – Cantavil, City Garden, đường Yersin, đường Alexandre de Rhodes</em> — minh chứng cho một đô thị năng động, hội nhập quốc tế.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHẦN II -->
+    <div class="card">
+      <div class="section-heading">
+        <span>II. Ngôn ngữ địa phương ở Thành phố Hồ Chí Minh trong văn bản văn học</span>
+        <button class="btn-zoom-section" onclick="openBoardModal(2)">🟩 Chiếu bảng to phần II</button>
+      </div>
+
+      <div class="copy-notebook">
+        <div class="copy-tag">✍️ NỘI DUNG GHI VỞ (HỌC SINH CHÉP BÀI)</div>
+        <ul class="copy-list">
+          <li><strong>1. Khảo sát ngữ liệu truyện ngắn "Chuyện tên Giáp":</strong>
+            <br>– Truyện khắc họa sinh động hình ảnh người lao động bình dân Sài Gòn qua lời ăn tiếng nói mộc mạc, chân chất (ví dụ câu thoại: <em>"ảnh dzậy đó, bả hổng chịu"</em>).
+            <br>– Nếu thay bằng ngôn ngữ toàn dân (<em>"anh ấy như vậy đó, bà ấy không chịu"</em>), câu văn vẫn giữ được nghĩa nhưng mất đi sự dí dỏm, tự nhiên và hơi thở đời sống Nam Bộ.
+          </li>
+          <li><strong>2. Tác dụng của ngôn ngữ địa phương trong văn bản văn học:</strong>
+            <br>– Tạo màu sắc địa phương đậm nét, tái hiện chân thực không gian văn hóa – sinh hoạt của vùng đất Sài Gòn – Nam Bộ.
+            <br>– Khắc họa rõ nét tính cách nhân vật (bộc trực, hào sảng, dí dỏm, giàu tình cảm).
+            <br>– Mang lại sự gần gũi, chân thực, giúp người đọc dễ đồng cảm.
+          </li>
+          <li><strong>3. Những lưu ý khi sử dụng ngôn ngữ địa phương:</strong>
+            <br>– <em>Nên sử dụng:</em> Trong giao tiếp đời thường thân mật, sáng tác văn chương, nghệ thuật, sân khấu để thể hiện bản sắc vùng miền.
+            <br>– <em>Không nên sử dụng:</em> Trong văn bản hành chính, khoa học, báo cáo trang trọng, bài làm văn nghị luận hoặc bài thi cử.
+            <br>– <em>Thái độ ứng xử:</em> Biết tiết chế đúng hoàn cảnh để người nghe vùng khác hiểu đúng, tránh hiểu lầm; luôn trân trọng giọng nói quê hương mình và tôn trọng phương ngữ của các vùng miền khác.
+          </li>
+        </ul>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">🌟 VÍ DỤ THỰC TẾ PHÂN BIỆT HOÀN CẢNH SỬ DỤNG:</div>
+        <table class="tv-table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">Hoàn cảnh giao tiếp</th>
+              <th>Cách diễn đạt phù hợp</th>
+              <th>Giải thích</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Trò chuyện với bạn thân / người nhà ở TP.HCM</strong></td>
+              <td><em>"Hổm rày trỏng mưa lớn quá chừng, tụi mình hẹn bữa khác đi chơi nhen!"</em></td>
+              <td>Dùng từ địa phương (<em>hổm rày, trỏng, quá chừng, nhen</em>) tạo sự thân mật, tự nhiên.</td>
+            </tr>
+            <tr>
+              <td><strong>Viết đơn xin phép / bài kiểm tra / phát biểu hội nghị</strong></td>
+              <td><em>"Những ngày vừa qua khu vực đó mưa lớn nên chúng em xin phép dời lịch hoạt động."</em></td>
+              <td>Dùng ngôn ngữ toàn dân chuẩn mực để đảm bảo tính trang trọng, rõ ràng cho mọi đối tượng.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PHẦN 2: BÀI THỰC HÀNH ==================== -->
+  <div id="tab-practice" class="section-panel">
+    <div class="hero-banner" style="background: linear-gradient(135deg, #065f46, #047857);">
+      <div class="hero-badge">LUYỆN TẬP & VẬN DỤNG SÁT BÀI GIẢNG</div>
+      <h1>BÀI THỰC HÀNH KHÁM PHÁ NGÔN NGỮ ĐỊA PHƯƠNG TP.HCM</h1>
+      <p>Thực hành theo nhóm hoặc cá nhân ngay trên lớp. Bấm nút <strong>"👁️ Xem đáp án mẫu"</strong> bên dưới mỗi nhiệm vụ để đối chiếu kết quả trên Tivi.</p>
+    </div>
+
+    <!-- Nhiệm vụ 1 -->
+    <div class="practice-card">
+      <div class="practice-badge">NHIỆM VỤ 1: BẢNG ĐẠI TỪ HÓA DANH TỪ BẰNG DẤU HỎI ( ̉ )</div>
+      <h3>Hoàn thành bảng quy tắc đại từ hóa đặc trưng của người TP.HCM</h3>
+      <table class="tv-table">
+        <thead>
+          <tr>
+            <th>Loại đại từ</th>
+            <th>Danh từ gốc + "ấy"</th>
+            <th>Đại từ hóa (thêm dấu hỏi)</th>
+            <th>Đặt câu minh họa thực tế</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Đại từ nhân xưng</strong></td>
+            <td>Anh ấy, Ông ấy, Bà ấy, Cha ấy</td>
+            <td>..............................................</td>
+            <td>....................................................................</td>
+          </tr>
+          <tr>
+            <td><strong>2. Đại từ chỉ không gian</strong></td>
+            <td>Trong ấy, Đằng ấy, Ngoài ấy, Trên ấy</td>
+            <td>..............................................</td>
+            <td>....................................................................</td>
+          </tr>
+          <tr>
+            <td><strong>3. Đại từ chỉ thời gian</strong></td>
+            <td>Hôm ấy, Hồi ấy, Năm ấy</td>
+            <td>..............................................</td>
+            <td>....................................................................</td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="toggle-sample-btn" onclick="toggleSample('prac-1')">👁️ Xem đáp án mẫu Nhiệm vụ 1</button>
+      <div id="prac-1" class="sample-answer">
+        <p><strong>1. Đại từ nhân xưng:</strong> Anh → <strong>ảnh</strong>; Ông → <strong>ổng</strong>; Bà → <strong>bả</strong>; Cha → <strong>chả</strong>.<br>
+        <em>Ví dụ:</em> "Hồi sáng <strong>ổng</strong> ghé ngang trường gửi đồ cho <strong>ảnh</strong> rồi về liền."</p>
+        <p><strong>2. Đại từ chỉ không gian:</strong> Trong → <strong>trỏng</strong>; Đằng → <strong>đẳng</strong>; Ngoài → <strong>ngoải</strong>; Trên → <strong>trển</strong>.<br>
+        <em>Ví dụ:</em> "Cuốn sách giáo khoa của bạn đang nằm ở <strong>trển</strong> bàn giáo viên kìa!"</p>
+        <p><strong>3. Đại từ chỉ thời gian:</strong> Hôm → <strong>hổm</strong>; Hồi → <strong>hổi</strong>; Năm → <strong>nẳm</strong>.<br>
+        <em>Ví dụ:</em> "<strong>Hổm</strong> cả lớp mình đi tham quan Bến Nhà Rồng vui quá chừng!"</p>
+      </div>
+    </div>
+
+    <!-- Nhiệm vụ 2 -->
+    <div class="practice-card">
+      <div class="practice-badge">NHIỆM VỤ 2: NHẬN DIỆN DẤU HIỆU NGÔN NGỮ ĐỊA PHƯƠNG</div>
+      <h3>Phân tích dấu hiệu đặc trưng trong các câu giao tiếp sau</h3>
+      <p>Đọc 4 câu dưới đây và chỉ ra <strong>từ ngữ / dấu hiệu</strong> giúp em nhận biết đó là lời nói đặc trưng của người TP.HCM, sau đó chuyển sang cách nói toàn dân tương đương:</p>
+      <ul style="margin-left: 24px; margin-top: 10px; line-height: 2;">
+        <li><strong>a)</strong> <em>"Cả ngày nó chỉ la cà cùng đám bạn không hà."</em></li>
+        <li><strong>b)</strong> <em>"Việc này tôi cũng làm được chớ bộ!"</em></li>
+        <li><strong>c)</strong> <em>"Mình thống nhất như vậy nhen!"</em></li>
+        <li><strong>d)</strong> <em>"Hổm bả mua hai ký khóm với mấy trái mận đem vô trỏng."</em></li>
+      </ul>
+      <button class="toggle-sample-btn" onclick="toggleSample('prac-2')">👁️ Xem đáp án mẫu Nhiệm vụ 2</button>
+      <div id="prac-2" class="sample-answer">
+        <p><strong>a)</strong> Dấu hiệu: Tình thái từ cuối câu <strong>"không hà"</strong> (biểu thị ý chỉ có vậy thôi, nhẹ nhàng). Toàn dân: <em>"Cả ngày nó chỉ la cà cùng đám bạn thôi."</em></p>
+        <p><strong>b)</strong> Dấu hiệu: Phó từ <strong>"chớ"</strong> và tình thái từ <strong>"chớ bộ"</strong> (nhấn mạnh sự tự tin, gần gũi). Toàn dân: <em>"Việc này tôi cũng làm được chứ!"</em></p>
+        <p><strong>c)</strong> Dấu hiệu: Tình thái từ <strong>"nhen"</strong> ở cuối câu (tạo sự thân thiện, rủ rê nhẹ nhàng). Toàn dân: <em>"Mình thống nhất như vậy nhé!"</em></p>
+        <p><strong>d)</strong> Dấu hiệu: Đại từ hóa bằng dấu hỏi (<strong>hổm, bả, trỏng</strong>) + từ vựng địa phương (<strong>khóm</strong> = quả dứa, <strong>mận</strong> = quả roi, <strong>vô</strong> = vào). Toàn dân: <em>"Hôm ấy bà ấy mua hai cân dứa với mấy quả roi đem vào trong ấy."</em></p>
+      </div>
+    </div>
+
+    <!-- Nhiệm vụ 3 -->
+    <div class="practice-card">
+      <div class="practice-badge">NHIỆM VỤ 3: ĐÓNG VAI PHÁT THANH VIÊN & BIÊN TẬP VIÊN</div>
+      <h3>Sửa lỗi dùng lẫn ngôn ngữ địa phương trong văn bản hành chính</h3>
+      <p><strong>Tình huống thực hành:</strong> Một bạn học sinh viết đơn xin nghỉ học gửi giáo viên chủ nhiệm như sau:<br>
+      <em>"Kính thưa cô, hổm rày em bị cảm sốt, đầu óc cháng dáng nên bả (mẹ em) đưa em đi khám bệnh. Em viết đơn này xin phép cô cho em nghỉ học bữa nay nhen cô!"</em></p>
+      <p><strong>Yêu cầu:</strong> Em hãy giúp bạn biên tập lại đoạn văn trên bằng <strong>ngôn ngữ toàn dân chuẩn mực</strong> để phù hợp với thể thức đơn từ hành chính trong nhà trường.</p>
+      <button class="toggle-sample-btn" onclick="toggleSample('prac-3')">👁️ Xem bài biên tập chuẩn</button>
+      <div id="prac-3" class="sample-answer">
+        <p><strong>Đoạn văn đã biên tập chuẩn mực:</strong></p>
+        <p style="background: #f8fafc; padding: 14px; border-left: 4px solid #059669; margin-top: 8px;">
+          <em>"Kính thưa cô, những ngày vừa qua em bị cảm sốt, đầu óc choáng váng nên mẹ em đã đưa em đi khám bệnh. Nay em viết đơn này kính mong cô cho phép em được nghỉ học ngày hôm nay. Em xin chân thành cảm ơn cô!"</em>
+        </p>
+        <p style="margin-top: 8px;"><strong>Giải thích:</strong> Thay thế các từ ngữ địa phương, từ viết theo cách phát âm lướt (<em>hổm rày, cháng dáng, bả, bữa nay, nhen</em>) bằng từ ngữ toàn dân để đảm bảo tính trang trọng, lịch sự của văn bản hành chính.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PHẦN 3: 20 CÂU TRẮC NGHIỆM TƯƠNG TÁC ==================== -->
+  <div id="tab-quiz" class="section-panel">
+    <div class="quiz-header-bar">
+      <div>
+        <h2 style="color: var(--primary); margin-bottom: 4px;">🎯 BÀI TRẮC NGHIỆM TƯƠNG TÁC 20 CÂU HỎI</h2>
+        <p style="color: var(--muted);">Tự động đảo vị trí đáp án. Bấm chọn / kéo thả trực tiếp trên Tivi để xem ngay kết quả & giải thích!</p>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <div class="score-pill" id="score-display">Điểm số: 0 / 20 câu</div>
+        <button class="btn-tv" style="background: #d97706; border-color: #d97706;" onclick="resetAllQuiz()">🔄 Làm lại & Đảo đáp án</button>
+      </div>
+    </div>
+
+    <div id="quiz-container"></div>
+  </div>
+
+</div>
+
+<!-- ==================== MODAL BẢNG TO TO CHIẾU TIVI ==================== -->
+<div id="board-modal" class="board-modal">
+  <div class="board-header">
+    <h2><span>🟩</span> <span id="board-slide-title">BẢNG GHI BÀI LỚP 8</span></h2>
+    <div class="board-nav">
+      <button class="btn-chalk" onclick="prevBoardSlide()">⬅️ Mục trước</button>
+      <span id="board-counter" style="font-size: 1.3rem; font-weight: 800; color: #fde047;">1 / 3</span>
+      <button class="btn-chalk" onclick="nextBoardSlide()">Mục tiếp ➡️</button>
+      <button class="btn-chalk-close" onclick="closeBoardModal()">✖ Đóng bảng</button>
+    </div>
+  </div>
+  <div id="board-slide-body" class="board-content"></div>
+</div>
+
+<script>
+// ==================== DỮ LIỆU BẢNG TO CHIẾU TIVI ====================
+const boardSlides = [
+  {
+    title: "CHỦ ĐỀ 4: NGÔN NGỮ ĐỊA PHƯƠNG Ở THÀNH PHỐ HỒ CHÍ MINH",
+    html: `
+      <h3>I. Vẻ đẹp đặc trưng ngôn ngữ địa phương ở TP.HCM (Mục 1 & 2a)</h3>
+      <ul>
+        <li><span class="board-highlight">1. Vị trí phương ngữ:</span> Ngôn ngữ địa phương ở TP.HCM thuộc <strong>phương ngữ Nam</strong> (từ đèo Hải Vân đến cực Nam Tổ quốc).</li>
+        <li><span class="board-highlight">2a. Đặc trưng ngữ âm:</span>
+          <br>– Đồng nhất các vần: <em>"-in", "-it"</em> với <em>"-inh", "-ich"</em>; <em>"-un", "-ut"</em> với <em>"-ung", "-uc"</em>.
+          <br>– Lẫn lộn phụ âm đầu: <em>"s" → "x"</em>; <em>"tr" → "ch"</em>; <em>"v, d, gi" → "d"</em>.
+          <br>– Âm đệm thường phát âm lướt hoặc bỏ: <em>"u"</em> (đường thủy → đường thỉ), <em>"o"</em> (choáng váng → cháng dáng).
+          <br>– Thanh điệu: Thanh <strong>hỏi</strong> và thanh <strong>ngã</strong> trùng làm một, phát âm như nhau.
+        </li>
+      </ul>
+    `
+  },
+  {
+    title: "CHỦ ĐỀ 4: NGÔN NGỮ ĐỊA PHƯƠNG Ở THÀNH PHỐ HỒ CHÍ MINH",
+    html: `
+      <h3>I. Vẻ đẹp đặc trưng ngôn ngữ địa phương ở TP.HCM (Mục 2b)</h3>
+      <ul>
+        <li><span class="board-highlight">Đại từ hóa danh từ bằng dấu hỏi ( ̉ ):</span> Anh → <em>ảnh</em>, bà → <em>bả</em>, ông → <em>ổng</em>, trong → <em>trỏng</em>, ngoài → <em>ngoải</em>, hôm → <em>hổm</em>...</li>
+        <li><span class="board-highlight">Giàu từ biểu cảm:</span> Sử dụng nhiều trợ từ, phó từ, tình thái từ thân tình (<em>nhen, nghen, hà, chớ bộ, hổng...</em>).</li>
+        <li><span class="board-highlight">Từ vựng đặc trưng:</span> Nhiều từ riêng gọi tên sự vật (<em>trái mận, trái khóm, cái mền, con heo...</em>).</li>
+        <li><span class="board-highlight">Từ vay mượn nước ngoài:</span> Dùng phổ biến trong giao tiếp và tên địa danh (<em>Cảng Nhà Rồng, Thảo Điền, An Phú – Cantavil, City Garden...</em>).</li>
+      </ul>
+    `
+  },
+  {
+    title: "CHỦ ĐỀ 4: NGÔN NGỮ ĐỊA PHƯƠNG Ở THÀNH PHỐ HỒ CHÍ MINH",
+    html: `
+      <h3>II. Ngôn ngữ địa phương ở TP.HCM trong văn bản văn học</h3>
+      <ul>
+        <li><span class="board-highlight">1. Tác dụng trong văn học:</span> Tạo màu sắc địa phương đậm nét, tái hiện không gian Nam Bộ; khắc họa tính cách nhân vật sinh động, bộc trực; mang lại sự gần gũi cho người đọc.</li>
+        <li><span class="board-highlight">2. Lưu ý khi sử dụng:</span>
+          <br>– <strong>Nên dùng:</strong> Trong giao tiếp đời thường, văn chương, nghệ thuật.
+          <br>– <strong>Không nên dùng:</strong> Trong văn bản hành chính, khoa học, thi cử.
+          <br>– <strong>Thái độ:</strong> Biết tiết chế phù hợp hoàn cảnh để người nghe hiểu đúng, tránh hiểu lầm.
+        </li>
+      </ul>
+    `
+  }
+];
+
+let currentBoardIdx = 0;
+
+function openBoardModal(idx) {
+  currentBoardIdx = idx;
+  renderBoardSlide();
+  document.getElementById('board-modal').classList.add('open');
+}
+function closeBoardModal() {
+  document.getElementById('board-modal').classList.remove('open');
+}
+function prevBoardSlide() {
+  currentBoardIdx = (currentBoardIdx - 1 + boardSlides.length) % boardSlides.length;
+  renderBoardSlide();
+}
+function nextBoardSlide() {
+  currentBoardIdx = (currentBoardIdx + 1) % boardSlides.length;
+  renderBoardSlide();
+}
+function renderBoardSlide() {
+  const s = boardSlides[currentBoardIdx];
+  document.getElementById('board-slide-title').textContent = s.title;
+  document.getElementById('board-slide-body').innerHTML = s.html;
+  document.getElementById('board-counter').textContent = `${currentBoardIdx + 1} / ${boardSlides.length}`;
+}
+
+// Phóng to/thu nhỏ chữ toàn trang
+let fontScale = 1;
+function changeFontSize(delta) {
+  fontScale = Math.min(1.45, Math.max(0.85, +(fontScale + delta).toFixed(2)));
+  document.documentElement.style.setProperty('--font-scale', fontScale);
+}
+
+// Chuyển Tab
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleSample(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+// ==================== DỮ LIỆU 20 CÂU HỎI ĐA DẠNG ====================
+const rawQuestions = [
+  // 1-8: Trắc nghiệm 4 đáp án chọn 1
+  {
+    id: 1,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Trong hệ thống phương ngữ tiếng Việt, ngôn ngữ địa phương ở Thành phố Hồ Chí Minh thuộc nhóm phương ngữ nào?',
+    options: [
+      { text: 'Phương ngữ Nam (từ đèo Hải Vân đến cực Nam Tổ quốc).', correct: true },
+      { text: 'Phương ngữ Bắc (khu vực đồng bằng và trung du Bắc Bộ).', correct: false },
+      { text: 'Phương ngữ Trung (từ Thanh Hóa đến đèo Hải Vân).', correct: false },
+      { text: 'Là một ngôn ngữ độc lập, không thuộc hệ thống phương ngữ tiếng Việt.', correct: false }
+    ],
+    explanation: 'Tiếng Việt có 3 vùng phương ngữ chính (Bắc, Trung, Nam). Ngôn ngữ địa phương ở TP.HCM thuộc phương ngữ Nam.'
+  },
+  {
+    id: 2,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Đặc điểm nào sau đây phản ánh đúng hiện tượng biến đổi thanh điệu trong cách phát âm của người dân TP.HCM?',
+    options: [
+      { text: 'Thanh hỏi ( ̉ ) và thanh ngã ( ̃ ) trùng làm một, thường phát âm như nhau.', correct: true },
+      { text: 'Thanh huyền và thanh nặng luôn được phát âm giống hệt nhau.', correct: false },
+      { text: 'Thanh sắc và thanh ngang nhập làm một trong mọi từ.', correct: false },
+      { text: 'Phân biệt cực kỳ rạch ròi giữa thanh hỏi và thanh ngã trong lời nói tự nhiên.', correct: false }
+    ],
+    explanation: 'Về thanh điệu, người TP.HCM thường phát âm trùng thanh hỏi và thanh ngã làm một (ví dụ: "nghỉ ngơi" và "nghĩ ngợi" đọc giống nhau).'
+  },
+  {
+    id: 3,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Hiện tượng phát âm nào thể hiện đặc điểm "âm đệm thường phát âm lướt hoặc lược bỏ" ở TP.HCM?',
+    options: [
+      { text: '"Đường thủy" đọc thành "đường thỉ"; "choáng váng" đọc thành "cháng dáng".', correct: true },
+      { text: '"Học sinh" đọc thành "học sin"; "trái mít" đọc thành "trái mích".', correct: false },
+      { text: '"Anh ấy" nói gọn thành "ảnh"; "bà ấy" nói gọn thành "bả".', correct: false },
+      { text: '"Quả dứa" gọi là "trái khóm"; "quả roi" gọi là "trái mận".', correct: false }
+    ],
+    explanation: 'Âm đệm "u" trong "thủy" và "o" trong "choáng" thường được phát âm lướt hoặc bỏ đi thành "thỉ", "cháng".'
+  },
+  {
+    id: 4,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Cơ chế cấu tạo đại từ đặc trưng nào sau đây rất phổ biến trong ngôn ngữ địa phương ở Thành phố Hồ Chí Minh?',
+    options: [
+      { text: 'Đại từ hóa danh từ bằng cách thêm thanh hỏi ( ̉ ) vào danh từ (ví dụ: anh → ảnh, trong → trỏng).', correct: true },
+      { text: 'Thêm thanh nặng ( . ) vào sau mọi động từ để tạo thành danh từ.', correct: false },
+      { text: 'Lặp lại hai lần danh từ gốc và thêm thanh huyền ở tiếng thứ hai.', correct: false },
+      { text: 'Thay thế tất cả đại từ nhân xưng bằng từ mượn tiếng Pháp.', correct: false }
+    ],
+    explanation: 'Người TP.HCM thường đại từ hóa danh từ bằng cách thêm dấu hỏi: anh + ấy → ảnh, bà + ấy → bả, trong + ấy → trỏng, hôm + ấy → hổm.'
+  },
+  {
+    id: 5,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Trong các từ sau, từ nào là đại từ chỉ thời gian được tạo thành bằng cách thêm dấu hỏi vào danh từ?',
+    options: [
+      { text: 'Hổm, hổi, nẳm.', correct: true },
+      { text: 'Ảnh, ổng, bả.', correct: false },
+      { text: 'Trỏng, ngoải, trển.', correct: false },
+      { text: 'Khóm, mận, mền.', correct: false }
+    ],
+    explanation: 'Hổm (hôm ấy), hổi (hồi ấy), nẳm (năm ấy) là nhóm đại từ chỉ thời gian đặc trưng của phương ngữ Nam / TP.HCM.'
+  },
+  {
+    id: 6,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Việc sử dụng phổ biến các tên địa danh có yếu tố vay mượn tiếng nước ngoài (như An Phú – Cantavil, City Garden...) phản ánh điều gì về đời sống văn hóa – xã hội TP.HCM?',
+    options: [
+      { text: 'Sự cởi mở, năng động, giao lưu kinh tế và hội nhập văn hóa quốc tế mạnh mẽ của đô thị.', correct: true },
+      { text: 'Sự suy giảm hoàn toàn của vốn từ vựng tiếng Việt truyền thống.', correct: false },
+      { text: 'Người dân thành phố không còn sử dụng các địa danh lịch sử như Cảng Nhà Rồng.', correct: false },
+      { text: 'Sự bắt buộc phải đặt tên tiếng Anh cho tất cả các công trình công cộng.', correct: false }
+    ],
+    explanation: 'Sự đan xen hài hòa giữa tên thuần Việt (Cảng Nhà Rồng, Khánh Hội, Thảo Điền) và yếu tố ngoại ngữ (Cantavil, City Garden) cho thấy đời sống đô thị năng động, hội nhập.'
+  },
+  {
+    id: 7,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Trong truyện ngắn "Chuyện tên Giáp", lời thoại "ảnh dzậy đó, bả hổng chịu" có tác dụng nghệ thuật gì?',
+    options: [
+      { text: 'Khắc họa chân thực tính cách bình dân, dí dỏm và tái hiện không gian sinh hoạt Sài Gòn.', correct: true },
+      { text: 'Làm cho câu chuyện trở nên khó hiểu và xa lạ với độc giả cả nước.', correct: false },
+      { text: 'Thể hiện nhân vật là một nhà khoa học đang trình bày báo cáo nghiên cứu.', correct: false },
+      { text: 'Chứng minh rằng văn bản hành chính cũng có thể viết y hệt như lời nói thường ngày.', correct: false }
+    ],
+    explanation: 'Ngôn ngữ địa phương giúp tái hiện sinh động màu sắc Sài Gòn – Nam Bộ và làm nổi bật tính cách chân chất, dí dỏm của nhân vật.'
+  },
+  {
+    id: 8,
+    type: 'mcq',
+    badge: '🔘 Trắc nghiệm 4 chọn 1',
+    question: 'Trường hợp nào sau đây KHÔNG NÊN sử dụng ngôn ngữ địa phương?',
+    options: [
+      { text: 'Trong văn bản hành chính nhà nước, bài nghiên cứu khoa học và bài thi cử.', correct: true },
+      { text: 'Trong cuộc trò chuyện thân mật giữa các thành viên trong gia đình ở TP.HCM.', correct: false },
+      { text: 'Trong lời thoại nhân vật của một truyện ngắn viết về người dân Nam Bộ.', correct: false },
+      { text: 'Trong một vở kịch sân khấu tái hiện sinh hoạt chợ nổi miền Tây hoặc phố thị Sài Gòn.', correct: false }
+    ],
+    explanation: 'Ngôn ngữ địa phương chỉ nên dùng trong đời thường, văn chương, nghệ thuật; không dùng trong văn bản hành chính, khoa học và thi cử.'
+  },
+
+  // 9-11: Kéo thả / Chạm thả từ vào ô trống
+  {
+    id: 9,
+    type: 'drag',
+    badge: '🧩 Kéo thả / Chạm từ vào ô trống',
+    question: 'Kéo thả (hoặc chạm từ rồi chạm vào ô trống) để hoàn thành khái niệm về phương ngữ:',
+    bank: ['ngôn ngữ toàn dân', 'địa phương', 'ngữ âm', 'từ vựng'],
+    template: 'Phương ngữ chỉ sự biểu hiện của {0} ở mỗi {1} cụ thể với những nét khác biệt thể hiện qua các mặt như {2}, ngữ pháp và {3} – ngữ nghĩa.',
+    answers: ['ngôn ngữ toàn dân', 'địa phương', 'ngữ âm', 'từ vựng'],
+    explanation: 'Phương ngữ là biểu hiện cụ thể của ngôn ngữ toàn dân tại một địa phương, phân biệt qua ngữ âm, ngữ pháp và từ vựng – ngữ nghĩa.'
+  },
+  {
+    id: 10,
+    type: 'drag',
+    badge: '🧩 Kéo thả / Chạm từ vào ô trống',
+    question: 'Hoàn thành quy tắc phát âm đặc trưng của người TP.HCM:',
+    bank: ['lược bỏ', 'trùng làm một', 'đồng nhất', 'lẫn lộn'],
+    template: 'Về ngữ âm, người TP.HCM thường phát âm {0} vần "-in/-it" với "-inh/-ich"; phát âm {1} phụ âm đầu "s" thành "x", "tr" thành "ch"; âm đệm thường đọc lướt hoặc {2}; còn thanh hỏi và thanh ngã thì {3}.',
+    answers: ['đồng nhất', 'lẫn lộn', 'lược bỏ', 'trùng làm một'],
+    explanation: 'Bốn đặc trưng ngữ âm tiêu biểu của ngôn ngữ địa phương TP.HCM là: đồng nhất vần, lẫn lộn một số phụ âm đầu, lướt/lược bỏ âm đệm và trùng thanh hỏi – ngã.'
+  },
+  {
+    id: 11,
+    type: 'drag',
+    badge: '🧩 Kéo thả / Chạm từ vào ô trống',
+    question: 'Hoàn thành đoạn tổng kết về tác dụng và cách dùng ngôn ngữ địa phương:',
+    bank: ['văn bản hành chính', 'tính cách nhân vật', 'tiết chế', 'màu sắc địa phương'],
+    template: 'Trong tác phẩm văn học, ngôn ngữ địa phương giúp tạo {0} và thể hiện rõ {1}. Tuy nhiên, khi giao tiếp cần biết {2} phù hợp hoàn cảnh và tuyệt đối không dùng trong {3} hay thi cử.',
+    answers: ['màu sắc địa phương', 'tính cách nhân vật', 'tiết chế', 'văn bản hành chính'],
+    explanation: 'Sử dụng ngôn ngữ địa phương đúng lúc, đúng chỗ giúp phát huy giá trị văn hóa mà vẫn đảm bảo sự chuẩn mực trong giao tiếp xã hội.'
+  },
+
+  // 12-14: Nối cột A với cột B bằng đường nối trực quan
+  {
+    id: 12,
+    type: 'match',
+    badge: '🔗 Nối cột A với cột B (Chạm vế trái rồi chạm vế phải)',
+    question: 'Nối nhóm đại từ hóa bằng dấu hỏi ở cột A với các ví dụ tương ứng ở cột B:',
+    leftItems: [
+      { id: 'L1', text: '1. Đại từ nhân xưng' },
+      { id: 'L2', text: '2. Đại từ chỉ không gian' },
+      { id: 'L3', text: '3. Đại từ chỉ thời gian' },
+      { id: 'L4', text: '4. Tình thái từ biểu cảm' }
+    ],
+    rightItems: [
+      { id: 'R1', text: 'Ảnh, ổng, bả, chả', match: 'L1' },
+      { id: 'R2', text: 'Trỏng, đẳng, ngoải, trển', match: 'L2' },
+      { id: 'R3', text: 'Hổm, hổi, nẳm', match: 'L3' },
+      { id: 'R4', text: 'Nhen, nghen, không hà, chớ bộ', match: 'L4' }
+    ],
+    explanation: 'Phép đại từ hóa bằng dấu hỏi phân chia rõ thành 3 nhóm (nhân xưng, không gian, thời gian), kết hợp với hệ thống tình thái từ giàu sắc thái biểu cảm.'
+  },
+  {
+    id: 13,
+    type: 'match',
+    badge: '🔗 Nối cột A với cột B (Chạm vế trái rồi chạm vế phải)',
+    question: 'Nối từ ngữ địa phương TP.HCM (cột A) với từ toàn dân tương ứng (cột B):',
+    leftItems: [
+      { id: 'L1', text: '1. Trái mận' },
+      { id: 'L2', text: '2. Trái khóm' },
+      { id: 'L3', text: '3. Cái mền' },
+      { id: 'L4', text: '4. Con heo' }
+    ],
+    rightItems: [
+      { id: 'R1', text: 'Quả roi', match: 'L1' },
+      { id: 'R2', text: 'Quả dứa (quả thơm)', match: 'L2' },
+      { id: 'R3', text: 'Cái chăn', match: 'L3' },
+      { id: 'R4', text: 'Con lợn', match: 'L4' }
+    ],
+    explanation: 'Đây là 4 từ vựng địa phương tiêu biểu trong Nhiệm vụ 3 của bài học (trái mận, khóm, mền, heo).'
+  },
+  {
+    id: 14,
+    type: 'match',
+    badge: '🔗 Nối cột A với cột B (Chạm vế trái rồi chạm vế phải)',
+    question: 'Nối hiện tượng ngữ âm ở cột A với cặp ví dụ minh họa ở cột B:',
+    leftItems: [
+      { id: 'L1', text: '1. Đồng nhất vần -in / -inh' },
+      { id: 'L2', text: '2. Lẫn lộn phụ âm đầu tr / ch' },
+      { id: 'L3', text: '3. Lược bỏ âm đệm u, o' },
+      { id: 'L4', text: '4. Trùng thanh hỏi và thanh ngã' }
+    ],
+    rightItems: [
+      { id: 'R1', text: 'Học sinh đọc gần như học sin', match: 'L1' },
+      { id: 'R2', text: 'Con trâu đọc gần như con châu', match: 'L2' },
+      { id: 'R3', text: 'Đường thủy đọc thành đường thỉ', match: 'L3' },
+      { id: 'R4', text: 'Nghỉ ngơi và nghĩ ngợi phát âm giống nhau', match: 'L4' }
+    ],
+    explanation: 'Nắm vững 4 quy luật ngữ âm này giúp học sinh hiểu rõ đặc điểm giọng nói Sài Gòn và tránh lỗi chính tả khi viết văn.'
+  },
+
+  // 15-17: Xử lý tình huống
+  {
+    id: 15,
+    type: 'situation',
+    badge: '🎭 Xử lý tình huống thực tế',
+    question: 'Tình huống 1: Trong bài văn nghị luận xã hội thi học kỳ, một bạn viết: "Hổm rày đọc báo thấy nhiều tấm gương vượt khó, tui cảm phục ảnh quá chừng!". Nếu là giáo viên hoặc bạn chấm chéo bài, em sẽ góp ý như thế nào?',
+    options: [
+      { text: 'Khuyên bạn thay các từ địa phương ("hổm rày, tui, ảnh, quá chừng") bằng từ toàn dân chuẩn mực vì đây là bài thi nghị luận.', correct: true },
+      { text: 'Khen bạn viết rất hay và khuyến khích dùng thêm nhiều từ địa phương hơn trong mọi bài thi.', correct: false },
+      { text: 'Cho rằng các từ "hổm rày, ảnh" là tiếng nước ngoài nên gạch bỏ toàn bộ đoạn văn.', correct: false },
+      { text: 'Khuyên bạn chỉ cần sửa chữ "tui" thành "tôi", còn các từ khác giữ nguyên trong văn bản hành chính.', correct: false }
+    ],
+    explanation: 'Trong bài văn nghị luận và thi cử cần sử dụng ngôn ngữ toàn dân chuẩn mực, không dùng từ ngữ địa phương suồng sã.'
+  },
+  {
+    id: 16,
+    type: 'situation',
+    badge: '🎭 Xử lý tình huống thực tế',
+    question: 'Tình huống 2: Một người bạn từ Hà Nội mới chuyển vào TP.HCM sinh sống, khi nghe người hàng xóm nói: "Hổm bả đi vô trỏng thăm ổng rồi", bạn ấy ngơ ngác không hiểu. Em sẽ giải thích cho bạn thế nào cho dễ hiểu nhất?',
+    options: [
+      { text: 'Giải thích quy tắc thêm dấu hỏi: "hổm" là hôm ấy, "bả" là bà ấy, "trỏng" là trong ấy, "ổng" là ông ấy.', correct: true },
+      { text: 'Nói với bạn rằng đó là mật mã riêng, người ngoài vùng không bao giờ hiểu được.', correct: false },
+      { text: 'Bảo người hàng xóm từ nay không được nói giọng miền Nam nữa.', correct: false },
+      { text: 'Giải thích rằng "bả" nghĩa là ba người, "ổng" nghĩa là ống nước.', correct: false }
+    ],
+    explanation: 'Khi hiểu quy tắc danh từ + "ấy" biến thành danh từ mang dấu hỏi (hổm, bả, trỏng, ổng), người nghe vùng khác sẽ hiểu ngay và thấy rất thú vị.'
+  },
+  {
+    id: 17,
+    type: 'situation',
+    badge: '🎭 Xử lý tình huống thực tế',
+    question: 'Tình huống 3: Nhóm em thực hiện dự án quay video ngắn (5–7 phút) giới thiệu cảnh sinh hoạt tại Chợ Bến Thành hoặc Bến Nhà Rồng. Để làm nổi bật vẻ đẹp ngôn ngữ TP.HCM, nhóm nên thực hiện điều gì?',
+    options: [
+      { text: 'Ghi lại những lời chào hỏi thân tình, mộc mạc của người dân địa phương và phân tích nét hay của ngữ âm, từ vựng trong video.', correct: true },
+      { text: 'Cố tình nói sai chính tả và dùng nhiều tiếng lóng thô tục để gây cười.', correct: false },
+      { text: 'Chỉ sử dụng phụ đề tiếng nước ngoài và cắt bỏ toàn bộ lời thoại tiếng Việt.', correct: false },
+      { text: 'Chê bai cách phát âm của các tiểu thương lớn tuổi trong chợ.', correct: false }
+    ],
+    explanation: 'Ghi lại nét giao tiếp thân tình, nghĩa tình của người dân thành phố và phân tích giá trị văn hóa của ngôn ngữ là cách làm đúng trọng tâm bài vận dụng.'
+  },
+
+  // 18-20: Trắc nghiệm Đúng - Sai (mỗi câu 4 mệnh đề)
+  {
+    id: 18,
+    type: 'tf',
+    badge: '⚖️ Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng ý)',
+    question: 'Xác định tính Đúng / Sai của các nhận định sau về phương ngữ và đặc điểm ngữ âm TP.HCM:',
+    statements: [
+      { text: 'a) Tiếng Việt gồm ba vùng phương ngữ chính là phương ngữ Bắc, phương ngữ Trung và phương ngữ Nam.', answer: true },
+      { text: 'b) Ngôn ngữ địa phương ở TP.HCM thuộc phương ngữ Trung vì nằm ở khu vực miền Trung.', answer: false },
+      { text: 'c) Trong phát âm ở TP.HCM, các phụ âm đầu "v", "d", "gi" thường đều được phát âm thành "d".', answer: true },
+      { text: 'd) Người TP.HCM luôn phát âm tách bạch, không bao giờ đồng nhất vần "-un/-ut" với "-ung/-uc".', answer: false }
+    ],
+    explanation: 'Ý (a) và (c) Đúng. Ý (b) Sai vì TP.HCM thuộc phương ngữ Nam; ý (d) Sai vì người TP.HCM có đặc trưng đồng nhất vần -un/-ut với -ung/-uc.'
+  },
+  {
+    id: 19,
+    type: 'tf',
+    badge: '⚖️ Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng ý)',
+    question: 'Xác định tính Đúng / Sai của các nhận định sau về từ ngữ địa phương ở Thành phố Hồ Chí Minh:',
+    statements: [
+      { text: 'a) Từ "trỏng" là đại từ chỉ không gian được tạo thành từ danh từ "trong" thêm dấu hỏi.', answer: true },
+      { text: 'b) Các câu nói kết thúc bằng "nhen", "không hà", "chớ bộ" thể hiện sắc thái biểu cảm thân tình, gần gũi.', answer: true },
+      { text: 'c) Trong ngôn ngữ địa phương TP.HCM, từ "trái mận" dùng để chỉ quả đào tiên ở miền Bắc.', answer: false },
+      { text: 'd) Tên địa danh "An Phú – Cantavil" hay "City Garden" cho thấy sự tiếp nhận yếu tố vay mượn nước ngoài.', answer: true }
+    ],
+    explanation: 'Các ý (a), (b), (d) Đúng. Ý (c) Sai vì "trái mận" ở miền Nam tương ứng với "quả roi" ở miền Bắc.'
+  },
+  {
+    id: 20,
+    type: 'tf',
+    badge: '⚖️ Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng ý)',
+    question: 'Xác định tính Đúng / Sai về vai trò của ngôn ngữ địa phương trong văn học và đời sống:',
+    statements: [
+      { text: 'a) Ngôn ngữ địa phương trong văn học giúp tái hiện không gian văn hóa và khắc họa tính cách nhân vật sinh động.', answer: true },
+      { text: 'b) Nếu thay toàn bộ từ địa phương trong truyện ngắn Nam Bộ bằng từ toàn dân thì sắc thái dí dỏm vẫn giữ nguyên 100%.', answer: false },
+      { text: 'c) Học sinh cần biết điều chỉnh cách nói giữa ngôn ngữ địa phương và ngôn ngữ toàn dân tùy theo hoàn cảnh giao tiếp.', answer: true },
+      { text: 'd) Bảo tồn vẻ đẹp ngôn ngữ địa phương TP.HCM là góp phần giữ gìn bản sắc văn hóa của Thành phố mang tên Bác.', answer: true }
+    ],
+    explanation: 'Các ý (a), (c), (d) Đúng. Ý (b) Sai vì thay bằng từ toàn dân sẽ làm mất đi hương vị, màu sắc địa phương và sự dí dỏm đặc trưng của nhân vật.'
+  }
+];
+
+// Hàm đảo mảng (Fisher-Yates Shuffle) để đảo đáp án không cho HS đoán
+function shuffleArray(arr) {
+  const copy = arr.map(item => ({ ...item }));
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+let quizState = {};
+let solvedCount = 0;
+
+function updateScore() {
+  solvedCount = Object.values(quizState).filter(s => s.isCorrect === true).length;
+  document.getElementById('score-display').textContent = `Điểm số: ${solvedCount} / ${rawQuestions.length} câu`;
+}
+
+function renderQuiz() {
+  quizState = {};
+  updateScore();
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  rawQuestions.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-item';
+    card.id = `q-card-${q.id}`;
+
+    let bodyHtml = `
+      <div class="q-meta">
+        <span class="q-num">Câu ${idx + 1} / 20</span>
+        <span class="q-type">${q.badge}</span>
+      </div>
+      <div class="q-text">${q.question}</div>
+    `;
+
+    // Dạng 1 & 4: Trắc nghiệm 4 chọn 1 & Tình huống (Đảo ngẫu nhiên vị trí A, B, C, D)
+    if (q.type === 'mcq' || q.type === 'situation') {
+      const shuffledOpts = shuffleArray(q.options);
+      quizState[q.id] = { answered: false, isCorrect: false, opts: shuffledOpts };
+
+      bodyHtml += `<div class="options-grid" id="opts-${q.id}">`;
+      shuffledOpts.forEach((opt, oIdx) => {
+        bodyHtml += `
+          <button class="opt-btn" id="opt-${q.id}-${oIdx}" onclick="selectMcq(${q.id}, ${oIdx})">
+            <span class="opt-letter">${letters[oIdx]}</span>
+            <span>${opt.text}</span>
+          </button>
+        `;
+      });
+      bodyHtml += `</div>`;
+    }
+
+    // Dạng 2: Kéo thả / Chạm thả vào ô trống (Đảo thứ tự ngân hàng từ)
+    else if (q.type === 'drag') {
+      const shuffledBank = shuffleArray(q.bank.map(w => ({ word: w })));
+      const slotsCount = q.answers.length;
+      quizState[q.id] = {
+        answered: false,
+        isCorrect: false,
+        selectedChipIdx: null,
+        slots: Array(slotsCount).fill(null),
+        bank: shuffledBank
+      };
+
+      bodyHtml += `<div style="font-size:0.95rem; color:#475569; margin-bottom:8px;">💡 <em>Mẹo trên Tivi: Kéo thả từ bên dưới vào ô trống, hoặc chạm chọn từ rồi chạm vào ô trống cần điền (chạm lại ô trống để xóa).</em></div>`;
+      bodyHtml += `<div class="drag-bank" id="bank-${q.id}">`;
+      shuffledBank.forEach((b, bIdx) => {
+        bodyHtml += `
+          <div class="drag-chip" draggable="true" id="chip-${q.id}-${bIdx}"
+               ondragstart="onDragStart(event, ${q.id}, ${bIdx})"
+               onclick="onChipClick(${q.id}, ${bIdx})">
+            🏷️ ${b.word}
+          </div>
+        `;
+      });
+      bodyHtml += `</div>`;
+
+      let sentenceHtml = q.template;
+      for (let s = 0; s < slotsCount; s++) {
+        sentenceHtml = sentenceHtml.replace(
+          `{${s}}`,
+          `<span class="drop-slot" id="slot-${q.id}-${s}"
+                 ondragover="event.preventDefault()"
+                 ondrop="onDropSlot(event, ${q.id}, ${s})"
+                 onclick="onSlotClick(${q.id}, ${s})">[ Ô trống ${s + 1} ]</span>`
+        );
+      }
+      bodyHtml += `<div class="blank-sentence">${sentenceHtml}</div>`;
+      bodyHtml += `<button class="btn-check-q" id="check-btn-${q.id}" onclick="checkDragQuestion(${q.id})">✅ Kiểm tra kết quả Câu ${idx + 1}</button>`;
+    }
+
+    // Dạng 3: Nối cột A - B trực quan SVG (Đảo thứ tự cột B)
+    else if (q.type === 'match') {
+      const shuffledRight = shuffleArray(q.rightItems);
+      quizState[q.id] = {
+        answered: false,
+        isCorrect: false,
+        selectedLeft: null,
+        connections: {},
+        rightItems: shuffledRight
+      };
+
+      bodyHtml += `<div style="font-size:0.95rem; color:#475569; margin-bottom:8px;">💡 <em>Cách nối: Chạm vào 1 mục bên Cột A, sau đó chạm vào mục tương ứng bên Cột B để vẽ đường nối.</em></div>`;
+      bodyHtml += `<div class="match-wrapper" id="match-wrap-${q.id}">
+        <svg class="match-svg" id="svg-${q.id}"></svg>
+        <div class="match-col">`;
+      q.leftItems.forEach(item => {
+        bodyHtml += `<div class="match-node" id="mnode-${q.id}-${item.id}" onclick="clickLeftNode(${q.id}, '${item.id}')">
+          <span>${item.text}</span><span>🔵</span>
+        </div>`;
+      });
+      bodyHtml += `</div><div class="match-col">`;
+      shuffledRight.forEach(item => {
+        bodyHtml += `<div class="match-node" id="mnode-${q.id}-${item.id}" onclick="clickRightNode(${q.id}, '${item.id}')">
+          <span>🟠</span><span>${item.text}</span>
+        </div>`;
+      });
+      bodyHtml += `</div></div>`;
+      bodyHtml += `<div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn-check-q" id="check-btn-${q.id}" onclick="checkMatchQuestion(${q.id})">✅ Kiểm tra đường nối Câu ${idx + 1}</button>
+        <button class="btn-check-q" style="background:#64748b;" onclick="clearMatch(${q.id})">↩️ Xóa nối lại</button>
+      </div>`;
+    }
+
+    // Dạng 5: Trắc nghiệm Đúng - Sai
+    else if (q.type === 'tf') {
+      quizState[q.id] = {
+        answered: false,
+        isCorrect: false,
+        choices: Array(q.statements.length).fill(null)
+      };
+
+      bodyHtml += `<table class="tf-table">
+        <thead>
+          <tr>
+            <th>Nội dung nhận định</th>
+            <th style="width: 210px; text-align: center;">Lựa chọn</th>
+          </tr>
+        </thead>
+        <tbody>`;
+      q.statements.forEach((st, sIdx) => {
+        bodyHtml += `
+          <tr>
+            <td>${st.text}</td>
+            <td style="text-align: center;">
+              <button class="tf-btn" id="tf-${q.id}-${sIdx}-true" onclick="selectTf(${q.id}, ${sIdx}, true)">Đúng</button>
+              <button class="tf-btn" id="tf-${q.id}-${sIdx}-false" onclick="selectTf(${q.id}, ${sIdx}, false)">Sai</button>
+            </td>
+          </tr>
+        `;
+      });
+      bodyHtml += `</tbody></table>`;
+      bodyHtml += `<button class="btn-check-q" id="check-btn-${q.id}" onclick="checkTfQuestion(${q.id})">✅ Kiểm tra Đúng/Sai Câu ${idx + 1}</button>`;
+    }
+
+    bodyHtml += `<div class="feedback-banner" id="fb-${q.id}"></div>`;
+    card.innerHTML = bodyHtml;
+    container.appendChild(card);
+  });
+}
+
+// ---- Xử lý Trắc nghiệm 4 chọn 1 & Tình huống (Hiện kết quả ngay lập tức) ----
+function selectMcq(qId, optIdx) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.answered = true;
+
+  const q = rawQuestions.find(x => x.id === qId);
+  const chosen = state.opts[optIdx];
+  state.isCorrect = chosen.correct;
+
+  state.opts.forEach((o, idx) => {
+    const btn = document.getElementById(`opt-${qId}-${idx}`);
+    btn.disabled = true;
+    if (o.correct) btn.classList.add('correct');
+    else if (idx === optIdx && !o.correct) btn.classList.add('wrong');
+  });
+
+  const card = document.getElementById(`q-card-${qId}`);
+  const fb = document.getElementById(`fb-${qId}`);
+  if (chosen.correct) {
+    card.classList.add('answered-correct');
+    fb.className = 'feedback-banner show ok';
+    fb.innerHTML = `🎉 <strong>CHÍNH XÁC!</strong> ${q.explanation}`;
+  } else {
+    card.classList.add('answered-wrong');
+    fb.className = 'feedback-banner show bad';
+    fb.innerHTML = `❌ <strong>CHƯA ĐÚNG RỒI!</strong> Đáp án đúng đã được tô màu xanh phía trên.<br>💡 <em>Giải thích:</em> ${q.explanation}`;
+  }
+  updateScore();
+}
+
+// ---- Xử lý Kéo thả / Chạm thả ----
+function onDragStart(e, qId, chipIdx) {
+  e.dataTransfer.setData('text/plain', JSON.stringify({ qId, chipIdx }));
+}
+
+function onChipClick(qId, chipIdx) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.selectedChipIdx = (state.selectedChipIdx === chipIdx) ? null : chipIdx;
+  refreshDragUI(qId);
+}
+
+function onDropSlot(e, qId, slotIdx) {
+  e.preventDefault();
+  const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+  if (data.qId !== qId) return;
+  assignChipToSlot(qId, data.chipIdx, slotIdx);
+}
+
+function onSlotClick(qId, slotIdx) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  if (state.selectedChipIdx !== null) {
+    assignChipToSlot(qId, state.selectedChipIdx, slotIdx);
+    state.selectedChipIdx = null;
+  } else if (state.slots[slotIdx] !== null) {
+    state.slots[slotIdx] = null;
+  }
+  refreshDragUI(qId);
+}
+
+function assignChipToSlot(qId, chipIdx, slotIdx) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  for (let i = 0; i < state.slots.length; i++) {
+    if (state.slots[i] === chipIdx) state.slots[i] = null;
+  }
+  state.slots[slotIdx] = chipIdx;
+  refreshDragUI(qId);
+}
+
+function refreshDragUI(qId) {
+  const state = quizState[qId];
+  const usedChips = new Set(state.slots.filter(v => v !== null));
+
+  state.bank.forEach((b, idx) => {
+    const chipEl = document.getElementById(`chip-${qId}-${idx}`);
+    chipEl.classList.toggle('used', usedChips.has(idx));
+    chipEl.classList.toggle('selected-chip', state.selectedChipIdx === idx);
+  });
+
+  state.slots.forEach((chipIdx, sIdx) => {
+    const slotEl = document.getElementById(`slot-${qId}-${sIdx}`);
+    if (chipIdx !== null) {
+      slotEl.textContent = state.bank[chipIdx].word;
+      slotEl.classList.add('filled');
+    } else {
+      slotEl.textContent = `[ Ô trống ${sIdx + 1} ]`;
+      slotEl.classList.remove('filled');
+    }
+  });
+}
+
+function checkDragQuestion(qId) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  if (state.slots.includes(null)) {
+    alert('Em hãy điền đầy đủ tất cả các ô trống trước khi bấm kiểm tra nhé!');
+    return;
+  }
+  state.answered = true;
+  const q = rawQuestions.find(x => x.id === qId);
+  let allOk = true;
+
+  state.slots.forEach((chipIdx, sIdx) => {
+    const word = state.bank[chipIdx].word;
+    const slotEl = document.getElementById(`slot-${qId}-${sIdx}`);
+    if (word === q.answers[sIdx]) {
+      slotEl.classList.add('slot-correct');
+    } else {
+      slotEl.classList.add('slot-wrong');
+      slotEl.textContent = `${word} (Đúng: ${q.answers[sIdx]})`;
+      allOk = false;
+    }
+  });
+
+  state.isCorrect = allOk;
+  document.getElementById(`check-btn-${qId}`).disabled = true;
+  const card = document.getElementById(`q-card-${qId}`);
+  const fb = document.getElementById(`fb-${qId}`);
+  if (allOk) {
+    card.classList.add('answered-correct');
+    fb.className = 'feedback-banner show ok';
+    fb.innerHTML = `🎉 <strong>TUYỆT VỜI!</strong> Em đã điền chính xác toàn bộ các từ khóa.<br>💡 ${q.explanation}`;
+  } else {
+    card.classList.add('answered-wrong');
+    fb.className = 'feedback-banner show bad';
+    fb.innerHTML = `❌ <strong>CÓ Ô CHƯA CHÍNH XÁC!</strong> Đáp án đúng đã được hiển thị ngay trong từng ô trống.<br>💡 ${q.explanation}`;
+  }
+  updateScore();
+}
+
+// ---- Xử lý Nối cột A - B trực quan SVG ----
+function clickLeftNode(qId, leftId) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.selectedLeft = (state.selectedLeft === leftId) ? null : leftId;
+  refreshMatchUI(qId);
+}
+
+function clickRightNode(qId, rightId) {
+  const state = quizState[qId];
+  if (state.answered || !state.selectedLeft) return;
+  for (const [lKey, rVal] of Object.entries(state.connections)) {
+    if (rVal === rightId) delete state.connections[lKey];
+  }
+  state.connections[state.selectedLeft] = rightId;
+  state.selectedLeft = null;
+  refreshMatchUI(qId);
+}
+
+function clearMatch(qId) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.connections = {};
+  state.selectedLeft = null;
+  refreshMatchUI(qId);
+}
+
+function refreshMatchUI(qId) {
+  const state = quizState[qId];
+  const q = rawQuestions.find(x => x.id === qId);
+
+  q.leftItems.forEach(item => {
+    const el = document.getElementById(`mnode-${qId}-${item.id}`);
+    el.classList.toggle('active-node', state.selectedLeft === item.id);
+    el.classList.toggle('matched-node', Boolean(state.connections[item.id]));
+  });
+
+  const connectedRights = new Set(Object.values(state.connections));
+  state.rightItems.forEach(item => {
+    const el = document.getElementById(`mnode-${qId}-${item.id}`);
+    el.classList.toggle('matched-node', connectedRights.has(item.id));
+  });
+
+  drawMatchLines(qId);
+}
+
+function drawMatchLines(qId, resultMap = null) {
+  const state = quizState[qId];
+  const wrap = document.getElementById(`match-wrap-${qId}`);
+  const svg = document.getElementById(`svg-${qId}`);
+  if (!wrap || !svg) return;
+
+  const wrapRect = wrap.getBoundingClientRect();
+  svg.innerHTML = '';
+
+  for (const [lId, rId] of Object.entries(state.connections)) {
+    const lEl = document.getElementById(`mnode-${qId}-${lId}`);
+    const rEl = document.getElementById(`mnode-${qId}-${rId}`);
+    if (!lEl || !rEl) continue;
+
+    const lRect = lEl.getBoundingClientRect();
+    const rRect = rEl.getBoundingClientRect();
+
+    const x1 = lRect.right - wrapRect.left;
+    const y1 = lRect.top + lRect.height / 2 - wrapRect.top;
+    const x2 = rRect.left - wrapRect.left;
+    const y2 = rRect.top + rRect.height / 2 - wrapRect.top;
+
+    let color = '#2563eb';
+    if (resultMap) {
+      color = resultMap[lId] ? '#059669' : '#dc2626';
+    }
+
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const cx1 = x1 + (x2 - x1) * 0.4;
+    const cx2 = x2 - (x2 - x1) * 0.4;
+    line.setAttribute('d', `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}`);
+    line.setAttribute('stroke', color);
+    line.setAttribute('stroke-width', '5');
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(line);
+  }
+}
+
+function checkMatchQuestion(qId) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  const q = rawQuestions.find(x => x.id === qId);
+  if (Object.keys(state.connections).length < q.leftItems.length) {
+    alert('Em hãy nối đủ cả 4 cặp ở Cột A và Cột B trước khi kiểm tra nhé!');
+    return;
+  }
+
+  state.answered = true;
+  let allOk = true;
+  const resultMap = {};
+  let correctSummary = [];
+
+  q.leftItems.forEach(lItem => {
+    const chosenRId = state.connections[lItem.id];
+    const rObj = state.rightItems.find(r => r.id === chosenRId);
+    const ok = (rObj && rObj.match === lItem.id);
+    resultMap[lItem.id] = ok;
+    if (!ok) allOk = false;
+
+    const trueRObj = state.rightItems.find(r => r.match === lItem.id);
+    correctSummary.push(`• <strong>${lItem.text}</strong> ➔ ${trueRObj.text}`);
+  });
+
+  drawMatchLines(qId, resultMap);
+  state.isCorrect = allOk;
+  document.getElementById(`check-btn-${qId}`).disabled = true;
+
+  const card = document.getElementById(`q-card-${qId}`);
+  const fb = document.getElementById(`fb-${qId}`);
+  if (allOk) {
+    card.classList.add('answered-correct');
+    fb.className = 'feedback-banner show ok';
+    fb.innerHTML = `🎉 <strong>XUẤT SẮC!</strong> Cả 4 đường nối đều chính xác.<br>💡 ${q.explanation}`;
+  } else {
+    card.classList.add('answered-wrong');
+    fb.className = 'feedback-banner show bad';
+    fb.innerHTML = `❌ <strong>CÓ ĐƯỜNG NỐI CHƯA ĐÚNG (đường màu đỏ)!</strong><br>Đáp án nối đúng là:<br>${correctSummary.join('<br>')}`;
+  }
+  updateScore();
+}
+
+// ---- Xử lý Trắc nghiệm Đúng - Sai ----
+function selectTf(qId, sIdx, val) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.choices[sIdx] = val;
+
+  document.getElementById(`tf-${qId}-${sIdx}-true`).classList.toggle('selected', val === true);
+  document.getElementById(`tf-${qId}-${sIdx}-false`).classList.toggle('selected', val === false);
+}
+
+function checkTfQuestion(qId) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  if (state.choices.includes(null)) {
+    alert('Em hãy chọn Đúng hoặc Sai cho cả 4 ý trước khi kiểm tra nhé!');
+    return;
+  }
+
+  state.answered = true;
+  const q = rawQuestions.find(x => x.id === qId);
+  let allOk = true;
+
+  q.statements.forEach((st, idx) => {
+    const userVal = state.choices[idx];
+    const trueBtn = document.getElementById(`tf-${qId}-${idx}-true`);
+    const falseBtn = document.getElementById(`tf-${qId}-${idx}-false`);
+    trueBtn.disabled = true;
+    falseBtn.disabled = true;
+
+    if (st.answer === true) trueBtn.classList.add('tf-ok');
+    else falseBtn.classList.add('tf-ok');
+
+    if (userVal !== st.answer) {
+      allOk = false;
+      if (userVal === true) trueBtn.classList.add('tf-bad');
+      else falseBtn.classList.add('tf-bad');
+    }
+  });
+
+  state.isCorrect = allOk;
+  document.getElementById(`check-btn-${qId}`).disabled = true;
+  const card = document.getElementById(`q-card-${qId}`);
+  const fb = document.getElementById(`fb-${qId}`);
+  if (allOk) {
+    card.classList.add('answered-correct');
+    fb.className = 'feedback-banner show ok';
+    fb.innerHTML = `🎉 <strong>CHÍNH XÁC HOÀN TOÀN!</strong> Em đã phân biệt đúng cả 4 nhận định.<br>💡 ${q.explanation}`;
+  } else {
+    card.classList.add('answered-wrong');
+    fb.className = 'feedback-banner show bad';
+    fb.innerHTML = `❌ <strong>CÓ Ý CHƯA CHÍNH XÁC!</strong> Đáp án đúng của từng ý đã được tô màu xanh.<br>💡 ${q.explanation}`;
+  }
+  updateScore();
+}
+
+function resetAllQuiz() {
+  renderQuiz();
+}
+
+window.addEventListener('resize', () => {
+  rawQuestions.filter(q => q.type === 'match').forEach(q => {
+    drawMatchLines(q.id);
+  });
+});
+
+// Khởi tạo bài trắc nghiệm khi tải trang
+renderQuiz();
+</script>
+</body>
+</html>

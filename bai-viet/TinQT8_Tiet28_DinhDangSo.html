@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tin Học Quốc Tế 8 - Tiết 28: Định Dạng Số Thập Phân & Hàng Nghìn</title>
+<style>
+  :root {
+    --base-size: 20px;
+    --primary: #1d4ed8;
+    --primary-light: #eff6ff;
+    --secondary: #0f766e;
+    --accent: #d97706;
+    --bg-main: #f8fafc;
+    --text-main: #0f172a;
+    --card-bg: #ffffff;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --error: #b91c1c;
+    --error-bg: #fee2e2;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-size: var(--base-size);
+    line-height: 1.65;
+    padding-top: 84px;
+    padding-bottom: 60px;
+    transition: font-size 0.2s ease;
+  }
+
+  /* THANH ĐIỀU KHIỂN TRÌNH CHIẾU TIVI */
+  .tv-toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #1e293b;
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .tv-toolbar-title {
+    font-weight: 700;
+    font-size: 1.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #38bdf8;
+  }
+
+  .tv-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-tool {
+    background: #334155;
+    color: #fff;
+    border: 2px solid #475569;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .btn-tool:hover {
+    background: #475569;
+    border-color: #94a3b8;
+  }
+
+  .btn-board {
+    background: #047857;
+    border-color: #10b981;
+  }
+  .btn-board:hover {
+    background: #059669;
+  }
+
+  /* BỐ CỤC CHÍNH */
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .lesson-header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 32px 36px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+  }
+
+  .lesson-header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .lesson-header h1 {
+    font-size: 1.75em;
+    line-height: 1.3;
+  }
+
+  /* TABS CHUYỂN PHẦN */
+  .nav-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 220px;
+    padding: 16px 24px;
+    font-size: 1.05em;
+    font-weight: 700;
+    border: 3px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+  }
+
+  .section-panel {
+    display: none;
+  }
+  .section-panel.active {
+    display: block;
+  }
+
+  /* THẺ NỘI DUNG LÝ THUYẾT & THỰC HÀNH */
+  .card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 2px solid #e2e8f0;
+  }
+
+  .card h2 {
+    color: var(--primary);
+    font-size: 1.45em;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #dbeafe;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card h3 {
+    color: var(--secondary);
+    font-size: 1.2em;
+    margin: 22px 0 10px;
+  }
+
+  .notebook-box {
+    background: #fefce8;
+    border-left: 8px solid #eab308;
+    padding: 20px 24px;
+    border-radius: 12px;
+    margin: 16px 0;
+  }
+
+  .notebook-title {
+    font-weight: 800;
+    color: #854d0e;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.05em;
+  }
+
+  .example-box {
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+
+  .example-title {
+    font-weight: 700;
+    color: #166534;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  ul.styled-list, ol.styled-list {
+    padding-left: 28px;
+    margin: 12px 0;
+  }
+
+  ul.styled-list li, ol.styled-list li {
+    margin-bottom: 10px;
+  }
+
+  .highlight {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  .kbd {
+    background: #e2e8f0;
+    border: 2px solid #94a3b8;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.9em;
+  }
+
+  .num-badge {
+    display: inline-block;
+    background: #1e293b;
+    color: #38bdf8;
+    font-family: 'Consolas', monospace;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 0.95em;
+  }
+
+  /* BẢNG TÓM TẮT TRONG LÝ THUYẾT */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    background: #fff;
+  }
+  .info-table th, .info-table td {
+    border: 2px solid #cbd5e1;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .info-table th {
+    background: #eff6ff;
+    color: #1e3a8a;
+  }
+
+  /* CHẾ ĐỘ BẢNG CHÉP BÀI TO TO TRÊN TIVI */
+  .board-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #064e3b;
+    color: #ffffff;
+    z-index: 2000;
+    overflow-y: auto;
+    padding: 30px 40px;
+  }
+
+  .board-overlay.open {
+    display: block;
+  }
+
+  .board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #34d399;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .board-header h2 {
+    font-size: 1.55em;
+    color: #fde047;
+  }
+
+  .board-content {
+    font-size: 1.35em;
+    line-height: 1.75;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .board-section {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    padding: 24px 30px;
+    margin-bottom: 24px;
+  }
+
+  .board-section h3 {
+    color: #fde047;
+    font-size: 1.25em;
+    margin-bottom: 12px;
+  }
+
+  .board-section ul {
+    padding-left: 32px;
+  }
+
+  .board-section li {
+    margin-bottom: 12px;
+  }
+
+  .board-yellow { color: #fde047; font-weight: 700; }
+  .board-cyan { color: #67e8f9; font-weight: 700; }
+
+  /* PHẦN TRẮC NGHIỆM TƯƠNG TÁC */
+  .quiz-header-bar {
+    background: #fff;
+    padding: 20px 28px;
+    border-radius: 18px;
+    border: 2px solid #cbd5e1;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .score-badge {
+    background: #eff6ff;
+    border: 2px solid #3b82f6;
+    color: #1d4ed8;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1.1em;
+  }
+
+  .q-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin-bottom: 26px;
+    border: 3px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+
+  .q-type-tag {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    font-weight: 700;
+    font-size: 0.82em;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .q-title {
+    font-weight: 700;
+    font-size: 1.15em;
+    margin-bottom: 18px;
+    color: #0f172a;
+  }
+
+  /* Dạng 1 & 4: Chọn 1 trong 4 đáp án */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .opt-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 1em;
+    font-family: inherit;
+    color: #1e293b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    transform: translateY(-1px);
+  }
+
+  .opt-letter {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #1e293b;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .opt-btn.correct {
+    background: var(--success-bg) !important;
+    border-color: var(--success) !important;
+    color: #14532d !important;
+    font-weight: 700;
+  }
+  .opt-btn.correct .opt-letter {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .opt-btn.wrong {
+    background: var(--error-bg) !important;
+    border-color: var(--error) !important;
+    color: #7f1d1d !important;
+  }
+  .opt-btn.wrong .opt-letter {
+    background: var(--error);
+    color: #fff;
+  }
+
+  /* Dạng 2: Kéo thả từ vào chỗ trống */
+  .drag-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 14px;
+    border: 2px dashed #94a3b8;
+    margin-bottom: 18px;
+  }
+
+  .drag-chip {
+    background: #2563eb;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: grab;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 3px 6px rgba(37,99,235,0.25);
+    transition: transform 0.15s;
+  }
+
+  .drag-chip.selected-chip {
+    outline: 4px solid #f59e0b;
+    transform: scale(1.05);
+  }
+
+  .drop-sentence {
+    line-height: 2.3;
+    font-size: 1.05em;
+  }
+
+  .drop-zone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 220px;
+    min-height: 46px;
+    padding: 4px 14px;
+    margin: 0 6px;
+    border: 3px dashed #3b82f6;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 700;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .drop-zone.drag-over {
+    background: #dbeafe;
+    transform: scale(1.03);
+  }
+
+  .drop-zone.filled {
+    border-style: solid;
+    background: #dbeafe;
+  }
+
+  .drop-zone.correct-slot {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .drop-zone.wrong-slot {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: var(--error);
+  }
+
+  /* Dạng 3: Nối cột A - B bằng đường nối SVG */
+  .match-container {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 90px 1fr;
+    gap: 12px;
+    align-items: stretch;
+    margin: 16px 0;
+  }
+
+  @media (max-width: 768px) {
+    .match-container {
+      grid-template-columns: 1fr 50px 1fr;
+    }
+  }
+
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 2;
+  }
+
+  .match-item {
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 70px;
+    transition: all 0.2s;
+  }
+
+  .match-item:hover {
+    border-color: #3b82f6;
+    background: #eff6ff;
+  }
+
+  .match-item.active-node {
+    border-color: #f59e0b;
+    background: #fef3c7;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+  }
+
+  .match-item.matched-node {
+    border-color: #2563eb;
+    background: #dbeafe;
+  }
+
+  .match-item.correct-node {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #14532d;
+  }
+
+  .match-item.wrong-node {
+    border-color: var(--error);
+    background: var(--error-bg);
+    color: #7f1d1d;
+  }
+
+  .dot-anchor {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #64748b;
+    flex-shrink: 0;
+  }
+
+  .match-item.active-node .dot-anchor { background: #d97706; }
+  .match-item.matched-node .dot-anchor { background: #2563eb; }
+  .match-item.correct-node .dot-anchor { background: var(--success); }
+  .match-item.wrong-node .dot-anchor { background: var(--error); }
+
+  .match-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Dạng 5: Đúng / Sai */
+  .tf-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    margin-bottom: 12px;
+  }
+
+  .tf-text {
+    flex: 1;
+    min-width: 260px;
+    font-weight: 500;
+  }
+
+  .tf-btns {
+    display: flex;
+    gap: 10px;
+  }
+
+  .tf-choice {
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: 3px solid #94a3b8;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tf-choice.selected {
+    background: #2563eb;
+    color: #fff;
+    border-color: #1d4ed8;
+  }
+
+  .tf-choice.tf-correct {
+    background: var(--success) !important;
+    color: #fff !important;
+    border-color: #14532d !important;
+  }
+
+  .tf-choice.tf-wrong {
+    background: var(--error) !important;
+    color: #fff !important;
+    border-color: #7f1d1d !important;
+  }
+
+  /* NÚT KIỂM TRA & PHẢN HỒI KẾT QUẢ TỨC THÌ */
+  .btn-check {
+    margin-top: 14px;
+    background: #0284c7;
+    color: #fff;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 12px;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+  }
+
+  .btn-check:hover {
+    background: #0369a1;
+  }
+
+  .btn-reset-sm {
+    margin-top: 14px;
+    margin-left: 10px;
+    background: #64748b;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .feedback-box {
+    margin-top: 16px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-weight: 600;
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .feedback-box.show {
+    display: block;
+  }
+
+  .feedback-box.ok {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+    color: #14532d;
+  }
+
+  .feedback-box.fail {
+    background: var(--error-bg);
+    border: 2px solid var(--error);
+    color: #7f1d1d;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- THANH CÔNG CỤ TRÌNH CHIẾU TIVI -->
+<div class="tv-toolbar">
+  <div class="tv-toolbar-title">
+    <span>📊 SỬ DỤNG BẢNG TÍNH (LỚP 8) – TIẾT 28: ĐỊNH DẠNG SỐ THẬP PHÂN & HÀNG NGHÌN</span>
+  </div>
+  <div class="tv-controls">
+    <button class="btn-tool" onclick="changeFontSize(-2)" title="Giảm cỡ chữ">🔎 A-</button>
+    <button class="btn-tool" onclick="changeFontSize(2)" title="Tăng cỡ chữ cho Tivi">🔍 A+</button>
+    <button class="btn-tool btn-board" onclick="toggleBoard(true)">📋 Chế độ Bảng chép bài (To)</button>
+  </div>
+</div>
+
+<!-- CHẾ ĐỘ BẢNG CHÉP BÀI TO TO CHO HỌC SINH -->
+<div id="boardOverlay" class="board-overlay">
+  <div class="board-header">
+    <h2>📋 BẢNG GHI BÀI – BÀI 28: ĐỊNH DẠNG SỐ THẬP PHÂN & HÀNG NGHÌN</h2>
+    <div style="display:flex; gap:10px;">
+      <button class="btn-tool" onclick="changeBoardFont(-2)">A-</button>
+      <button class="btn-tool" onclick="changeBoardFont(2)">A+</button>
+      <button class="btn-tool" style="background:#dc2626; border-color:#f87171;" onclick="toggleBoard(false)">✖ Đóng bảng</button>
+    </div>
+  </div>
+  <div id="boardContent" class="board-content">
+    <div class="board-section">
+      <h3>1. Quy trình định dạng số bằng hộp thoại Format Cells</h3>
+      <ul>
+        <li><span class="board-yellow">Bước 1:</span> Chọn vùng ô dữ liệu số cần định dạng.</li>
+        <li><span class="board-yellow">Bước 2:</span> Mở thẻ <span class="board-cyan">Home</span> ➔ nhấp vào mũi tên nhỏ ở góc dưới bên phải nhóm lệnh <span class="board-cyan">Number</span> (hoặc bấm chuột phải vào vùng chọn ➔ chọn <span class="board-cyan">Format Cells...</span>).</li>
+        <li><span class="board-yellow">Bước 3:</span> Tại thẻ <em>Number</em>, chọn mục <span class="board-cyan">Number</span> ở cột <em>Category</em>.</li>
+        <li><span class="board-yellow">Bước 4:</span> Thiết lập thông số hiển thị rồi nhấn <span class="board-cyan">OK</span>:
+          <br>• <span class="board-cyan">Decimal places:</span> Chọn số chữ số thập phân hiển thị sau dấu thập phân.
+          <br>• <span class="board-cyan">Use 1000 Separator (,):</span> Đánh dấu tích để bật dấu phân cách hàng nghìn.
+        </li>
+      </ul>
+    </div>
+    <div class="board-section">
+      <h3>2. Bộ nút lệnh định dạng nhanh trên thanh công cụ Ribbon (Home ➔ Number)</h3>
+      <ul>
+        <li><span class="board-yellow">Comma Style ( , ):</span> Thêm nhanh dấu phân cách hàng nghìn (mặc định kèm 2 chữ số thập phân).</li>
+        <li><span class="board-yellow">Increase Decimal ( .0 ➔ .00 ):</span> Tăng thêm 1 chữ số thập phân sau dấu chấm.</li>
+        <li><span class="board-yellow">Decrease Decimal ( .00 ➔ .0 ):</span> Giảm bớt 1 chữ số thập phân (tự động làm tròn hiển thị).</li>
+      </ul>
+    </div>
+    <div class="board-section">
+      <h3>3. Lưu ý quan trọng khi định dạng dữ liệu số</h3>
+      <ul>
+        <li>Định dạng chỉ làm thay đổi <strong>cách hiển thị</strong> trên màn hình, <span class="board-cyan">không làm thay đổi giá trị gốc</span> dùng để tính toán trong ô.</li>
+        <li>Nếu ô xuất hiện các dấu <span class="board-cyan">###</span> do độ rộng cột quá hẹp, nháy đúp chuột vào ranh giới bên phải tiêu đề cột để mở rộng cột vừa khít.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- TIÊU ĐỀ BÀI HỌC -->
+  <div class="lesson-header">
+    <div class="badge">MÔN HỌC: SỬ DỤNG BẢNG TÍNH • LỚP 08 • BÀI 28</div>
+    <h1>ĐỊNH DẠNG SỐ THẬP PHÂN & HÀNG NGHÌN (THIẾT LẬP HIỂN THỊ DỮ LIỆU SỐ TRONG EXCEL)</h1>
+  </div>
+
+  <!-- CÁC TAB CHUYỂN ĐỔI -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-theory', this)">📖 1. Lý thuyết & Ví dụ</button>
+    <button class="tab-btn" onclick="switchTab('tab-practice', this)">💻 2. Bài thực hành (10 bài)</button>
+    <button class="tab-btn" onclick="switchTab('tab-quiz', this)">🎯 3. Luyện tập 20 câu hỏi</button>
+  </div>
+
+  <!-- PHẦN 1: LÝ THUYẾT CHI TIẾT + VÍ DỤ THỰC TẾ -->
+  <div id="tab-theory" class="section-panel active">
+    <div class="card">
+      <h2>🔢 1. Vì sao cần định dạng hiển thị dữ liệu số?</h2>
+      <p>Khi nhập các con số lớn như tiền lương (<code>2500000</code>) hoặc kết quả phép chia điểm trung bình có nhiều số lẻ (<code>8.456666...</code>), bảng tính mặc định hiển thị thô khiến người đọc rất dễ nhầm lẫn giữa hàng trăm nghìn và hàng triệu, hoặc làm bảng điểm lộn xộn không thẳng hàng.</p>
+
+      <div class="notebook-box">
+        <div class="notebook-title">✍️ NỘI DUNG GHI BÀI:</div>
+        <ul class="styled-list">
+          <li><strong>Vị trí nhóm công cụ định dạng số:</strong> Nằm tại thẻ <span class="highlight">Home ➔ nhóm lệnh Number</span>.</li>
+          <li><strong>Quy trình 4 bước định dạng bằng cửa sổ Format Cells:</strong>
+            <br>1. Bôi đen (chọn) vùng ô dữ liệu số cần định dạng.
+            <br>2. Nhấp vào mũi tên nhỏ ở góc dưới bên phải nhóm <strong>Number</strong> (hoặc bấm chuột phải vào vùng chọn ➔ chọn <span class="highlight">Format Cells...</span>, phím tắt <span class="kbd">Ctrl + 1</span>).
+            <br>3. Ở thẻ <em>Number</em>, nhìn cột <strong>Category</strong> bên trái và chọn kiểu <span class="highlight">Number</span>.
+            <br>4. Tùy chỉnh hai thông số quan trọng, quan sát khung xem trước <em>Sample</em> rồi nhấn <strong>OK</strong>:
+            <br>&nbsp;&nbsp;&nbsp;• <span class="highlight">Decimal places:</span> Quy định số chữ số thập phân hiển thị phía sau dấu chấm thập phân.
+            <br>&nbsp;&nbsp;&nbsp;• <span class="highlight">Use 1000 Separator (,):</span> Đánh dấu tích (✔) để bật dấu phẩy phân cách từng nhóm 3 chữ số hàng nghìn.
+          </li>
+        </ul>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">💡 Bảng ví dụ minh họa cùng một giá trị gốc 12500.5 qua 3 cách định dạng:</div>
+        <table class="info-table">
+          <thead>
+            <tr>
+              <th>Giá trị gốc nhập vào ô</th>
+              <th>Thiết lập trong Format Cells (Number)</th>
+              <th>Kết quả hiển thị trên ô</th>
+              <th>Giải thích cơ chế của Excel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="num-badge">12500.5</span></td>
+              <td><code>Decimal places = 2</code><br>Bỏ tích <code>Use 1000 Separator</code></td>
+              <td><span class="num-badge">12500.50</span></td>
+              <td>Tự động bổ sung thêm số <code>0</code> ở cuối cho đủ 2 chữ số lẻ, không có dấu phẩy hàng nghìn.</td>
+            </tr>
+            <tr>
+              <td><span class="num-badge">12500.5</span></td>
+              <td><code>Decimal places = 2</code><br>Tích chọn <code>Use 1000 Separator (,)</code></td>
+              <td><span class="num-badge">12,500.50</span></td>
+              <td>Thêm dấu phẩy ngăn cách hàng nghìn và hiển thị đủ 2 chữ số thập phân.</td>
+            </tr>
+            <tr>
+              <td><span class="num-badge">12500.5</span></td>
+              <td><code>Decimal places = 0</code><br>Tích chọn <code>Use 1000 Separator (,)</code></td>
+              <td><span class="num-badge">12,501</span></td>
+              <td>Vì đặt 0 số lẻ nên Excel tự động <strong>làm tròn hiển thị</strong> phần <code>.5</code> lên thành <code>12,501</code> (giá trị gốc bên trong vẫn là <code>12500.5</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⚡ 2. Bộ nút lệnh định dạng nhanh trên thanh Ribbon & Mẹo chọn công cụ</h2>
+      <div class="notebook-box">
+        <div class="notebook-title">✍️ NỘI DUNG GHI BÀI:</div>
+        <ul class="styled-list">
+          <li><strong>Comma Style (nút dấu phẩy <span class="kbd">,</span>):</strong> Bật nhanh dấu phân cách hàng nghìn cho vùng đang chọn (mặc định kèm 2 chữ số thập phân).</li>
+          <li><strong>Increase Decimal (nút <span class="kbd">.0 ➔ .00</span>):</strong> Mỗi lần bấm sẽ tăng thêm 1 chữ số thập phân hiển thị.</li>
+          <li><strong>Decrease Decimal (nút <span class="kbd">.00 ➔ .0</span>):</strong> Mỗi lần bấm sẽ giảm bớt 1 chữ số thập phân hiển thị (tự động làm tròn số hiển thị).</li>
+        </ul>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">💡 Mẹo lựa chọn công cụ & Xử lý lỗi độ rộng cột (###):</div>
+        <ul class="styled-list">
+          <li><strong>Khi nào dùng Thanh công cụ Ribbon?</strong> Khi cần thao tác nhanh, trực tiếp trên một vùng nhỏ (ví dụ bấm nút <code>,</code> rồi bấm 2 lần nút <em>Decrease Decimal</em> để biến <code>2500000</code> thành <code>2,500,000</code>).</li>
+          <li><strong>Khi nào dùng Cửa sổ Format Cells?</strong> Khi cần thiết lập chính xác nhiều tùy chọn cùng lúc (vừa tắt dấu hàng nghìn, vừa chọn đúng 1 số lẻ thập phân) và xem trước mẫu <em>Sample</em>.</li>
+          <li><strong>Cách xử lý khi ô hiện toàn dấu <code>###</code>:</strong> Khi thêm dấu phẩy hàng nghìn và số lẻ, chuỗi số dài hơn chiều rộng cột nên Excel hiện <code>###</code> để cảnh báo thiếu chỗ. Chỉ cần <strong>nháy đúp chuột vào ranh giới bên phải tiêu đề cột</strong> là cột tự động giãn vừa khít!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHẦN 2: 10 BÀI THỰC HÀNH SÁT VỚI BÀI HỌC -->
+  <div id="tab-practice" class="section-panel">
+    <div class="card">
+      <h2>🛠️ Bài 1, Bài 2 & Bài 3: Thực hành 3 mẫu định dạng chuẩn với số 12500.5</h2>
+      <div class="example-box">
+        <div class="example-title">📋 Bài 1 – Hiện 2 số lẻ thập phân, KHÔNG có dấu hàng nghìn (Ô E4: 12500.5 ➔ 12500.50):</div>
+        <ol class="styled-list">
+          <li>Bấm chọn ô <code>E4</code> (chứa số <code>12500.5</code>).</li>
+          <li>Vào thẻ <strong>Home</strong> ➔ nhấp mũi tên nhỏ góc dưới bên phải nhóm <strong>Number</strong> để mở hộp thoại <em>Format Cells</em>.</li>
+          <li>Ở cột <em>Category</em> bên trái, chọn <strong>Number</strong>.</li>
+          <li>Tại ô <strong>Decimal places</strong> chỉnh thành <code>2</code>; đảm bảo ô <strong>Use 1000 Separator (,)</strong> <strong>không</strong> có dấu tích ➔ nhấn <strong>OK</strong>. Kết quả: <code>12500.50</code>.</li>
+        </ol>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">📋 Bài 2 – Hiện 2 số lẻ thập phân VÀ CÓ dấu hàng nghìn (Ô E5: 12500.5 ➔ 12,500.50):</div>
+        <ol class="styled-list">
+          <li>Bấm chuột phải trực tiếp lên ô <code>E5</code> ➔ chọn <strong>Format Cells...</strong></li>
+          <li>Chọn mục <strong>Number</strong> ➔ đặt <strong>Decimal places</strong> = <code>2</code> ➔ tích chọn ô <strong>Use 1000 Separator (,)</strong>.</li>
+          <li>Kiểm tra khung <em>Sample</em> hiện đúng <code>12,500.50</code> ➔ nhấn <strong>OK</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">📋 Bài 3 – Làm tròn 0 số lẻ thập phân VÀ CÓ dấu hàng nghìn (Ô E6: 12500.5 ➔ 12,501):</div>
+        <ol class="styled-list">
+          <li>Bấm chuột phải vào ô <code>E6</code> ➔ chọn <strong>Format Cells...</strong> ➔ chọn <strong>Number</strong>.</li>
+          <li>Giảm <strong>Decimal places</strong> về <code>0</code> ➔ tích chọn <strong>Use 1000 Separator (,)</strong> ➔ nhấn <strong>OK</strong>.</li>
+          <li>Quan sát số <code>12500.5</code> được làm tròn hiển thị thành <code>12,501</code>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Bài 4 & Bài 5: Định dạng nhanh cột Số tiền bằng nút lệnh trên Ribbon</h2>
+      <div class="example-box">
+        <div class="example-title">📋 Bài 4 – Thêm nhanh dấu hàng nghìn bằng nút Comma Style ( , ) cho vùng C4:C8:</div>
+        <ol class="styled-list">
+          <li>Bôi đen vùng cột Số tiền từ ô <code>C4</code> đến ô <code>C8</code>.</li>
+          <li>Trên thẻ <strong>Home ➔ nhóm Number</strong>, bấm 1 lần vào nút dấu phẩy <span class="kbd">,</span> (<em>Comma Style</em>).</li>
+          <li>Toàn bộ cột C tự động có dấu phẩy hàng nghìn và 2 số lẻ (ví dụ: <code>12,500.50</code>, <code>1,850.75</code>, <code>450.00</code>...).</li>
+        </ol>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">📋 Bài 5 – Bỏ phần thập phân bằng nút Decrease Decimal cho vùng C4:C8:</div>
+        <ol class="styled-list">
+          <li>Giữ nguyên vùng bôi đen <code>C4:C8</code>.</li>
+          <li>Trên thẻ <strong>Home ➔ nhóm Number</strong>, bấm nút <strong>Decrease Decimal</strong> (<span class="kbd">.00 ➔ .0</span>) liên tiếp <strong>2 lần</strong> để giảm số chữ số lẻ từ 2 về 0.</li>
+          <li>Kết quả cột C hiển thị gọn gàng: <code>12,501</code>, <code>1,851</code>, <code>450</code>, <code>2,300</code>, <code>4,501</code>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Bài 6 & Bài 7: Định dạng cột Điểm trung bình (Vùng D4:D8)</h2>
+      <div class="example-box">
+        <div class="example-title">📋 Bài 6 – Hiển thị đồng nhất 1 chữ số thập phân (không dấu hàng nghìn):</div>
+        <ol class="styled-list">
+          <li>Bôi đen vùng điểm từ <code>D4</code> đến <code>D8</code> ➔ bấm chuột phải ➔ chọn <strong>Format Cells...</strong></li>
+          <li>Chọn mục <strong>Number</strong> ➔ đặt <strong>Decimal places</strong> = <code>1</code>, bỏ tích <em>Use 1000 Separator (,)</em> ➔ nhấn <strong>OK</strong>.</li>
+          <li>Cột điểm hiển thị đều đặn 1 số lẻ: <code>8.5</code>, <code>7.2</code>, <code>9.1</code>, <code>6.6</code>, <code>8.0</code>.</li>
+        </ol>
+      </div>
+
+      <div class="example-box">
+        <div class="example-title">📋 Bài 7 – Tăng độ chính xác lên 2 chữ số thập phân bằng nút Increase Decimal:</div>
+        <ol class="styled-list">
+          <li>Giữ nguyên vùng chọn <code>D4:D8</code>.</li>
+          <li>Trên thẻ <strong>Home ➔ nhóm Number</strong>, bấm nút <strong>Increase Decimal</strong> (<span class="kbd">.0 ➔ .00</span>) <strong>1 lần</strong>.</li>
+          <li>Cột điểm hiển thị lại đầy đủ 2 chữ số thập phân gốc: <code>8.46</code>, <code>7.20</code>, <code>9.13</code>, <code>6.55</code>, <code>8.00</code>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Bài 8, Bài 9 & Bài 10: Định dạng số lớn, xử lý lỗi ### và Lưu tệp</h2>
+      <div class="notebook-box">
+        <div class="notebook-title">📋 Hướng dẫn thực hiện Bài 8, 9, 10:</div>
+        <ol class="styled-list">
+          <li><strong>Bài 8 (Số hàng triệu ở ô E7):</strong> Bấm chuột phải vào ô <code>E7</code> (<code>2500000</code>) ➔ <em>Format Cells...</em> ➔ chọn <strong>Number</strong> ➔ đặt <em>Decimal places</em> = <code>0</code>, tích chọn <em>Use 1000 Separator (,)</em> ➔ <strong>OK</strong> để hiển thị thành <code>2,500,000</code>.</li>
+          <li><strong>Bài 9 (Số có 3 chữ số thập phân ở ô E8):</strong> Mở <em>Format Cells...</em> tại ô <code>E8</code> (<code>3456.789</code>) ➔ chọn <strong>Number</strong> ➔ đặt <em>Decimal places</em> = <code>3</code>, tích chọn <em>Use 1000 Separator (,)</em> ➔ <strong>OK</strong> để hiển thị thành <code>3,456.789</code>.</li>
+          <li><strong>Bài 10 (Sửa lỗi độ rộng cột ### & Lưu bài):</strong> Nếu thấy ô nào hiện toàn dấu <code>###</code>, hãy nháy đúp chuột vào đường kẻ ranh giới bên phải tiêu đề cột đó để tự động mở rộng. Sau đó chọn <code>File ➔ Save As</code>, đặt tên <code>Bai 28 - Dinh dang so - HoTenHS</code> và bấm <strong>Save</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHẦN 3: 20 CÂU HỎI TRẮC NGHIỆM ĐA DẠNG TƯƠNG TÁC -->
+  <div id="tab-quiz" class="section-panel">
+    <div class="quiz-header-bar">
+      <div>
+        <h2 style="color:var(--primary); font-size:1.35em;">🎯 LUYỆN TẬP TƯƠNG TÁC (20 CÂU HỎI)</h2>
+        <p style="font-size:0.9em; color:#475569;">Đáp án được tự động đảo ngẫu nhiên. Chọn hoặc hoàn thành từng câu để xem kết quả ngay!</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div class="score-badge" id="scoreBoard">Điểm: 0 / 20</div>
+        <button class="btn-tool" style="background:#d97706; border-color:#f59e0b;" onclick="initAllQuestions()">🔀 Làm lại & Đảo đáp án</button>
+      </div>
+    </div>
+
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<script>
+  /* ================= QUẢN LÝ GIAO DIỆN TIVI & TABS ================= */
+  let currentFontSize = 20;
+  let boardFontSize = 26;
+
+  function changeFontSize(delta) {
+    currentFontSize = Math.min(34, Math.max(16, currentFontSize + delta));
+    document.documentElement.style.setProperty('--base-size', currentFontSize + 'px');
+    setTimeout(redrawAllSVGs, 100);
+  }
+
+  function changeBoardFont(delta) {
+    boardFontSize = Math.min(42, Math.max(20, boardFontSize + delta));
+    document.getElementById('boardContent').style.fontSize = boardFontSize + 'px';
+  }
+
+  function toggleBoard(show) {
+    const overlay = document.getElementById('boardOverlay');
+    if (show) {
+      overlay.classList.add('open');
+      document.getElementById('boardContent').style.fontSize = boardFontSize + 'px';
+    } else {
+      overlay.classList.remove('open');
+    }
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    setTimeout(redrawAllSVGs, 100);
+  }
+
+  /* ================= TIỆN ÍCH XÁO TRỘN MẢNG ================= */
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  /* ================= DỮ LIỆU 20 CÂU HỎI ĐA DẠNG ================= */
+  const questionsData = [
+    // --- DẠNG 1: TRẮC NGHIỆM 4 ĐÁP ÁN CHỌN 1 (8 CÂU) ---
+    {
+      id: 1,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Trong phần mềm bảng tính Excel, nhóm lệnh dùng để định dạng hiển thị dữ liệu số (Number) nằm ở thẻ nào trên thanh Ribbon?',
+      options: [
+        { text: 'Thẻ Home ➔ nhóm lệnh Number.', correct: true },
+        { text: 'Thẻ Insert ➔ nhóm lệnh Illustrations.', correct: false },
+        { text: 'Thẻ View ➔ nhóm lệnh Zoom.', correct: false },
+        { text: 'Thẻ Formulas ➔ nhóm lệnh Defined Names.', correct: false }
+      ],
+      explanation: 'Các công cụ định dạng số (Number) nằm ngay trên thẻ Home ở vị trí giữa thanh công cụ Ribbon.'
+    },
+    {
+      id: 2,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Trong hộp thoại Format Cells (thẻ Number, mục Number), tùy chọn "Decimal places" dùng để làm gì?',
+      options: [
+        { text: 'Quy định số chữ số thập phân hiển thị phía sau dấu chấm thập phân.', correct: true },
+        { text: 'Bật hoặc tắt dấu phẩy phân cách hàng nghìn.', correct: false },
+        { text: 'Đổi màu chữ của các số âm sang màu đỏ.', correct: false },
+        { text: 'Tự động tính tổng cộng của cả cột dữ liệu.', correct: false }
+      ],
+      explanation: 'Decimal places cho phép người dùng chọn số lượng chữ số phần thập phân muốn hiển thị.'
+    },
+    {
+      id: 3,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Để bật dấu phẩy phân cách hàng nghìn trong hộp thoại Format Cells (mục Number), em cần đánh dấu tích vào ô tùy chọn nào?',
+      options: [
+        { text: 'Use 1000 Separator (,)', correct: true },
+        { text: 'Wrap Text', correct: false },
+        { text: 'Merge Cells', correct: false },
+        { text: 'Shrink to fit', correct: false }
+      ],
+      explanation: 'Tùy chọn Use 1000 Separator (,) giúp chèn dấu phẩy ngăn cách từng nhóm 3 chữ số ở phần nguyên.'
+    },
+    {
+      id: 4,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Nếu một ô có giá trị gốc là 12500.5 và em thiết lập Decimal places = 2, có tích chọn Use 1000 Separator (,), kết quả hiển thị trên ô sẽ là gì?',
+      options: [
+        { text: '12,500.50', correct: true },
+        { text: '12500.50', correct: false },
+        { text: '12,501', correct: false },
+        { text: '12,500.5', correct: false }
+      ],
+      explanation: 'Có dấu hàng nghìn tạo thành 12,500 và 2 số lẻ thập phân bổ sung thêm số 0 thành .50 ➔ 12,500.50.'
+    },
+    {
+      id: 5,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Nếu ô tính có giá trị gốc là 12500.5 và em thiết lập Decimal places = 0, có tích chọn Use 1000 Separator (,), kết quả hiển thị trên ô là bao nhiêu?',
+      options: [
+        { text: '12,501', correct: true },
+        { text: '12,500', correct: false },
+        { text: '12,500.5', correct: false },
+        { text: '12501.00', correct: false }
+      ],
+      explanation: 'Khi giảm số chữ số thập phân xuống 0, Excel tự động làm tròn hiển thị phần .5 lên thành 12,501.'
+    },
+    {
+      id: 6,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Nút lệnh Comma Style (biểu tượng dấu phẩy , ) trên thẻ Home ➔ nhóm Number có chức năng gì?',
+      options: [
+        { text: 'Thêm nhanh dấu phân cách hàng nghìn cho vùng số đang chọn (mặc định kèm 2 số lẻ thập phân).', correct: true },
+        { text: 'Xóa bỏ toàn bộ dấu phẩy và dấu chấm trong bảng tính.', correct: false },
+        { text: 'Chuyển đổi số thành định dạng ngày tháng năm.', correct: false },
+        { text: 'Chia giá trị trong ô cho 1000.', correct: false }
+      ],
+      explanation: 'Nút Comma Style (,) giúp áp dụng nhanh kiểu định dạng có dấu phân cách hàng nghìn và 2 số lẻ thập phân chỉ với 1 cú nhấp chuột.'
+    },
+    {
+      id: 7,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Để giảm bớt số chữ số thập phân hiển thị trên thanh công cụ Ribbon (ví dụ từ 8.46 xuống còn 8.5), em nháy chuột vào nút lệnh nào?',
+      options: [
+        { text: 'Decrease Decimal (mũi tên chỉ sang phải dưới các số .00 ➔ .0).', correct: true },
+        { text: 'Increase Decimal (mũi tên chỉ sang trái dưới các số .0 ➔ .00).', correct: false },
+        { text: 'Percent Style (biểu tượng %).', correct: false },
+        { text: 'Accounting Number Format (biểu tượng $).', correct: false }
+      ],
+      explanation: 'Decrease Decimal dùng để giảm bớt chữ số thập phân hiển thị; Increase Decimal dùng để tăng thêm.'
+    },
+    {
+      id: 8,
+      type: 'mcq',
+      typeLabel: '🔹 Trắc nghiệm lựa chọn 1 đáp án đúng',
+      question: 'Cách mở nhanh cửa sổ Format Cells bằng bàn phím sau khi đã bôi đen vùng ô cần định dạng là gì?',
+      options: [
+        { text: 'Nhấn tổ hợp phím Ctrl + 1', correct: true },
+        { text: 'Nhấn tổ hợp phím Ctrl + S', correct: false },
+        { text: 'Nhấn tổ hợp phím Ctrl + P', correct: false },
+        { text: 'Nhấn tổ hợp phím Alt + F4', correct: false }
+      ],
+      explanation: 'Tổ hợp phím Ctrl + 1 (hoặc bấm chuột phải ➔ Format Cells...) mở trực tiếp cửa sổ Format Cells.'
+    },
+
+    // --- DẠNG 2: KÉO THẢ TỪ / CỤM TỪ VÀO Ô TRỐNG (3 CÂU) ---
+    {
+      id: 9,
+      type: 'drag',
+      typeLabel: '🔹 Kéo thả từ/cụm từ vào ô trống (hoặc chạm thẻ từ rồi chạm ô trống)',
+      question: 'Hoàn thiện chức năng của các thành phần trong hộp thoại Format Cells (thẻ Number):',
+      chips: [
+        { id: 'c1', text: '🔢 Category ➔ Number', icon: '🔢' },
+        { id: 'c2', text: '🎯 Decimal places', icon: '🎯' },
+        { id: 'c3', text: '📍 Use 1000 Separator (,)', icon: '📍' },
+        { id: 'c4', text: '🎨 Fill Color', icon: '🎨' }
+      ],
+      segments: [
+        'Để định dạng kiểu số trong hộp thoại Format Cells, trước tiên ta chọn mục ',
+        { slotId: 's1', answer: '🔢 Category ➔ Number' },
+        '. Tiếp theo, nhập số chữ số lẻ thập phân tại ô ',
+        { slotId: 's2', answer: '🎯 Decimal places' },
+        ' và đánh dấu tích vào ô ',
+        { slotId: 's3', answer: '📍 Use 1000 Separator (,)' },
+        ' nếu muốn hiển thị dấu phân cách hàng nghìn.'
+      ],
+      explanation: 'Category chọn Number; Decimal places chỉnh số lẻ; Use 1000 Separator (,) bật dấu phân cách hàng nghìn.'
+    },
+    {
+      id: 10,
+      type: 'drag',
+      typeLabel: '🔹 Kéo thả từ/cụm từ vào ô trống',
+      question: 'Hoàn thiện chức năng của 3 nút lệnh định dạng nhanh trên thẻ Home ➔ nhóm Number:',
+      chips: [
+        { id: 'b1', text: '💲 Comma Style ( , )', icon: '💲' },
+        { id: 'b2', text: '⬅️ Increase Decimal', icon: '⬅️' },
+        { id: 'b3', text: '➡️ Decrease Decimal', icon: '➡️' },
+        { id: 'b4', text: '✂️ Cut', icon: '✂️' }
+      ],
+      segments: [
+        'Để bật nhanh dấu phẩy ngăn cách hàng nghìn, ta bấm nút ',
+        { slotId: 's1', answer: '💲 Comma Style ( , )' },
+        '. Để tăng thêm chữ số thập phân hiển thị, ta bấm nút ',
+        { slotId: 's2', answer: '⬅️ Increase Decimal' },
+        '. Ngược lại, để giảm bớt chữ số thập phân hiển thị, ta bấm nút ',
+        { slotId: 's3', answer: '➡️ Decrease Decimal' },
+        '.'
+      ],
+      explanation: 'Comma Style thêm dấu hàng nghìn; Increase Decimal tăng số lẻ; Decrease Decimal giảm số lẻ.'
+    },
+    {
+      id: 11,
+      type: 'drag',
+      typeLabel: '🔹 Kéo thả từ/cụm từ vào ô trống',
+      question: 'Hoàn thiện kết quả hiển thị của giá trị gốc 12500.5 tương ứng với từng thiết lập định dạng:',
+      chips: [
+        { id: 'w1', text: '1️⃣ 12500.50', icon: '1️⃣' },
+        { id: 'w2', text: '2️⃣ 12,500.50', icon: '2️⃣' },
+        { id: 'w3', text: '3️⃣ 12,501', icon: '3️⃣' },
+        { id: 'w4', text: '4️⃣ 125.00', icon: '4️⃣' }
+      ],
+      segments: [
+        'Với giá trị gốc 12500.5: Nếu chọn 2 số lẻ và KHÔNG dấu hàng nghìn thì hiển thị là ',
+        { slotId: 's1', answer: '1️⃣ 12500.50' },
+        '. Nếu chọn 2 số lẻ và CÓ dấu hàng nghìn thì hiển thị là ',
+        { slotId: 's2', answer: '2️⃣ 12,500.50' },
+        '. Nếu chọn 0 số lẻ và CÓ dấu hàng nghìn thì làm tròn hiển thị thành ',
+        { slotId: 's3', answer: '3️⃣ 12,501' },
+        '.'
+      ],
+      explanation: 'Ba mẫu định dạng chuẩn minh họa rõ tác động của Decimal places và Use 1000 Separator (,).'
+    },
+
+    // --- DẠNG 3: NỐI CỘT A VỚI CỘT B BẰNG ĐƯỜNG NỐI TRỰC QUAN (3 CÂU) ---
+    {
+      id: 12,
+      type: 'match',
+      typeLabel: '🔹 Nối cột A với cột B bằng đường nối trực quan (Chạm 1 mục bên trái rồi chạm 1 mục bên phải)',
+      question: 'Nối tên nút lệnh/tùy chọn ở Cột A với công dụng tương ứng ở Cột B:',
+      leftItems: [
+        { id: 'L1', text: '1. Decimal places' },
+        { id: 'L2', text: '2. Use 1000 Separator (,)' },
+        { id: 'L3', text: '3. Increase Decimal' },
+        { id: 'L4', text: '4. Decrease Decimal' }
+      ],
+      rightItems: [
+        { id: 'R1', text: 'Thiết lập số chữ số thập phân sau dấu chấm.', matchWith: 'L1' },
+        { id: 'R2', text: 'Bật/tắt dấu phẩy ngăn cách nhóm hàng nghìn.', matchWith: 'L2' },
+        { id: 'R3', text: 'Tăng thêm 1 chữ số thập phân trên thanh Ribbon.', matchWith: 'L3' },
+        { id: 'R4', text: 'Giảm bớt 1 chữ số thập phân trên thanh Ribbon.', matchWith: 'L4' }
+      ],
+      explanation: 'Mỗi nút lệnh và tùy chọn đều giúp kiểm soát chính xác cách hiển thị phần nguyên và phần thập phân.'
+    },
+    {
+      id: 13,
+      type: 'match',
+      typeLabel: '🔹 Nối cột A với cột B bằng đường nối trực quan',
+      question: 'Nối các cặp (Giá trị gốc + Thiết lập định dạng) ở Cột A với Kết quả hiển thị đúng ở Cột B:',
+      leftItems: [
+        { id: 'L1', text: '1. Số 2500000 (0 số lẻ, có hàng nghìn)' },
+        { id: 'L2', text: '2. Số 3456.789 (3 số lẻ, có hàng nghìn)' },
+        { id: 'L3', text: '3. Điểm 8.456 (1 số lẻ, không hàng nghìn)' },
+        { id: 'L4', text: '4. Tiền 450 (2 số lẻ, có hàng nghìn)' }
+      ],
+      rightItems: [
+        { id: 'R1', text: '2,500,000', matchWith: 'L1' },
+        { id: 'R2', text: '3,456.789', matchWith: 'L2' },
+        { id: 'R3', text: '8.5', matchWith: 'L3' },
+        { id: 'R4', text: '450.00', matchWith: 'L4' }
+      ],
+      explanation: 'Đối chiếu chính xác kết quả hiển thị theo số lẻ thập phân và dấu phân cách hàng nghìn.'
+    },
+    {
+      id: 14,
+      type: 'match',
+      typeLabel: '🔹 Nối cột A với cột B bằng đường nối trực quan',
+      question: 'Nối tình huống thực tế ở Cột A với cách xử lý tối ưu ở Cột B:',
+      leftItems: [
+        { id: 'L1', text: '1. Ô tính hiện toàn ký hiệu ### sau khi định dạng' },
+        { id: 'L2', text: '2. Cần định dạng nhanh hàng nghìn cho 5 ô tiền' },
+        { id: 'L3', text: '3. Cần chỉnh nhiều tùy chọn nâng cao & xem mẫu Sample' },
+        { id: 'L4', text: '4. Muốn giữ nguyên giá trị gốc 8.456 nhưng chỉ hiện 8.5' }
+      ],
+      rightItems: [
+        { id: 'R1', text: 'Nháy đúp vào đường ranh giới bên phải tiêu đề cột.', matchWith: 'L1' },
+        { id: 'R2', text: 'Bôi đen vùng ô và bấm nút Comma Style ( , ) trên Ribbon.', matchWith: 'L2' },
+        { id: 'R3', text: 'Mở hộp thoại Format Cells (Ctrl + 1) ➔ thẻ Number.', matchWith: 'L3' },
+        { id: 'R4', text: 'Dùng nút Decrease Decimal giảm về 1 chữ số thập phân.', matchWith: 'L4' }
+      ],
+      explanation: 'Lựa chọn đúng công cụ giúp thao tác nhanh gọn và xử lý triệt để các tình huống hiển thị.'
+    },
+
+    // --- DẠNG 4: XỬ LÝ TÌNH HUỐNG (3 CÂU) ---
+    {
+      id: 15,
+      type: 'mcq',
+      typeLabel: '🔹 Xử lý tình huống thực tế',
+      question: 'Tình huống 1: Bạn Lan nhập điểm trung bình của bạn An là 8.46 vào ô D4. Sau đó Lan bấm nút Decrease Decimal để ô D4 chỉ hiển thị 1 chữ số thập phân là 8.5. Hỏi: Nếu dùng ô D4 này để nhân hệ số 2 (=D4*2), Excel sẽ lấy số nào để tính toán?',
+      options: [
+        { text: 'Excel vẫn lấy giá trị gốc bên trong ô là 8.46 để nhân (ra 16.92), vì định dạng chỉ thay đổi cách hiển thị.', correct: true },
+        { text: 'Excel lấy số làm tròn 8.5 để nhân (ra 17.0).', correct: false },
+        { text: 'Excel báo lỗi #VALUE! vì số đã bị làm tròn.', correct: false },
+        { text: 'Excel tự động xóa phần thập phân và chỉ nhân số 8.', correct: false }
+      ],
+      explanation: 'Nguyên tắc vàng trong Excel: Định dạng hiển thị (Number Formatting) KHÔNG làm thay đổi giá trị thực lưu trữ bên trong ô.'
+    },
+    {
+      id: 16,
+      type: 'mcq',
+      typeLabel: '🔹 Xử lý tình huống thực tế',
+      question: 'Tình huống 2: Sau khi định dạng số tiền 2500000 thành dạng có dấu phân cách hàng nghìn và 2 số lẻ thập phân (2,500,000.00), bạn Minh thấy ô E7 đột nhiên biến thành chuỗi dấu "#######". Nguyên nhân và cách khắc phục là gì?',
+      options: [
+        { text: 'Do độ rộng cột E quá hẹp không đủ chỗ chứa chuỗi số dài. Minh chỉ cần nháy đúp vào ranh giới giữa cột E và F để mở rộng cột.', correct: true },
+        { text: 'Do máy tính bị nhiễm virus làm hỏng tệp bảng tính.', correct: false },
+        { text: 'Do Excel không cho phép nhập số lớn hơn 1 triệu.', correct: false },
+        { text: 'Do Minh quên gõ dấu bằng (=) trước số 2500000.', correct: false }
+      ],
+      explanation: 'Dấu ### xuất hiện khi độ rộng cột nhỏ hơn chiều dài dữ liệu số cần hiển thị. Mở rộng cột sẽ hiện lại con số bình thường.'
+    },
+    {
+      id: 17,
+      type: 'mcq',
+      typeLabel: '🔹 Xử lý tình huống thực tế',
+      question: 'Tình huống 3: Khi nhập số tiền 12500.5 vào ô, bạn Hùng tự gõ tay luôn dấu phẩy thành "12,500.5" hoặc gõ thêm chữ "đồng" phía sau. Vì sao giáo viên khuyên KHÔNG nên gõ tay dấu phân cách hàng nghìn hay đơn vị chữ vào cùng ô số?',
+      options: [
+        { text: 'Vì có thể khiến Excel hiểu nhầm đó là dữ liệu văn bản (Text), dẫn đến không thực hiện được các công thức cộng, trừ, nhân, chia.', correct: true },
+        { text: 'Vì bàn phím máy tính không có phím dấu phẩy.', correct: false },
+        { text: 'Vì Excel sẽ tự động tắt nguồn máy tính nếu gõ dấu phẩy.', correct: false },
+        { text: 'Vì tệp tin sẽ không thể lưu lại được.', correct: false }
+      ],
+      explanation: 'Luôn nhập số thuần túy vào ô, sau đó dùng công cụ định dạng của Excel để tạo dấu phân cách hàng nghìn chuẩn xác.'
+    },
+
+    // --- DẠNG 5: TRẮC NGHIỆM ĐÚNG – SAI (3 CÂU) ---
+    {
+      id: 18,
+      type: 'tf',
+      typeLabel: '🔹 Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng phát biểu)',
+      question: 'Đánh giá tính Đúng / Sai về hộp thoại Format Cells và nhóm lệnh Number:',
+      statements: [
+        { id: 'st1', text: 'a) Có thể mở hộp thoại Format Cells bằng cách bấm chuột phải vào vùng chọn và chọn Format Cells...', answer: true },
+        { id: 'st2', text: 'b) Tùy chọn Decimal places dùng để bật/tắt dấu phẩy phân cách hàng nghìn.', answer: false },
+        { id: 'st3', text: 'c) Khung Sample trong hộp thoại Format Cells giúp xem trước kết quả hiển thị trước khi nhấn OK.', answer: true },
+        { id: 'st4', text: 'd) Có thể bôi đen nhiều ô cùng lúc để định dạng số hàng loạt thay vì làm từng ô một.', answer: true }
+      ],
+      explanation: 'a, c, d) Đều đúng; b) Sai (Decimal places chỉnh số chữ số thập phân; bật hàng nghìn là Use 1000 Separator).'
+    },
+    {
+      id: 19,
+      type: 'tf',
+      typeLabel: '🔹 Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng phát biểu)',
+      question: 'Đánh giá tính Đúng / Sai về kết quả hiển thị khi định dạng dữ liệu số:',
+      statements: [
+        { id: 'st1', text: 'a) Giá trị gốc 12500.5 khi đặt 2 chữ số thập phân và không có hàng nghìn sẽ hiển thị là 12500.50.', answer: true },
+        { id: 'st2', text: 'b) Giá trị gốc 12500.5 khi đặt 0 chữ số thập phân và có hàng nghìn sẽ hiển thị là 12,500.', answer: false },
+        { id: 'st3', text: 'c) Nút Increase Decimal trên thanh Ribbon dùng để tăng thêm chữ số thập phân hiển thị.', answer: true },
+        { id: 'st4', text: 'd) Định dạng giảm số chữ số thập phân sẽ xóa vĩnh viễn các chữ số lẻ gốc bên trong ô.', answer: false }
+      ],
+      explanation: 'a, c) Đúng; b) Sai (12500.5 làm tròn 0 số lẻ thành 12,501); d) Sai (giá trị gốc bên trong ô vẫn được giữ nguyên vẹn).'
+    },
+    {
+      id: 20,
+      type: 'tf',
+      typeLabel: '🔹 Trắc nghiệm Đúng – Sai (Chọn Đúng hoặc Sai cho từng phát biểu)',
+      question: 'Đánh giá tính Đúng / Sai về mẹo sử dụng công cụ định dạng và xử lý hiển thị trong Excel:',
+      statements: [
+        { id: 'st1', text: 'a) Thanh công cụ Ribbon phù hợp để định dạng nhanh trên vùng dữ liệu nhỏ.', answer: true },
+        { id: 'st2', text: 'b) Cửa sổ Format Cells cung cấp đầy đủ các tùy chọn định dạng nâng cao và chi tiết.', answer: true },
+        { id: 'st3', text: 'c) Khi ô dữ liệu số hiện toàn ký hiệu ###, ta cần xóa số đó đi và nhập lại số nhỏ hơn.', answer: false },
+        { id: 'st4', text: 'd) Nút Comma Style ( , ) mặc định áp dụng dấu phân cách hàng nghìn kèm theo 2 chữ số thập phân.', answer: true }
+      ],
+      explanation: 'a, b, d) Đều đúng; c) Sai (chỉ cần kéo giãn hoặc nháy đúp ranh giới tiêu đề cột để tăng độ rộng cột).'
+    }
+  ];
+
+  /* ================= TRẠNG THÁI CHẤM ĐIỂM & TƯƠNG TÁC ================= */
+  let scores = {};
+  let activeDragChip = null;
+  let activeMatchLeft = null;
+  let matchConnections = {};
+
+  function updateScoreBoard() {
+    const total = Object.values(scores).reduce((sum, v) => sum + (v ? 1 : 0), 0);
+    document.getElementById('scoreBoard').textContent = `Điểm: ${total} / ${questionsData.length}`;
+  }
+
+  function initAllQuestions() {
+    scores = {};
+    activeDragChip = null;
+    activeMatchLeft = null;
+    matchConnections = {};
+    updateScoreBoard();
+
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+
+    questionsData.forEach((q, idx) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.id = `q-card-${q.id}`;
+
+      let html = `
+        <div class="q-type-tag">${q.typeLabel}</div>
+        <div class="q-title">Câu ${idx + 1}: ${q.question}</div>
+      `;
+
+      if (q.type === 'mcq') {
+        const shuffledOpts = shuffleArray(q.options);
+        const letters = ['A', 'B', 'C', 'D'];
+        html += `<div class="options-grid" id="opts-${q.id}">`;
+        shuffledOpts.forEach((opt, i) => {
+          html += `
+            <button class="opt-btn" data-correct="${opt.correct}" onclick="handleMCQ(${q.id}, this)">
+              <span class="opt-letter">${letters[i]}</span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } 
+      else if (q.type === 'drag') {
+        const shuffledChips = shuffleArray(q.chips);
+        html += `<div class="drag-bank" id="bank-${q.id}">`;
+        shuffledChips.forEach(chip => {
+          html += `
+            <div class="drag-chip" draggable="true" data-qid="${q.id}" data-text="${chip.text}"
+                 ondragstart="onDragStart(event)" onclick="onChipClick(this)">
+              ${chip.text}
+            </div>
+          `;
+        });
+        html += `</div><div class="drop-sentence" id="sentence-${q.id}">`;
+        q.segments.forEach(seg => {
+          if (typeof seg === 'string') {
+            html += `<span>${seg}</span>`;
+          } else {
+            html += `<span class="drop-zone" data-qid="${q.id}" data-answer="${seg.answer}"
+                          ondragover="onDragOver(event)" ondragleave="onDragLeave(event)"
+                          ondrop="onDrop(event)" onclick="onZoneClick(this)">[ Thả vào đây ]</span>`;
+          }
+        });
+        html += `</div>
+          <div>
+            <button class="btn-check" onclick="checkDragQuestion(${q.id})">✅ Kiểm tra kết quả</button>
+            <button class="btn-reset-sm" onclick="resetDragQuestion(${q.id})">🔄 Đặt lại câu này</button>
+          </div>
+        `;
+      } 
+      else if (q.type === 'match') {
+        matchConnections[q.id] = {};
+        const shuffledLeft = shuffleArray(q.leftItems);
+        const shuffledRight = shuffleArray(q.rightItems);
+
+        html += `
+          <div class="match-container" id="match-box-${q.id}">
+            <svg class="match-svg" id="svg-${q.id}"></svg>
+            <div class="match-col">
+              ${shuffledLeft.map(item => `
+                <div class="match-item" id="node-${q.id}-${item.id}" data-qid="${q.id}" data-side="left" data-id="${item.id}" onclick="onMatchClick(this)">
+                  <span>${item.text}</span>
+                  <span class="dot-anchor"></span>
+                </div>
+              `).join('')}
+            </div>
+            <div></div>
+            <div class="match-col">
+              ${shuffledRight.map(item => `
+                <div class="match-item" id="node-${q.id}-${item.id}" data-qid="${q.id}" data-side="right" data-id="${item.id}" data-matchwith="${item.matchWith}" onclick="onMatchClick(this)">
+                  <span class="dot-anchor"></span>
+                  <span>${item.text}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div>
+            <button class="btn-check" onclick="checkMatchQuestion(${q.id})">✅ Kiểm tra đường nối</button>
+            <button class="btn-reset-sm" onclick="resetMatchQuestion(${q.id})">🔄 Xóa đường nối</button>
+          </div>
+        `;
+      } 
+      else if (q.type === 'tf') {
+        const shuffledStmts = shuffleArray(q.statements);
+        html += `<div id="tf-list-${q.id}">`;
+        shuffledStmts.forEach((st, sIdx) => {
+          html += `
+            <div class="tf-row" data-answer="${st.answer}" id="tf-row-${q.id}-${sIdx}">
+              <div class="tf-text">${st.text}</div>
+              <div class="tf-btns">
+                <button class="tf-choice" data-val="true" onclick="selectTF(this)">✔️ Đúng</button>
+                <button class="tf-choice" data-val="false" onclick="selectTF(this)">❌ Sai</button>
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>
+          <div>
+            <button class="btn-check" onclick="checkTFQuestion(${q.id})">✅ Kiểm tra Đúng/Sai</button>
+          </div>
+        `;
+      }
+
+      html += `<div class="feedback-box" id="fb-${q.id}"></div>`;
+      card.innerHTML = html;
+      container.appendChild(card);
+    });
+  }
+
+  /* ================= XỬ LÝ DẠNG 1 & 4: CHỌN 1 ĐÁP ÁN ================= */
+  function handleMCQ(qId, btn) {
+    const optsContainer = document.getElementById(`opts-${qId}`);
+    const buttons = optsContainer.querySelectorAll('.opt-btn');
+    const isCorrect = btn.dataset.correct === 'true';
+    const qObj = questionsData.find(x => x.id === qId);
+
+    buttons.forEach(b => {
+      b.disabled = true;
+      if (b.dataset.correct === 'true') {
+        b.classList.add('correct');
+      }
+    });
+
+    if (!isCorrect) {
+      btn.classList.add('wrong');
+    }
+
+    scores[qId] = isCorrect;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${isCorrect ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${isCorrect ? '🎉 Chính xác! ' : '❌ Chưa chính xác! '} ${qObj.explanation}`;
+  }
+
+  /* ================= XỬ LÝ DẠNG 2: KÉO THẢ & CHẠM-CHỌN ================= */
+  function onDragStart(e) {
+    e.dataTransfer.setData('text/plain', e.target.dataset.text);
+    e.dataTransfer.setData('qid', e.target.dataset.qid);
+  }
+
+  function onDragOver(e) {
+    e.preventDefault();
+    e.currentTarget.classList.add('drag-over');
+  }
+
+  function onDragLeave(e) {
+    e.currentTarget.classList.remove('drag-over');
+  }
+
+  function onDrop(e) {
+    e.preventDefault();
+    const zone = e.currentTarget;
+    zone.classList.remove('drag-over');
+    const text = e.dataTransfer.getData('text/plain');
+    const srcQid = e.dataTransfer.getData('qid');
+    if (srcQid !== zone.dataset.qid) return;
+    fillDropZone(zone, text);
+  }
+
+  function onChipClick(chip) {
+    document.querySelectorAll('.drag-chip').forEach(c => c.classList.remove('selected-chip'));
+    if (activeDragChip === chip) {
+      activeDragChip = null;
+    } else {
+      activeDragChip = chip;
+      chip.classList.add('selected-chip');
+    }
+  }
+
+  function onZoneClick(zone) {
+    if (activeDragChip && activeDragChip.dataset.qid === zone.dataset.qid) {
+      fillDropZone(zone, activeDragChip.dataset.text);
+      activeDragChip.classList.remove('selected-chip');
+      activeDragChip = null;
+    } else if (zone.dataset.filled === 'true') {
+      zone.textContent = '[ Thả vào đây ]';
+      zone.dataset.filled = 'false';
+      zone.classList.remove('filled', 'correct-slot', 'wrong-slot');
+    }
+  }
+
+  function fillDropZone(zone, text) {
+    zone.textContent = text;
+    zone.dataset.filled = 'true';
+    zone.classList.add('filled');
+    zone.classList.remove('correct-slot', 'wrong-slot');
+  }
+
+  function resetDragQuestion(qId) {
+    const sentence = document.getElementById(`sentence-${qId}`);
+    sentence.querySelectorAll('.drop-zone').forEach(z => {
+      z.textContent = '[ Thả vào đây ]';
+      z.dataset.filled = 'false';
+      z.classList.remove('filled', 'correct-slot', 'wrong-slot');
+    });
+    document.getElementById(`fb-${qId}`).className = 'feedback-box';
+    scores[qId] = false;
+    updateScoreBoard();
+  }
+
+  function checkDragQuestion(qId) {
+    const sentence = document.getElementById(`sentence-${qId}`);
+    const zones = sentence.querySelectorAll('.drop-zone');
+    const qObj = questionsData.find(x => x.id === qId);
+    let allRight = true;
+
+    zones.forEach(z => {
+      const val = z.textContent.trim();
+      const ans = z.dataset.answer.trim();
+      z.classList.remove('correct-slot', 'wrong-slot');
+      if (val === ans) {
+        z.classList.add('correct-slot');
+      } else {
+        z.classList.add('wrong-slot');
+        allRight = false;
+      }
+    });
+
+    scores[qId] = allRight;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${allRight ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${allRight ? '🎉 Tuyệt vời! Em đã điền đúng tất cả các ô trống.' : '❌ Có ô trống chưa chính xác (màu đỏ). Hãy sửa lại nhé!'}<br>💡 Giải thích: ${qObj.explanation}`;
+  }
+
+  /* ================= XỬ LÝ DẠNG 3: NỐI CỘT TRỰC QUAN SVG ================= */
+  function onMatchClick(node) {
+    const qId = parseInt(node.dataset.qid);
+    const side = node.dataset.side;
+    const id = node.dataset.id;
+
+    if (side === 'left') {
+      document.querySelectorAll(`#match-box-${qId} .match-item`).forEach(el => el.classList.remove('active-node'));
+      node.classList.add('active-node');
+      activeMatchLeft = { qId, id };
+    } else if (side === 'right' && activeMatchLeft && activeMatchLeft.qId === qId) {
+      for (const lKey in matchConnections[qId]) {
+        if (matchConnections[qId][lKey] === id) {
+          delete matchConnections[qId][lKey];
+        }
+      }
+      matchConnections[qId][activeMatchLeft.id] = id;
+      document.querySelectorAll(`#match-box-${qId} .match-item`).forEach(el => el.classList.remove('active-node', 'correct-node', 'wrong-node'));
+      activeMatchLeft = null;
+      drawSVGForQuestion(qId, false);
+    }
+  }
+
+  function drawSVGForQuestion(qId, showValidation) {
+    const box = document.getElementById(`match-box-${qId}`);
+    if (!box) return;
+    const svg = document.getElementById(`svg-${qId}`);
+    const boxRect = box.getBoundingClientRect();
+    svg.innerHTML = '';
+
+    box.querySelectorAll('.match-item').forEach(el => el.classList.remove('matched-node', 'correct-node', 'wrong-node'));
+
+    const conns = matchConnections[qId] || {};
+    for (const [lId, rId] of Object.entries(conns)) {
+      const lEl = document.getElementById(`node-${qId}-${lId}`);
+      const rEl = document.getElementById(`node-${qId}-${rId}`);
+      if (!lEl || !rEl) continue;
+
+      const lDot = lEl.querySelector('.dot-anchor').getBoundingClientRect();
+      const rDot = rEl.querySelector('.dot-anchor').getBoundingClientRect();
+
+      const x1 = lDot.left + lDot.width / 2 - boxRect.left;
+      const y1 = lDot.top + lDot.height / 2 - boxRect.top;
+      const x2 = rDot.left + rDot.width / 2 - boxRect.left;
+      const y2 = rDot.top + rDot.height / 2 - boxRect.top;
+
+      let strokeColor = '#2563eb';
+      if (showValidation) {
+        const isPairRight = rEl.dataset.matchwith === lId;
+        strokeColor = isPairRight ? '#15803d' : '#b91c1c';
+        lEl.classList.add(isPairRight ? 'correct-node' : 'wrong-node');
+        rEl.classList.add(isPairRight ? 'correct-node' : 'wrong-node');
+      } else {
+        lEl.classList.add('matched-node');
+        rEl.classList.add('matched-node');
+      }
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const cx1 = x1 + (x2 - x1) * 0.4;
+      const cx2 = x2 - (x2 - x1) * 0.4;
+      path.setAttribute('d', `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}`);
+      path.setAttribute('stroke', strokeColor);
+      path.setAttribute('stroke-width', '5');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(path);
+    }
+  }
+
+  function redrawAllSVGs() {
+    questionsData.filter(q => q.type === 'match').forEach(q => drawSVGForQuestion(q.id, false));
+  }
+
+  window.addEventListener('resize', redrawAllSVGs);
+
+  function resetMatchQuestion(qId) {
+    matchConnections[qId] = {};
+    activeMatchLeft = null;
+    drawSVGForQuestion(qId, false);
+    document.getElementById(`fb-${qId}`).className = 'feedback-box';
+    scores[qId] = false;
+    updateScoreBoard();
+  }
+
+  function checkMatchQuestion(qId) {
+    const qObj = questionsData.find(x => x.id === qId);
+    const conns = matchConnections[qId] || {};
+    const totalNeeded = qObj.leftItems.length;
+    let rightCount = 0;
+
+    for (const [lId, rId] of Object.entries(conns)) {
+      const rEl = document.getElementById(`node-${qId}-${rId}`);
+      if (rEl && rEl.dataset.matchwith === lId) {
+        rightCount++;
+      }
+    }
+
+    drawSVGForQuestion(qId, true);
+    const allRight = (rightCount === totalNeeded);
+    scores[qId] = allRight;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${allRight ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${allRight ? '🎉 Xuất sắc! Tất cả các đường nối đều chính xác.' : `❌ Em đã nối đúng ${rightCount}/${totalNeeded} cặp. Các đường màu đỏ chưa đúng, hãy thử nối lại nhé!`}<br>💡 Giải thích: ${qObj.explanation}`;
+  }
+
+  /* ================= XỬ LÝ DẠNG 5: ĐÚNG – SAI ================= */
+  function selectTF(btn) {
+    const row = btn.closest('.tf-row');
+    row.querySelectorAll('.tf-choice').forEach(b => b.classList.remove('selected', 'tf-correct', 'tf-wrong'));
+    btn.classList.add('selected');
+  }
+
+  function checkTFQuestion(qId) {
+    const list = document.getElementById(`tf-list-${qId}`);
+    const rows = list.querySelectorAll('.tf-row');
+    const qObj = questionsData.find(x => x.id === qId);
+    let rightCount = 0;
+
+    rows.forEach(row => {
+      const ans = row.dataset.answer;
+      const selected = row.querySelector('.tf-choice.selected');
+      row.querySelectorAll('.tf-choice').forEach(b => b.classList.remove('tf-correct', 'tf-wrong'));
+
+      if (selected) {
+        if (selected.dataset.val === ans) {
+          selected.classList.add('tf-correct');
+          rightCount++;
+        } else {
+          selected.classList.add('tf-wrong');
+        }
+      }
+    });
+
+    const allRight = (rightCount === rows.length);
+    scores[qId] = allRight;
+    updateScoreBoard();
+
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.className = `feedback-box show ${allRight ? 'ok' : 'fail'}`;
+    fb.innerHTML = `${allRight ? '🎉 Chính xác 100% cả 4 ý!' : `❌ Em trả lời đúng ${rightCount}/${rows.length} ý.`}<br>💡 Giải thích: ${qObj.explanation}`;
+  }
+
+  window.addEventListener('DOMContentLoaded', initAllQuestions);
+</script>
+
+</body>
+</html>
