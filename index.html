@@ -1,0 +1,12 @@
+<ul id="ds-bai">Đang tải...</ul>
+<script>
+  fetch('/api/files')
+    .then(r => r.json())
+    .then(files => {
+      const ul = document.getElementById('ds-bai');
+      ul.innerHTML = files.map(f => {
+        const label = f.replace(/\.html$/, '').replace(/-/g, ' ');
+        return `<li><a href="/bai-viet/${f}">${label}</a></li>`;
+      }).join('');
+    });
+</script>
