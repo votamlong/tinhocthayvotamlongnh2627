@@ -3,24 +3,28 @@ import path from 'path';
 
 export default function handler(req, res) {
   const rootDir = process.cwd();
-  const targetDir = path.join(rootDir, 'bai-giang'); // Đổi thành rootDir nếu để file .html ngay thư mục gốc
-  const scanDir = fs.existsSync(targetDir) ? targetDir : rootDir;
-  const prefix = fs.existsSync(targetDir) ? '/bai-giang/' : '/';
+  const candidates = ['bai-giang', 'bai-viet'];
+  const folderName = candidates.find((name) => fs.existsSync(path.join(rootDir, name)));
 
+  if (!folderName) {
+    return res.status(200).json([]);
+  }
+
+  const targetDir = path.join(rootDir, folderName);
   const htmlFiles = fs
-    .readdirSync(scanDir)
-    .filter((f) => f.endsWith('.html') && f.toLowerCase() !== 'index.html')
+    .readdirSync(targetDir)
+    .filter((f) => f.toLowerCase().endsWith('.html') && f.toLowerCase() !== 'index.html')
     .sort()
     .reverse();
 
   const items = htmlFiles.map((file) => {
-    const fullPath = path.join(scanDir, file);
+    const fullPath = path.join(targetDir, file);
     const content = fs.readFileSync(fullPath, 'utf8');
-    const titleMatch = content.match(/<title>(.*?)<\/title>/i);
+    const titleMatch = content.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
     const title = titleMatch ? titleMatch[1].trim() : file.replace(/\.html$/i, '');
     return {
       file,
-      url: `${prefix}${file}`,
+      url: `/${folderName}/${encodeURIComponent(file)}`,
       title,
     };
   });
