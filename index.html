@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kho Bài Giảng Tương Tác – Lớp Học</title>
+  <title>Kho Bài Giảng & Luyện Tập Tương Tác</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -12,7 +12,6 @@
       --muted: #475569;
       --primary: #1d4ed8;
       --primary-soft: #eff6ff;
-      --accent: #0f766e;
       --border: #e2e8f0;
       --radius: 16px;
     }
@@ -67,11 +66,7 @@
       margin-bottom: 24px;
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .filter-btn {
       border: 1.5px solid var(--border);
@@ -82,10 +77,8 @@
       font-weight: 600;
       font-size: 0.92rem;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
-    .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
     .filter-btn.active {
       background: var(--primary);
       border-color: var(--primary);
@@ -103,8 +96,6 @@
       outline: none;
     }
 
-    .search-input:focus { border-color: var(--primary); }
-
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -120,13 +111,6 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-      border-color: #93c5fd;
     }
 
     .tag {
@@ -143,11 +127,7 @@
     .tag.gdcp { background: #fef3c7; color: #92400e; }
     .tag.qt { background: #ccfbf1; color: #0f766e; }
 
-    .card h2 {
-      font-size: 1.08rem;
-      line-height: 1.45;
-      color: var(--text);
-    }
+    .card h2 { font-size: 1.08rem; line-height: 1.45; }
 
     .card .filename {
       font-size: 0.82rem;
@@ -159,7 +139,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       text-decoration: none;
       background: var(--primary);
       color: #fff;
@@ -167,10 +146,7 @@
       font-size: 0.94rem;
       padding: 10px 16px;
       border-radius: 10px;
-      transition: background 0.15s;
     }
-
-    .open-btn:hover { background: #1e40af; }
 
     .empty {
       grid-column: 1 / -1;
@@ -206,15 +182,26 @@
   </main>
 
   <script>
+    const OWNER = 'votamlong';
+    const REPO = 'tinhocthayvotamlongnh2627';
+    const FOLDERS = ['bai-giang', 'bai-viet'];
+
     let allLessons = [];
     let currentCat = 'all';
 
+    function formatTitleFromFile(filename) {
+      return decodeURIComponent(filename)
+        .replace(/\.html$/i, '')
+        .replace(/[_-]+/g, ' ')
+        .trim();
+    }
+
     function detectCategory(file, title) {
       const s = `${file} ${title}`.toLowerCase();
-      if (s.includes('tinqt') || s.includes('quốc tế') || s.includes('planner') || s.includes('định dạng số')) {
+      if (s.includes('tinqt') || s.includes('quoc te') || s.includes('quốc tế') || s.includes('planner') || s.includes('dinhdangso') || s.includes('chonvunganh')) {
         return { key: 'qt', label: 'Tin học Quốc tế' };
       }
-      if (s.includes('gdcp') || s.includes('giáo dục địa phương') || s.includes('ngôn ngữ')) {
+      if (s.includes('gdcp') || s.includes('dp6') || s.includes('ngonngu') || s.includes('ngôn ngữ')) {
         return { key: 'gdcp', label: 'GD Địa phương' };
       }
       return { key: 'tin', label: 'Tin học' };
@@ -254,19 +241,36 @@
     }
 
     async function loadLessons() {
-      try {
-        const res = await fetch('/api/files');
-        if (!res.ok) throw new Error('API chưa khả dụng');
-        const raw = await res.json();
-        allLessons = raw.map((x) => ({ ...x, cat: detectCategory(x.file, x.title) }));
-        renderLessons();
-      } catch (err) {
-        document.getElementById('lessonGrid').innerHTML = `
-          <div class="empty">
-            Chưa kết nối được <code>/api/files</code> (nếu đang mở trực tiếp file cục bộ, hãy chạy trên Vercel hoặc local server có hỗ trợ API).
-          </div>
-        `;
+      const grid = document.getElementById('lessonGrid');
+      for (const folder of FOLDERS) {
+        try {
+          const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${folder}`);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (!Array.isArray(data) || !data.length) continue;
+
+          const htmlFiles = data
+            .filter((f) => f.type === 'file' && f.name.toLowerCase().endsWith('.html') && f.name.toLowerCase() !== 'index.html')
+            .sort((a, b) => b.name.localeCompare(a.name));
+
+          if (!htmlFiles.length) continue;
+
+          allLessons = htmlFiles.map((f) => {
+            const title = formatTitleFromFile(f.name);
+            return {
+              file: f.name,
+              url: `/${folder}/${encodeURIComponent(f.name)}`,
+              title,
+              cat: detectCategory(f.name, title),
+            };
+          });
+
+          renderLessons();
+          return;
+        } catch (e) {}
       }
+
+      grid.innerHTML = `<div class="empty">Chưa tìm thấy file bài giảng (.html) nào trong thư mục bai-giang hoặc bai-viet.</div>`;
     }
 
     document.getElementById('filters').addEventListener('click', (e) => {
