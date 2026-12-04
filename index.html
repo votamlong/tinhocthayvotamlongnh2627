@@ -11,44 +11,50 @@
       --text: #0f172a;
       --muted: #475569;
       --primary: #1d4ed8;
+      --primary-hover: #1e40af;
       --primary-soft: #eff6ff;
       --border: #e2e8f0;
       --radius: 16px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 56px;
+      padding-bottom: 60px;
     }
 
     .hero {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
       color: #fff;
-      padding: 44px 20px;
+      padding: 44px 20px 52px;
       text-align: center;
     }
 
     .hero h1 {
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
       font-weight: 800;
       margin-bottom: 8px;
+      letter-spacing: -0.02em;
     }
 
     .hero p {
       color: #cbd5e1;
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto;
       font-size: 1.02rem;
     }
 
     .container {
-      max-width: 1160px;
-      margin: -24px auto 0;
+      max-width: 1180px;
+      margin: -26px auto 0;
       padding: 0 20px;
     }
 
@@ -62,21 +68,31 @@
       gap: 12px;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
       margin-bottom: 24px;
     }
 
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
     .filter-btn {
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      padding: 8px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
       font-weight: 600;
       font-size: 0.92rem;
       cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .filter-btn.active {
@@ -88,12 +104,27 @@
     .search-input {
       flex: 1;
       min-width: 220px;
-      max-width: 320px;
-      padding: 9px 14px;
+      max-width: 340px;
+      padding: 10px 14px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       font-size: 0.95rem;
       outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      padding: 0 4px;
     }
 
     .grid {
@@ -110,7 +141,14 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+      border-color: #93c5fd;
     }
 
     .tag {
@@ -124,21 +162,34 @@
       margin-bottom: 8px;
     }
 
-    .tag.gdcp { background: #fef3c7; color: #92400e; }
-    .tag.qt { background: #ccfbf1; color: #0f766e; }
+    .tag.gdcp {
+      background: #fef3c7;
+      color: #92400e;
+    }
 
-    .card h2 { font-size: 1.08rem; line-height: 1.45; }
+    .tag.qt {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .card h2 {
+      font-size: 1.08rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
 
     .card .filename {
       font-size: 0.82rem;
       color: var(--muted);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-all;
     }
 
     .open-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       text-decoration: none;
       background: var(--primary);
       color: #fff;
@@ -146,6 +197,13 @@
       font-size: 0.94rem;
       padding: 10px 16px;
       border-radius: 10px;
+      margin-top: 10px;
+      width: 100%;
+      transition: background 0.15s ease;
+    }
+
+    .open-btn:hover {
+      background: var(--primary-hover);
     }
 
     .empty {
@@ -162,7 +220,7 @@
 <body>
   <header class="hero">
     <h1>📘 Kho Bài Giảng & Luyện Tập Tương Tác</h1>
-    <p>Tự động cập nhật bài mới mỗi khi tải thêm file bài giảng lên kho lưu trữ</p>
+    <p>Tự động nhận diện bài mới khi thêm file .html vào thư mục bài giảng trên GitHub & Vercel</p>
   </header>
 
   <main class="container">
@@ -173,8 +231,18 @@
         <button class="filter-btn" data-cat="qt">Tin học Quốc tế</button>
         <button class="filter-btn" data-cat="gdcp">GD Địa phương</button>
       </div>
-      <input id="searchInput" class="search-input" type="search" placeholder="Tìm tên bài, chủ đề, khối lớp..." />
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="Tìm tên bài, chủ đề, khối lớp..."
+      />
     </section>
+
+    <div class="meta-bar">
+      <span id="countText">Đang tải danh sách...</span>
+      <span id="sourceText"></span>
+    </div>
 
     <section class="grid" id="lessonGrid">
       <div class="empty">Đang tải danh sách bài giảng...</div>
@@ -189,19 +257,24 @@
     let allLessons = [];
     let currentCat = 'all';
 
-    function formatTitleFromFile(filename) {
-      return decodeURIComponent(filename)
-        .replace(/\.html$/i, '')
-        .replace(/[_-]+/g, ' ')
-        .trim();
-    }
-
     function detectCategory(file, title) {
       const s = `${file} ${title}`.toLowerCase();
-      if (s.includes('tinqt') || s.includes('quoc te') || s.includes('quốc tế') || s.includes('planner') || s.includes('dinhdangso') || s.includes('chonvunganh')) {
+      if (
+        s.includes('tinqt') ||
+        s.includes('quoc te') ||
+        s.includes('quốc tế') ||
+        s.includes('planner') ||
+        s.includes('dinhdangso') ||
+        s.includes('chonvunganh')
+      ) {
         return { key: 'qt', label: 'Tin học Quốc tế' };
       }
-      if (s.includes('gdcp') || s.includes('dp6') || s.includes('ngonngu') || s.includes('ngôn ngữ')) {
+      if (
+        s.includes('gdcp') ||
+        s.includes('dp6') ||
+        s.includes('ngonngu') ||
+        s.includes('ngôn ngữ')
+      ) {
         return { key: 'gdcp', label: 'GD Địa phương' };
       }
       return { key: 'tin', label: 'Tin học' };
@@ -210,12 +283,15 @@
     function renderLessons() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const grid = document.getElementById('lessonGrid');
+      const countText = document.getElementById('countText');
 
       const filtered = allLessons.filter((item) => {
         const matchCat = currentCat === 'all' || item.cat.key === currentCat;
         const matchText = !q || `${item.title} ${item.file}`.toLowerCase().includes(q);
         return matchCat && matchText;
       });
+
+      countText.textContent = `Hiển thị ${filtered.length} / ${allLessons.length} bài giảng`;
 
       if (!filtered.length) {
         grid.innerHTML = `<div class="empty">Không tìm thấy bài giảng phù hợp.</div>`;
@@ -232,7 +308,7 @@
             </div>
             <div>
               <div class="filename">${item.file}</div>
-              <a class="open-btn" style="margin-top:10px; width:100%;" href="${item.url}">Mở bài giảng →</a>
+              <a class="open-btn" href="${item.url}">Mở bài giảng →</a>
             </div>
           </article>
         `
@@ -240,37 +316,62 @@
         .join('');
     }
 
-    async function loadLessons() {
-      const grid = document.getElementById('lessonGrid');
+    async function fetchFromGithubFallback() {
       for (const folder of FOLDERS) {
         try {
           const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${folder}`);
           if (!res.ok) continue;
           const data = await res.json();
-          if (!Array.isArray(data) || !data.length) continue;
+          if (!Array.isArray(data)) continue;
 
           const htmlFiles = data
-            .filter((f) => f.type === 'file' && f.name.toLowerCase().endsWith('.html') && f.name.toLowerCase() !== 'index.html')
+            .filter(
+              (f) =>
+                f.type === 'file' &&
+                f.name.toLowerCase().endsWith('.html') &&
+                f.name.toLowerCase() !== 'index.html'
+            )
             .sort((a, b) => b.name.localeCompare(a.name));
 
-          if (!htmlFiles.length) continue;
-
-          allLessons = htmlFiles.map((f) => {
-            const title = formatTitleFromFile(f.name);
+          if (htmlFiles.length) {
             return {
-              file: f.name,
-              url: `/${folder}/${encodeURIComponent(f.name)}`,
-              title,
-              cat: detectCategory(f.name, title),
+              source: `Nguồn: GitHub (${folder})`,
+              items: htmlFiles.map((f) => ({
+                file: f.name,
+                url: `/${folder}/${encodeURIComponent(f.name)}`,
+                title: decodeURIComponent(f.name)
+                  .replace(/\.html$/i, '')
+                  .replace(/[_-]+/g, ' ')
+                  .trim(),
+              })),
             };
-          });
-
-          renderLessons();
-          return;
-        } catch (e) {}
+          }
+        } catch (_) {}
       }
+      return { source: '', items: [] };
+    }
 
-      grid.innerHTML = `<div class="empty">Chưa tìm thấy file bài giảng (.html) nào trong thư mục bai-giang hoặc bai-viet.</div>`;
+    async function loadLessons() {
+      const grid = document.getElementById('lessonGrid');
+      const sourceText = document.getElementById('sourceText');
+
+      try {
+        const res = await fetch('/api/files', { cache: 'no-store' });
+        if (res.ok) {
+          const raw = await res.json();
+          if (Array.isArray(raw) && raw.length > 0) {
+            allLessons = raw.map((x) => ({ ...x, cat: detectCategory(x.file, x.title) }));
+            sourceText.textContent = 'Nguồn: /api/files';
+            renderLessons();
+            return;
+          }
+        }
+      } catch (_) {}
+
+      const fallback = await fetchFromGithubFallback();
+      allLessons = fallback.items.map((x) => ({ ...x, cat: detectCategory(x.file, x.title) }));
+      sourceText.textContent = fallback.source;
+      renderLessons();
     }
 
     document.getElementById('filters').addEventListener('click', (e) => {
